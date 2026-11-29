@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cacaf36792ec137dfb95a2aaa4d469e3.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.efde838169075f0cabd942f2e1ccf426.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -606,9 +606,11 @@
   <p class="body-lg docs-lead">The hosted MCP server clients connect to, and the desktop app's own process: one tool per CLI command, dry run first for anything that changes state.</p>
   <p>Clients connect to the hosted server at <code>https://mcp.blowhorn.ai/mcp</code>.
 The steps are in <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
-MCP</a>. That server is read-only
-today. The rest of this page describes the process the desktop app
-ships, which speaks stdio and is not a client configuration.</p>
+MCP</a>. That server serves nine
+tools: seven reads and two writes that queue content for human
+approval and do not approve or publish. The rest of this page
+describes the process the desktop app ships, which speaks stdio and
+is not a client configuration.</p>
 <p>That process is generated, not hand-written. The app's
 <code>blowhorn mcp-server</code> binary carries the bundle compiled in from
 <code>schemas/dist/openapi.yaml</code> and builds one tool per operation, except
@@ -1383,14 +1385,21 @@ Blowhorn desktop app has no screen for creating one.
 <a href="/docs/how-to/set-up/connect-mcp-client/#arcade">Arcade</a> registers this URL
 as a Remote MCP and leaves the OAuth client fields empty so dynamic
 client registration can run.</p>
-<p>The gateway is read-only today. Cloud serves seven tools through it,
+<p>Cloud serves nine tools through the gateway: seven reads,
 <code>listContentItems</code>, <code>getContentItem</code>, <code>getEvents</code>, <code>getConnections</code>,
-<code>listSchedules</code>, <code>getScheduleById</code> and <code>getPlatformSessions</code>, so a client
-can read your queue, a post, your activity, your connections, where your
-social accounts are signed in and your schedules, but cannot post,
-schedule or change anything. Writes with approval come with the
-hosted Blowhorn MCP server. Where a tool needs an organization, pass
-it as the <code>organizationId</code> argument.</p>
+<code>listSchedules</code>, <code>getScheduleById</code> and <code>getPlatformSessions</code>, and two
+writes, <code>insertContentItem</code> and <code>updateContentItem</code>. The reads let a
+client review your queue, a post, your activity, your connections,
+where your social accounts are signed in and your schedules. The
+writes need the <code>content:write</code> scope. They queue content for human
+approval and do not approve or publish: an insert lands
+<code>approved=false</code> with a pending approval request, and only a person
+approves it in the app. Send an <code>Idempotency-Key</code> on
+<code>insertContentItem</code> so a retry is safe. Send <code>expectedFingerprint</code>
+from the latest read on <code>updateContentItem</code>; a stale value answers 409
+and changes nothing. A token without <code>content:write</code> is refused with
+<code>403 insufficient_scope</code>. Where a tool needs an organization, pass it
+as the <code>organizationId</code> argument.</p>
 <h3 id="where-an-account-is-signed-in">Where an account is signed in</h3><p><code>getPlatformSessions</code> answers &quot;where is X @blowhorn_ai signed in?&quot;. The tool
 is read-only and needs the <code>connections:read</code> scope. When a Blowhorn desktop
 app reports the browser sign-ins it holds, the tool lists the matching ones:
@@ -1517,7 +1526,7 @@ environment the server's subprocesses inherit.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 27, 2026
+  Last modified November 29, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/mcp-server.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
     <div class="docs-contributor-resources">

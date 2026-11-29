@@ -16,7 +16,7 @@
 
 
 - [blowhorn-axi](https://blowhorn.ai/ai/blowhorn-axi/index.md): blowhorn-axi lets AI agents use Blowhorn. Compact answers built for agents, rehearsal before every action and clear next steps when something goes wrong. Runs on your computer with Node 18 or later.
-- [Blowhorn MCP server](https://blowhorn.ai/ai/mcp/index.md): The Blowhorn MCP server lets your AI assistant inspect your posts, schedule, queue, and connections over Streamable HTTP. Seven read-only tools, standard OAuth 2.1, zero setup on your computer.
+- [Blowhorn MCP server](https://blowhorn.ai/ai/mcp/index.md): The Blowhorn MCP server lets your AI assistant inspect your posts, schedule, queue, and connections over Streamable HTTP, and queue a draft for your approval. Nine tools, standard OAuth 2.1, zero setup on your computer.
 
 ## Support
 - [Support](https://blowhorn.ai/support/index.md): Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference and the videos.
@@ -101,7 +101,7 @@
 - [Blowhorn for Pi](https://blowhorn.ai/agents/pi/index.md): Use the Pi coding agent with Blowhorn: a minimal agent, a bash tool and an AGENTS.md block that turn it into your marketing operator.
 - [Blowhorn for Codex](https://blowhorn.ai/agents/codex/index.md): Use Codex with Blowhorn: AGENTS.md rules, codex exec for unattended checks, and approval settings that keep publishing in your hands.
 - [Blowhorn for Grok](https://blowhorn.ai/agents/grok/index.md): Use Grok as your marketing agent with Blowhorn: plain-language prompts turned into blowhorn commands for scheduling, queueing and team amplification.
-- [Ask Grok Bot about your Blowhorn schedule.](https://blowhorn.ai/agents/grok-bot/index.md): Connect Grok Bot to Blowhorn to ask about your connections, events, content and schedules. Read-only, and posting stays on your computer.
+- [Ask Grok Bot about your Blowhorn schedule.](https://blowhorn.ai/agents/grok-bot/index.md): Connect Grok Bot to Blowhorn to ask about your connections, events, content and schedules, and to queue a draft for your approval. Publishing stays on your computer.
 - [Blowhorn for DeepSeek](https://blowhorn.ai/agents/deepseek/index.md): Run Blowhorn from a DeepSeek-powered agent harness: the same CLI, the same JSON, whichever terminal agent you point at DeepSeek.
 - [The Blowhorn CLI](https://blowhorn.ai/agents/cli/index.md): The Blowhorn CLI does everything the desktop app does: schedule, queue, post, amplify and pause, with JSON output any script or agent can drive.
 

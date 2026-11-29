@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cacaf36792ec137dfb95a2aaa4d469e3.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.efde838169075f0cabd942f2e1ccf426.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -606,7 +606,8 @@
   <p class="body-lg docs-lead">Add Blowhorn's hosted MCP server to Claude Desktop and ask it to read your content items.</p>
   <p>In this tutorial you connect Claude Desktop to Blowhorn's hosted MCP
 server. You ask it which tools it has, then you ask it to read your
-content items. Nothing is posted or changed. It takes a few minutes.</p>
+content items. The read steps below do not post or change anything. It
+takes a few minutes.</p>
 <h2 id="before-you-start">Before you start</h2><p>You need:</p>
 <ul>
 <li>A Blowhorn account.</li>
@@ -659,9 +660,10 @@ MCP</a>.</p>
 <blockquote>
 <p>Which Blowhorn tools do you have?</p>
 </blockquote>
-<p>You should see six: <code>listContentItems</code>, <code>getContentItem</code>,
+<p>You should see nine: seven reads, <code>listContentItems</code>, <code>getContentItem</code>,
 <code>getEvents</code>, <code>getConnections</code>, <code>listSchedules</code>, <code>getScheduleById</code> and
-<code>getPlatformSessions</code>.
+<code>getPlatformSessions</code>, and two writes, <code>insertContentItem</code> and
+<code>updateContentItem</code>.
 If the list is empty, or the client says it cannot connect, check the
 URL and the token, then restart Claude Desktop. A <code>401</code> means the
 header is missing, the token is no longer valid, or you need to sign
@@ -671,8 +673,13 @@ in again.</p>
 <p>List my content items and tell me the status of each one you can see.</p>
 </blockquote>
 <p>The assistant calls <code>listContentItems</code> and answers from that result.
-It cannot post, schedule, or edit. If you ask it to publish something,
-it should tell you this server has no write tool.</p>
+The two write tools can queue a draft for your approval; they need the
+<code>content:write</code> scope and do not approve or publish. An insert lands
+<code>approved=false</code> with a pending approval request. Send an
+<code>Idempotency-Key</code> on insert, and <code>expectedFingerprint</code> from the latest
+read on update. A token without <code>content:write</code> is refused with
+<code>403 insufficient_scope</code>. If you ask it to publish something, it
+should tell you that only a person can approve and publish in the app.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over MCP</a> -
 the same hosted URL in every other client</li>
@@ -683,7 +690,7 @@ server serves</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 21, 2026
+  Last modified November 29, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/tutorials/first-mcp-connection.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
     <div class="docs-contributor-resources">
