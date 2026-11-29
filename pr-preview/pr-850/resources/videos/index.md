@@ -9,7 +9,7 @@
 ## Comparisons
 - [Blowhorn vs Waalaxy](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-waalaxy/) - Waalaxy's cloud login asks for your password and your 2FA secret. Blowhorn keeps the session on your own computer, under your own profile. (0:36)
 - [Blowhorn vs Typefully](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-typefully/) - Typefully writes and sends from the cloud. Blowhorn runs as you, on your own computer, under your own profile. (0:34)
-- [Blowhorn vs Taplio](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-taplio/) - Taplio is a LinkedIn-only tool that hooks your live session. Blowhorn runs on your computer, under your own profile, across more than one network. (0:36)
+- [Blowhorn vs Taplio](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-taplio/) - Taplio is a LinkedIn-only tool that hooks your live session. Blowhorn runs on your computer, under your own profile, across more than one platform. (0:36)
 - [Blowhorn vs Sprout Social](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-sprout-social/) - Sprout Social is a cloud suite, with advocacy sold as an add-on. Blowhorn is for getting real people to amplify you, on their own computers. (0:38)
 - [Blowhorn vs SocialBee](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-socialbee/) - SocialBee runs evergreen queues in its cloud workspaces. Blowhorn runs as you, on your own computer, under your own profile. (0:34)
 - [Blowhorn vs Social Browser](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-social-browser/) - Social Browser is a generic automation studio for any site, not a social operator. Blowhorn is the queue, the schedule, amplification and outreach in your real browser. (0:34)

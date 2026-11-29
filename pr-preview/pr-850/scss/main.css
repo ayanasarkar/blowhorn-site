@@ -20039,7 +20039,11 @@ body {
   letter-spacing: -0.01em;
   color: var(--ink-wordmark); }
 
-.docs-landing h2#quadrants, .docs-landing #quadrants.h2 {
+.docs-landing h2#start, .docs-landing #start.h2,
+.docs-landing h2#quadrants,
+.docs-landing #quadrants.h2,
+.docs-landing h2#platforms,
+.docs-landing #platforms.h2 {
   margin-top: var(--space-12); }
 
 .docs-main .prose h2, .docs-main .prose .h2 {

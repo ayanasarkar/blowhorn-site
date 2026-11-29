@@ -21,7 +21,7 @@
 
 
 - [blowhorn-axi](/pr-preview/pr-850/ai/blowhorn-axi/index.md): blowhorn-axi lets AI agents use Blowhorn. Compact answers built for agents, rehearsal before every action and clear next steps when something goes wrong. Runs on your computer with Node 18 or later.
-- [Blowhorn MCP server](/pr-preview/pr-850/ai/mcp/index.md): The Blowhorn MCP server lets your AI assistant inspect your posts, schedule, queue, and connections over Streamable HTTP. Seven read-only tools, standard OAuth 2.1, zero setup on your computer.
+- [Blowhorn MCP server](/pr-preview/pr-850/ai/mcp/index.md): The Blowhorn MCP server lets your AI assistant inspect your posts, schedule, queue, and connections over Streamable HTTP, and queue a draft for your approval. Nine tools, standard OAuth 2.1, zero setup on your computer.
 
 ## Support
 - [Support](/pr-preview/pr-850/support/index.md): Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference and the videos.
@@ -106,7 +106,7 @@
 - [Blowhorn for Pi](/pr-preview/pr-850/agents/pi/index.md): Use the Pi coding agent with Blowhorn: a minimal agent, a bash tool and an AGENTS.md block that turn it into your marketing operator.
 - [Blowhorn for Codex](/pr-preview/pr-850/agents/codex/index.md): Use Codex with Blowhorn: AGENTS.md rules, codex exec for unattended checks, and approval settings that keep publishing in your hands.
 - [Blowhorn for Grok](/pr-preview/pr-850/agents/grok/index.md): Use Grok as your marketing agent with Blowhorn: plain-language prompts turned into blowhorn commands for scheduling, queueing and team amplification.
-- [Ask Grok Bot about your Blowhorn schedule.](/pr-preview/pr-850/agents/grok-bot/index.md): Connect Grok Bot to Blowhorn to ask about your connections, events, content and schedules. Read-only, and posting stays on your computer.
+- [Ask Grok Bot about your Blowhorn schedule.](/pr-preview/pr-850/agents/grok-bot/index.md): Connect Grok Bot to Blowhorn to ask about your connections, events, content and schedules, and to queue a draft for your approval. Publishing stays on your computer.
 - [Blowhorn for DeepSeek](/pr-preview/pr-850/agents/deepseek/index.md): Run Blowhorn from a DeepSeek-powered agent harness: the same CLI, the same JSON, whichever terminal agent you point at DeepSeek.
 - [The Blowhorn CLI](/pr-preview/pr-850/agents/cli/index.md): The Blowhorn CLI does everything the desktop app does: schedule, queue, post, amplify and pause, with JSON output any script or agent can drive.
 
@@ -308,7 +308,7 @@
 - [Blowhorn vs Social Browser](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-social-browser/index.md): Social Browser is a generic automation studio for any site, not a social operator. Blowhorn is the queue, the schedule, amplification and outreach in your real browser.
 - [Blowhorn vs SocialBee](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-socialbee/index.md): SocialBee runs evergreen queues in its cloud workspaces. Blowhorn runs as you, on your own computer, under your own profile.
 - [Blowhorn vs Sprout Social](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-sprout-social/index.md): Sprout Social is a cloud suite, with advocacy sold as an add-on. Blowhorn is for getting real people to amplify you, on their own computers.
-- [Blowhorn vs Taplio](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-taplio/index.md): Taplio is a LinkedIn-only tool that hooks your live session. Blowhorn runs on your computer, under your own profile, across more than one network.
+- [Blowhorn vs Taplio](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-taplio/index.md): Taplio is a LinkedIn-only tool that hooks your live session. Blowhorn runs on your computer, under your own profile, across more than one platform.
 - [Blowhorn vs Typefully](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-typefully/index.md): Typefully writes and sends from the cloud. Blowhorn runs as you, on your own computer, under your own profile.
 - [Blowhorn vs Waalaxy](/pr-preview/pr-850/resources/videos/comparisons/blowhorn-vs-waalaxy/index.md): Waalaxy's cloud login asks for your password and your 2FA secret. Blowhorn keeps the session on your own computer, under your own profile.
 - [Start a post from the page you are reading](/pr-preview/pr-850/resources/articles/tip-capture-from-any-page/index.md): Drag Blowhorn: capture to your bookmarks bar once. Then select a line on any page and click it. Blowhorn opens a new …

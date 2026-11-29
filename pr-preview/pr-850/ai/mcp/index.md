@@ -1,12 +1,12 @@
 # Blowhorn MCP server
 
-> Connect any AI assistant to your Blowhorn workspace. The hosted Blowhorn MCP server serves seven read-only tools over Streamable HTTP, backed by OAuth 2.1 or Bearer authentication.
+> Connect any AI assistant to your Blowhorn workspace. The hosted Blowhorn MCP server serves nine tools over Streamable HTTP, backed by OAuth 2.1 or Bearer authentication: seven reads, and two writes that queue a draft for your approval.
 
 ## How it works
 
 1. Get your endpoint: Blowhorn's hosted MCP server runs at https://mcp.blowhorn.ai/mcp over Streamable HTTP.
 2. Connect your assistant: One command or a JSON config block points your MCP client at the server. Sign in with OAuth 2.1 or a Bearer token.
-3. Say what you want: Your assistant inspects your scheduled posts, queue, events, and platform sessions without changing any live data.
+3. Say what you want: Your assistant inspects your scheduled posts, queue, events, and platform sessions, and can queue a draft for your approval. It cannot approve or publish on its own.
 
 `terminal`
 
@@ -39,7 +39,7 @@ claude mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp
 # claude mcp list
 blowhorn: https://mcp.blowhorn.ai/mcp (HTTP) - Connected
 
-# the seven read-only tools served by the hosted MCP server
+# the nine tools served by the hosted MCP server
 listContentItems       read only, inspects queued and draft content
 getContentItem         read only, retrieves item details and assets
 getEvents              read only, views recent publish events and delivery logs
@@ -47,6 +47,8 @@ getConnections         read only, lists active platform channels and credentials
 listSchedules          read only, retrieves posting schedules
 getScheduleById        read only, inspects timing and recurrence rules
 getPlatformSessions    read only, checks active session status across platforms
+insertContentItem      write, queues a draft for your approval; needs content:write
+updateContentItem      write, updates a draft for your approval; needs content:write
 ```
 
 ## Where it pays off
@@ -138,7 +140,7 @@ Your own signed-in browser, through the Blowhorn extension, once you turn on You
 
 **Can I npx it?** Coming soon. Today, connect directly to the hosted server URL at https://mcp.blowhorn.ai/mcp.
 
-**Can the agent approve or publish on its own?** No. The hosted server is read-only and serves seven inspection tools. It does not post, schedule, or change anything. [How the MCP server keeps you in control](/docs/explanation/mcp-and-safety/) has the whole picture.
+**Can the agent approve or publish on its own?** No. The write tools need the content:write scope and queue a draft for your approval. An insert lands unapproved, and only a person approves it in the app. The hosted server cannot post, publish, or approve on its own. [How the MCP server keeps you in control](/docs/explanation/mcp-and-safety/) has the whole picture.
 
 **Where is the MCP server source?** The public [blowhorn-mcp repo](https://github.com/blowhorn-ai/blowhorn-mcp) on GitHub holds the launcher, the Claude Code and Cursor plugin manifests, the Gemini CLI extension, the agent skill and the listing files.
 

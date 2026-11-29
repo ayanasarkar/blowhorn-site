@@ -712,6 +712,14 @@ never a saved password, never a cookie's value except GitHub's
 <code>dotcom_user</code>, and never your history. The social links on a person's
 Blowhorn account may be shown on the step for recognition; they are never
 treated as permission to post.</p>
+<h2 id="troubleshooting-validation-errors">Troubleshooting validation errors</h2><p>If you encounter a validation error during Chrome profile discovery that mentions &quot;missing lastName&quot; or other missing fields, it means the system could not match your Chrome profile's account information with your organization's member data. The exact cause is still under investigation, and the error can appear intermittently.</p>
+<p><strong>To resolve this:</strong></p>
+<ol>
+<li>Click <strong>Discover</strong> again in the Confirm troops step to refresh the member data</li>
+<li>If the error persists, try logging out of Blowhorn and signing back in to refresh your local data</li>
+<li>Ensure your Chrome profile's account information (name, email) exactly matches your organization member record</li>
+</ol>
+<p>If the error appears, these steps usually let you continue setup. If it keeps appearing, please report it with the steps you tried.</p>
 <h2 id="before-you-start">Before you start</h2><ul>
 <li>Your account is reachable from this computer: <code>blowhorn store</code> says so. The
 mapping lives there, keyed by this computer's hostname, so it is the same
@@ -963,7 +971,7 @@ lets a profile post nowhere.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 23, 2026
+  Last modified November 29, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/map-chrome-profiles.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
     <div class="docs-contributor-resources">
@@ -1009,6 +1017,7 @@ lets a profile post nowhere.</li>
     <li><a href="#from-the-desktop-app">From the desktop app</a></li>
     <li><a href="#open-the-mapped-profile">Open the mapped profile</a></li>
     <li><a href="#confirm-troops-in-guided-setup">Confirm troops in guided setup</a></li>
+    <li><a href="#troubleshooting-validation-errors">Troubleshooting validation errors</a></li>
     <li><a href="#before-you-start">Before you start</a></li>
     <li><a href="#see-what-chrome-has">See what Chrome has</a></li>
     <li><a href="#let-blowhorn-propose-a-mapping">Let Blowhorn propose a mapping</a></li>
