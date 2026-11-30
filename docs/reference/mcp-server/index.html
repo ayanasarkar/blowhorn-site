@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ecea1e9ff1bd5a732bc7125ab252c4d4.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.5be7cc1e435dbf5241143b114d762988.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -1408,21 +1408,200 @@ Blowhorn desktop app has no screen for creating one.
 <a href="/docs/how-to/set-up/connect-mcp-client/#arcade">Arcade</a> registers this URL
 as a Remote MCP and leaves the OAuth client fields empty so dynamic
 client registration can run.</p>
-<p>Cloud serves nine tools through the gateway: seven reads,
-<code>listContentItems</code>, <code>getContentItem</code>, <code>getEvents</code>, <code>getConnections</code>,
-<code>listSchedules</code>, <code>getScheduleById</code> and <code>getPlatformSessions</code>, and two
-writes, <code>insertContentItem</code> and <code>updateContentItem</code>. The reads let a
-client review your queue, a post, your activity, your connections,
-where your social accounts are signed in and your schedules. The
-writes need the <code>content:write</code> scope. They queue content for human
-approval and do not approve or publish: an insert lands
-<code>approved=false</code> with a pending approval request, and only a person
-approves it in the app. Send an <code>Idempotency-Key</code> on
+<p>Cloud serves 14 tools through the gateway at Cloud 1.0.405 and later.
+Ten reads: <code>listContentItems</code>, <code>getContentItem</code>, <code>getEvents</code>,
+<code>getConnections</code>, <code>listSchedules</code>, <code>getScheduleById</code>,
+<code>getPlatformSessions</code>, <code>getMediaAssetQuota</code>, <code>listMediaAssets</code> and
+<code>getMediaAsset</code>. Four writes: <code>insertContentItem</code>, <code>updateContentItem</code>,
+<code>createMediaAsset</code> and <code>completeMediaAsset</code>. The first seven reads let
+a client review your queue, a post, your activity, your connections,
+where your social accounts are signed in and your schedules. The media
+reads and writes are for attaching an image or video, as in
+<a href="#upload-images-and-video">Upload images and video</a>. The writes need
+the <code>content:write</code> scope. <code>insertContentItem</code> and <code>updateContentItem</code>
+queue content for human approval and do not approve or publish: an
+insert lands <code>approved=false</code> with a pending approval request, and
+only a person approves it in the app. Send an <code>Idempotency-Key</code> on
 <code>insertContentItem</code> so a retry is safe. Send <code>expectedFingerprint</code>
 from the latest read on <code>updateContentItem</code>; a stale value answers 409
 and changes nothing. A token without <code>content:write</code> is refused with
 <code>403 insufficient_scope</code>. Where a tool needs an organization, pass it
 as the <code>organizationId</code> argument.</p>
+<h3 id="upload-images-and-video">Upload images and video</h3><p>An agent can attach an image or video to a content item. The bytes go
+from the agent straight to your own Google Drive; Cloud never carries
+them. The five media tools are <code>getMediaAssetQuota</code>, <code>listMediaAssets</code>
+and <code>getMediaAsset</code> (reads) and <code>createMediaAsset</code> and
+<code>completeMediaAsset</code> (writes, <code>content:write</code>). Only the <code>gdrive</code>
+backend is served.</p>
+<p>Before the first upload, connect Google Drive once, in a browser,
+through <code>GET /api/integrations/gdrive/authorize</code> on the same Cloud host
+you are signed in on (production and staging are different hosts, and a
+connection on one is not on the other). The agent cannot do this step
+and never signs in to Google.</p>
+<p>The flow:</p>
+<ol>
+<li><code>getMediaAssetQuota</code> lists the limits below and <code>driveConnections</code>,
+your live Drive connections (an empty array, never null, when there
+is none). <code>connectionId</code> is optional on create: omitted, your single
+live Drive connection is used. None named and none exist is <code>404</code>
+<code>meshery_cloud-3880</code>; several and none named is <code>400</code>
+<code>meshery_cloud-3871</code>, so pass one <code>id</code> from <code>driveConnections</code>.</li>
+<li><code>createMediaAsset</code> with <code>contentType</code>, <code>bytes</code>, <code>sha256</code>,
+<code>locationStripped</code> (<code>false</code> unless the agent removed location
+metadata before hashing) and <code>backend</code> <code>gdrive</code>. It answers a
+<code>pending</code> asset and an <code>upload</code> object: a Google resumable session
+<code>url</code>, <code>headers</code> and <code>expiresAt</code>.</li>
+<li><code>PUT</code> the bytes to that session URL in one request, with the
+<code>Content-Type</code> from <code>upload.headers</code> and no <code>Authorization</code> header.
+Cloud is not in this path. The session URL is a one-file grant:
+never store it, log it or put it in a content item.</li>
+<li><code>completeMediaAsset</code> checks the stored file against the declared
+size, type and SHA-256 and makes the asset <code>ready</code>. Completing a
+<code>ready</code> asset again is <code>200</code> and changes nothing, so a retry is
+safe. A <code>409</code> <code>meshery_cloud-3881</code> means the file is not in Drive
+yet: the asset stays <code>pending</code>, retry after the upload finishes.</li>
+<li><code>insertContentItem</code> or <code>updateContentItem</code> with <code>mediaAssetIds</code>: at
+most 20 distinct <code>ready</code> assets of the organization, or the write is
+<code>400</code> <code>meshery_cloud-3879</code>.</li>
+<li>A human approves. There is no hosted approve or post tool, and
+approval stays with a person in the app.</li>
+</ol>
+<p><code>updateMediaAsset</code>, delete, download and the signed content relay are
+not hosted tools: changing retention can shorten it, which acts as a
+delete, and a download URL is a bearer grant that an AI app must not
+hold. A <code>rejected</code> or <code>expired</code> asset, or one past its <code>retainUntil</code>,
+answers <code>409</code> <code>meshery_cloud-3874</code> to a complete.</p>
+<p>Limits (defaults; <code>getMediaAssetQuota</code> is the source of truth for the
+caller):</p>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Limit</th>
+      <th scope="col">Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Content types</td>
+      <td><code>image/png</code>, <code>image/jpeg</code>, <code>image/gif</code>, <code>image/webp</code>, <code>image/heic</code>, <code>video/mp4</code>, <code>video/quicktime</code>, <code>video/webm</code></td>
+    </tr>
+    <tr>
+      <td>Largest image</td>
+      <td>20 MiB</td>
+    </tr>
+    <tr>
+      <td>Largest video</td>
+      <td>2 GiB (the schema also caps one <code>PUT</code> at 5 GiB)</td>
+    </tr>
+    <tr>
+      <td>Upload window</td>
+      <td>86400 seconds from create</td>
+    </tr>
+    <tr>
+      <td>Retention</td>
+      <td>30 days by default, 90 days at most</td>
+    </tr>
+    <tr>
+      <td>Storage per organization</td>
+      <td>50 GiB (<code>bytesLimit</code>; 0 means no limit). <code>bytesUsed</code> is <code>null</code> when it could not be measured, never a made-up 0</td>
+    </tr>
+    <tr>
+      <td>Pending uploads</td>
+      <td>10 per OAuth client and 25 per user (0 means no cap)</td>
+    </tr>
+    <tr>
+      <td>Request rate (<code>media_assets</code>)</td>
+      <td>10 requests per second, burst 200</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Past a pending cap, create answers <code>429</code> <code>meshery_cloud-3882</code> with
+<code>Retry-After: 60</code>. Complete or wait out the pending assets, then retry.</p>
+<p>Errors (<code>meshery_cloud-3870</code> to <code>meshery_cloud-3882</code>):</p>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Code</th>
+      <th scope="col">HTTP</th>
+      <th scope="col">Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>meshery_cloud-3870</code></td>
+      <td>400</td>
+      <td>The id in the path is not a UUID</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3871</code></td>
+      <td>400</td>
+      <td>Invalid payload, including several Drive connections with none named</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3872</code></td>
+      <td>404</td>
+      <td>Not found, or the caller is not a member of the organization</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3873</code></td>
+      <td>409</td>
+      <td>The upload would exceed <code>bytesLimit</code></td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3874</code></td>
+      <td>409</td>
+      <td>The asset's status does not accept the call</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3875</code></td>
+      <td>409</td>
+      <td>Complete rejected the file for its size, type or checksum (the file is trashed)</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3876</code></td>
+      <td>502</td>
+      <td>Google Drive refused or failed</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3877</code></td>
+      <td>403</td>
+      <td>The content URL signature is bad or has lapsed</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3878</code></td>
+      <td>500</td>
+      <td>A database, key or <code>SERVER_BASE_URL</code> failure</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3879</code></td>
+      <td>400</td>
+      <td>A <code>mediaAssetIds</code> entry is not a live <code>ready</code> asset of the organization</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3880</code></td>
+      <td>404</td>
+      <td><code>connectionId</code> is not the caller's live Drive connection, or none was named and the caller has none</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3881</code></td>
+      <td>409</td>
+      <td>Complete while the file is not in Drive yet: retry</td>
+    </tr>
+    <tr>
+      <td><code>meshery_cloud-3882</code></td>
+      <td>429</td>
+      <td>Too many pending uploads</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>A token without <code>content:write</code> is refused with <code>403</code> <code>insufficient_scope</code>
+before any of these.</p>
 <h3 id="where-an-account-is-signed-in">Where an account is signed in</h3><p><code>getPlatformSessions</code> answers &quot;where is X @blowhorn_ai signed in?&quot;. The tool
 is read-only and needs the <code>connections:read</code> scope. When a Blowhorn desktop
 app reports the browser sign-ins it holds, the tool lists the matching ones:
@@ -1611,6 +1790,7 @@ environment the server's subprocesses inherit.</p>
     <li><a href="#what-it-does-not-do">What it does not do</a>
       <ul>
         <li><a href="#the-interim-hosted-gateway">The interim hosted gateway</a></li>
+        <li><a href="#upload-images-and-video">Upload images and video</a></li>
         <li><a href="#where-an-account-is-signed-in">Where an account is signed in</a></li>
       </ul>
     </li>

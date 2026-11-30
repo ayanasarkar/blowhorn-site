@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ecea1e9ff1bd5a732bc7125ab252c4d4.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.5be7cc1e435dbf5241143b114d762988.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -959,7 +959,7 @@
 </figure>
 <p>Output: json with <code>--json</code>, text otherwise.</p>
 <h2 id="blowhorn-auth-sign-up">blowhorn auth sign-up</h2><p>Create a Blowhorn account from the command line, with no browser.</p>
-<p>Asks Blowhorn for a sign-up challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives, the same command with <code>--signup-id</code> and <code>--code</code> verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way <code>blowhorn auth login</code> does. The token, your password and the sign-up verifier are never printed. <code>--password-stdin</code> reads the password from stdin (preferred for agents); <code>--password</code> is also accepted. <code>--json</code> prints one object and never prompts. <code>--resend</code> asks Blowhorn to email a new code for a sign-up started on this computer. <code>--dry-run</code> names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use <code>blowhorn auth login --sign-up</code>.</p>
+<p>Asks Blowhorn for a sign-up challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with <code>--signup-id</code> and <code>--code</code> verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way <code>blowhorn auth login</code> does. The token, your password and the sign-up verifier are never printed. <code>--password-stdin</code> reads the password from stdin (preferred for agents); <code>--password</code> is also accepted. <code>--json</code> prints one object and never prompts. <code>--resend</code> asks Blowhorn to email a new code for a sign-up started on this computer. <code>--dry-run</code> names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use <code>blowhorn auth login --sign-up</code>.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>

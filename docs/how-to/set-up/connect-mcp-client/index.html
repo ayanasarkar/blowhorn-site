@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ecea1e9ff1bd5a732bc7125ab252c4d4.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.5be7cc1e435dbf5241143b114d762988.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -613,18 +613,22 @@
   <h1 class="h1">Connect an AI assistant over MCP</h1>
   <p class="body-lg docs-lead">Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at <a href="https://mcp.blowhorn.ai/mcp">https://mcp.blowhorn.ai/mcp</a>.</p>
   <p>Connect an MCP client to Blowhorn's hosted MCP server at
-<code>https://mcp.blowhorn.ai/mcp</code>. The server is Streamable HTTP. It serves
-seven read tools: <code>listContentItems</code>, <code>getContentItem</code>, <code>getEvents</code>,
-<code>getConnections</code>, <code>listSchedules</code>, <code>getScheduleById</code> and
-<code>getPlatformSessions</code>, and two write tools, <code>insertContentItem</code> and
-<code>updateContentItem</code>. The writes need the <code>content:write</code> scope. They
-queue content for human approval and do not approve or publish: an
-insert lands <code>approved=false</code> with a pending approval request. Send an
-<code>Idempotency-Key</code> on insert, and <code>expectedFingerprint</code> from the latest
-read on update. A token without <code>content:write</code> is refused with
-<code>403 insufficient_scope</code>. The server serves tools only: no prompts,
-resources, or sampling. Where a tool needs an organization, pass it as
-the <code>organizationId</code> argument.</p>
+<code>https://mcp.blowhorn.ai/mcp</code>. The server is Streamable HTTP. At Cloud
+1.0.405 and later it serves 14 tools. Ten reads: <code>listContentItems</code>,
+<code>getContentItem</code>, <code>getEvents</code>, <code>getConnections</code>, <code>listSchedules</code>,
+<code>getScheduleById</code>, <code>getPlatformSessions</code>, <code>getMediaAssetQuota</code>,
+<code>listMediaAssets</code> and <code>getMediaAsset</code>. Four writes: <code>insertContentItem</code>,
+<code>updateContentItem</code>, <code>createMediaAsset</code> and <code>completeMediaAsset</code>. The
+writes need the <code>content:write</code> scope. <code>insertContentItem</code> and
+<code>updateContentItem</code> queue content for human approval and do not approve
+or publish: an insert lands <code>approved=false</code> with a pending approval
+request. Send an <code>Idempotency-Key</code> on insert, and
+<code>expectedFingerprint</code> from the latest read on update. A token without
+<code>content:write</code> is refused with <code>403 insufficient_scope</code>. The media
+writes upload an image or video through your Google Drive, as in
+<a href="#upload-images-and-video">Upload images and video</a>. The server serves
+tools only: no prompts, resources, or sampling. Where a tool needs an
+organization, pass it as the <code>organizationId</code> argument.</p>
 <p>Sign in with OAuth when the client can. A client that supports MCP
 OAuth 2.1 needs only the URL. Dynamic client registration and PKCE are
 on. The resource is <code>https://mcp.blowhorn.ai/mcp</code>. The authorization
@@ -909,10 +913,11 @@ custom MCP server. Grok Bot runs in the cloud, so it cannot start
 Blowhorn's local server on your Mac. It connects to the hosted server
 at <code>https://mcp.blowhorn.ai/mcp</code>. No token or header is needed for the
 add step: you sign in with OAuth.</p>
-<p>The hosted server has the nine tools named at the top of this page, so
+<p>The hosted server has the 14 tools named at the top of this page, so
 your bot can read your queue, a post, your activity, your connections,
-where your social accounts are signed in and your schedules, and can
-queue a draft for your approval. The writes need <code>content:write</code>. They
+where your social accounts are signed in and your schedules, can
+queue a draft for your approval, and can upload an image or video
+through your Google Drive. The writes need <code>content:write</code>. They
 do not approve or publish. To publish after you approve, use the
 <a href="/docs/how-to/publish/post-content/">CLI</a> or
 <a href="/docs/reference/cli/blowhorn-axi/">blowhorn-axi</a> on the Mac where
@@ -942,7 +947,7 @@ in, or create a new Blowhorn account there. Approve access.</p>
 <p>Which Blowhorn tools do you have? Then list my Blowhorn
 connections.</p>
 </blockquote>
-<p>The bot should list the nine tools above and answer from
+<p>The bot should list the 14 tools above and answer from
 <code>getConnections</code>. Where a tool needs an organization, it is passed
 as the <code>organizationId</code> argument.</p>
 </li>
@@ -974,10 +979,35 @@ as Arcade's Atlassian remote MCP guide.</li>
 <li>Save, then complete the Blowhorn OAuth sign-in.</li>
 <li>Pick the tools in an MCP Gateway.</li>
 </ol>
-<p>The tools are the nine tools named at the top of this page.
+<p>The tools are the 14 tools named at the top of this page.
 This is a connection in your Arcade account. Blowhorn is not listed in
 Arcade's public catalog.</p>
 <p><a href="https://docs.arcade.dev/en/operate/governance/remote-mcp-servers">Arcade Remote MCP docs</a>.</p>
+<h2 id="upload-images-and-video">Upload images and video</h2><p>Before the first upload, connect Google Drive once, in a browser,
+through <code>GET /api/integrations/gdrive/authorize</code> on the same Cloud host
+you are signed in on. The agent cannot do this step and never signs in
+to Google. Only the <code>gdrive</code> backend is served.</p>
+<ol>
+<li><code>getMediaAssetQuota</code> lists the limits and your live
+<code>driveConnections</code> (an empty array, never null, when there is none).</li>
+<li><code>createMediaAsset</code> with <code>contentType</code>, <code>bytes</code>, <code>sha256</code>,
+<code>locationStripped</code> and <code>backend</code> <code>gdrive</code>. It answers a <code>pending</code>
+asset and a Google resumable session URL.</li>
+<li><code>PUT</code> the bytes to that session URL with the <code>Content-Type</code> and no
+<code>Authorization</code> header. Cloud is not in this path. Never store or
+log the session URL.</li>
+<li><code>completeMediaAsset</code> makes the asset <code>ready</code>. Completing a <code>ready</code>
+asset again is <code>200</code>. If the file is not in Drive yet, you get <code>409</code>
+<code>meshery_cloud-3881</code>; retry after the upload finishes.</li>
+<li><code>insertContentItem</code> or <code>updateContentItem</code> with <code>mediaAssetIds</code> (at
+most 20 distinct ready assets).</li>
+<li>A human approves in the app. There is no hosted approve or post
+tool.</li>
+</ol>
+<p>Limits, error codes (<code>meshery_cloud-3870</code> to <code>meshery_cloud-3882</code>) and
+the optional <code>connectionId</code> rules are in the
+<a href="/docs/reference/mcp-server/#upload-images-and-video">MCP server reference</a>.
+A token without <code>content:write</code> is refused with <code>403 insufficient_scope</code>.</p>
 <h2 id="authentication">Authentication</h2><h3 id="create-an-account-as-an-agent">Create an account as an agent</h3><p>If you do not have a Blowhorn account yet, do not look for an MCP tool
 that creates one. The <code>auth_sign_up</code> tool is intentionally not
 exposed, because account creation is consequential. Create the
@@ -1094,7 +1124,7 @@ completes sign-in once.</li>
 <li><strong>A tool call returns 401 after the client connected.</strong> The sign-in
 expired, or the token was revoked. Sign in again, or create a new
 token and update the header.</li>
-<li><strong>The tool list is not the nine tools.</strong> The client is pointed
+<li><strong>The tool list is not the 14 tools.</strong> The client is pointed
 at a different server. Set the URL to <code>https://mcp.blowhorn.ai/mcp</code>
 and remove any command that starts a local process.</li>
 <li><strong>A browser shows a JSON error at <code>/mcp</code>.</strong> That is expected. See
@@ -1169,6 +1199,7 @@ CLI, for an assistant that runs shell commands instead of MCP</li>
         <li><a href="#arcade">Arcade</a></li>
       </ul>
     </li>
+    <li><a href="#upload-images-and-video">Upload images and video</a></li>
     <li><a href="#authentication">Authentication</a>
       <ul>
         <li><a href="#create-an-account-as-an-agent">Create an account as an agent</a></li>
