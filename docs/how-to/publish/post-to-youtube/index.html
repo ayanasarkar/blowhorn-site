@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.99776eb13a645483f2b7804b4a1a0b86.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ecea1e9ff1bd5a732bc7125ab252c4d4.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -277,12 +277,16 @@
     <a href="/docs/how-to/set-up/finish-setup/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upfinish-setup"><span class="">Finish setup on this computer</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcheck-onboarding-li">
     <a href="/docs/how-to/set-up/check-onboarding/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcheck-onboarding"><span class="">Check that onboarding still finishes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcreate-an-account-as-an-agent-li">
+    <a href="/docs/how-to/set-up/create-an-account-as-an-agent/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcreate-an-account-as-an-agent"><span class="">Create an account as an agent</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upinstall-the-chrome-extension-li">
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
+    <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-mcp-client-li">
     <a href="/docs/how-to/set-up/connect-mcp-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-mcp-client"><span class="">Connect an AI assistant over MCP</span></a>
   </li>
@@ -513,6 +517,8 @@
     <a href="/docs/reference/cli/star/" title="blowhorn star" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistar"><span class="">star</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistop-li">
     <a href="/docs/reference/cli/stop/" title="blowhorn stop" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistop"><span class="">stop</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistorage-li">
+    <a href="/docs/reference/cli/storage/" title="blowhorn storage" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistorage"><span class="">storage</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistore-li">
     <a href="/docs/reference/cli/store/" title="blowhorn store" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistore"><span class="">store</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliunfollow-li">
@@ -761,7 +767,36 @@ Studio opens, not shortened. <code>&lt;</code> and <code>&gt;</code> are refused
 <p>Once the file is attached, Studio has already saved the upload as
 private, including during a dry fire through Google Chrome or a walk
 that later stops. Delete that draft in YouTube Studio if you do not want
-it. A retry starts a new upload; it does not resume the leftover draft.</p>
+it. Blowhorn records that leftover draft for the row on this computer.
+A later post of the same row (the same file, channel, title, description
+and visibility) is held, and the file is not attached again. The run
+summary for that hold says &quot;held (Studio draft to resolve)&quot;. A hold for
+a daily cap still says &quot;held (daily cap)&quot;. The report
+names the draft: its title, when it was attached, and the video id or
+Studio address when the walk read one. Delete or finish the draft in
+YouTube Studio, then clear Blowhorn's record:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --resolve-studio-draft --platform youtube --profile your-profile</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>That clears the record for each pending YouTube upload the same post
+would run. It does not open Chrome, attach a file, or mark the activity
+done. The next post of the row attaches again. A post that clicks
+Studio's final button clears the record too. The Data API path keeps
+its own resumable upload and leaves this record where it is. A preview
+that does not download the file (<code>blowhorn post --dry-run</code> without a
+dry fire) cannot see the record, because the record is keyed by the
+file. Changing the title, the file, the channel or the visibility is a
+different row.</p>
 <p>Through the Data API, which is experimental for uploads and has not
 been live-verified, the same row is sent as a resumable upload under
 your own OAuth client. The file goes in chunks (8 MiB by default, in
@@ -1046,7 +1081,7 @@ the HTML report.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 26, 2026
+  Last modified November 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/publish/post-to-youtube.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
     <div class="docs-contributor-resources">

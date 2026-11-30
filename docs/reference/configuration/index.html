@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.99776eb13a645483f2b7804b4a1a0b86.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ecea1e9ff1bd5a732bc7125ab252c4d4.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -277,12 +277,16 @@
     <a href="/docs/how-to/set-up/finish-setup/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upfinish-setup"><span class="">Finish setup on this computer</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcheck-onboarding-li">
     <a href="/docs/how-to/set-up/check-onboarding/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcheck-onboarding"><span class="">Check that onboarding still finishes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcreate-an-account-as-an-agent-li">
+    <a href="/docs/how-to/set-up/create-an-account-as-an-agent/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcreate-an-account-as-an-agent"><span class="">Create an account as an agent</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upinstall-the-chrome-extension-li">
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
+    <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-mcp-client-li">
     <a href="/docs/how-to/set-up/connect-mcp-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-mcp-client"><span class="">Connect an AI assistant over MCP</span></a>
   </li>
@@ -513,6 +517,8 @@
     <a href="/docs/reference/cli/star/" title="blowhorn star" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistar"><span class="">star</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistop-li">
     <a href="/docs/reference/cli/stop/" title="blowhorn stop" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistop"><span class="">stop</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistorage-li">
+    <a href="/docs/reference/cli/storage/" title="blowhorn storage" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistorage"><span class="">storage</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistore-li">
     <a href="/docs/reference/cli/store/" title="blowhorn store" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistore"><span class="">store</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliunfollow-li">
@@ -791,6 +797,12 @@ environment variables.</p>
       <td><code>BLOWHORN_POINTER_CLICK_HOLD_MIN_MS</code>, <code>BLOWHORN_POINTER_CLICK_HOLD_MAX_MS</code>, <code>BLOWHORN_POINTER_KEY_DWELL_MIN_MS</code>, <code>BLOWHORN_POINTER_KEY_DWELL_MAX_MS</code>, <code>BLOWHORN_POINTER_HOVER_PAUSE_MIN_MS</code>, <code>BLOWHORN_POINTER_HOVER_PAUSE_MAX_MS</code></td>
       <td>40, 140, 25, 90, 50, 250</td>
       <td>How long a click stays held, how long a key stays pressed, and the pause after the pointer arrives before a click, all in milliseconds (see below)</td>
+    </tr>
+    <tr>
+      <td><code>defaults.humanisation_mode</code></td>
+      <td><code>BLOWHORN_HUMANISATION_MODE</code></td>
+      <td><code>v1</code></td>
+      <td>How typing, the pointer and scrolling are paced from the dials above: <code>v1</code> as Blowhorn has always paced them, or <code>v2</code>, shaped more like a person's, with anything a person could not do refused (see below)</td>
     </tr>
     <tr>
       <td><code>defaults.logs.directory</code></td>
@@ -1096,6 +1108,10 @@ not read and is not brought into your account.</p>
       <td>Pointer timing</td>
       <td><a href="#pointer-timing">#pointer-timing</a></td>
     </tr>
+    <tr>
+      <td>Humanisation mode</td>
+      <td><a href="#humanisation-mode">#humanisation-mode</a></td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -1103,6 +1119,13 @@ not read and is not brought into your account.</p>
 <h3 id="typing-pauses">Typing pauses</h3><p>Short hesitations between keys (<code>defaults.typing_micro_pause_chance_pct</code>, 7 percent, for <code>defaults.typing_micro_pause_min_ms</code> to <code>defaults.typing_micro_pause_max_ms</code>, 50 to 220 milliseconds) and longer pauses every so many keys (<code>defaults.typing_long_pause_min_chars</code> to <code>defaults.typing_long_pause_max_chars</code>, 45 to 85 keys, for <code>defaults.typing_long_pause_min_ms</code> to <code>defaults.typing_long_pause_max_ms</code>, 350 to 1250 milliseconds). Playwright only: the extension driver sends one key per message and runs no pause plan, so on that driver these dials change nothing, and the editor says so rather than letting them look live.</p>
 <h3 id="typing-mistakes">Typing mistakes</h3><p>Whether a typed entry may include a wrong key that is then corrected (<code>defaults.typing_allow_mistakes</code>, on), how often (<code>defaults.typing_mistake_rate_pct</code>, 3 percent), at most how many per entry (<code>defaults.typing_max_mistakes_per_entry</code>, 4), only in entries at least this long (<code>defaults.typing_mistake_min_text_length</code>, 20 keys), and the pauses around the correction (<code>defaults.typing_mistake_pause_min_ms</code> to <code>defaults.typing_mistake_pause_max_ms</code>, 80 to 350 milliseconds after the wrong key, then <code>defaults.typing_mistake_delay_min_ms</code> to <code>defaults.typing_mistake_delay_max_ms</code>, 55 to 170 milliseconds after the correction). Playwright only, for the same reason as pauses, and never on sign-in: a credential entry is typed exactly, whatever these dials say. Set the rate to 0, or mistakes off, to type with no corrections at all.</p>
 <h3 id="pointer-timing">Pointer timing</h3><p>How long a click stays held (<code>defaults.pointer_click_hold_min_ms</code> to <code>defaults.pointer_click_hold_max_ms</code>, 40 to 140 milliseconds), how long a key stays pressed when a driver sends press and release as two events (<code>defaults.pointer_key_dwell_min_ms</code> to <code>defaults.pointer_key_dwell_max_ms</code>, 25 to 90 milliseconds), and the pause after the pointer arrives before a click (<code>defaults.pointer_hover_pause_min_ms</code> to <code>defaults.pointer_hover_pause_max_ms</code>, 50 to 250 milliseconds). The hover pause is shared by both drivers; the hold and dwell apply where a driver sends the two events, and Playwright's own click and keyboard type keep their own gaps.</p>
+<h3 id="humanisation-mode">Humanisation mode</h3><p><code>defaults.humanisation_mode</code> (<code>BLOWHORN_HUMANISATION_MODE</code>) chooses how the dials above become keystrokes, pointer moves and scrolls. <code>v1</code>, the built-in, paces them as Blowhorn always has. <code>v2</code> reads the same dials and shapes them more like a person's:</p>
+<ul>
+<li><strong>Typing</strong> keeps the speed the delay band and the target duration set, but the gap between two keys varies the way a person's does: common letter pairs come faster, a shifted key or two keys under one finger slower, a word now and then in a quick burst. Thinking pauses (the long-pause band) come between words, mostly after a sentence ends. Mistakes keep the mistake dials' rate and cap, and are of several kinds (a neighbouring key, two keys swapped, an extra key, a key left out), sometimes noticed a key or two later and corrected with Backspace.</li>
+<li><strong>The pointer</strong> reaches a target in the time a hand takes for that distance, sometimes passes it and comes back, and rests on it for the hover band (sometimes a little longer, as if reading) before the click, drifting a pixel or two.</li>
+<li><strong>Scrolling</strong> to bring something into view turns the wheel in slowing steps with a pause to read between them, instead of one jump, and sometimes scrolls a little past and back. When the wheel cannot bring it (it sits in a panel of its own, or off to one side), the page's own scroll finishes the job. A click on something off screen still brings it into view in one step.</li>
+</ul>
+<p><code>v2</code> also refuses, by name, an act no person could make: keys typed faster or more evenly than any hand types (a delay band of about 22 milliseconds a key or less is refused for any entry of nine keys or more, rather than typed), a pointer that jumps, or a press on a point that no longer hits what was aimed at. Nothing is typed or pressed, that item of work fails, and nothing is retried. <code>v2</code> applies to runs the Rust engine drives; leave it at <code>v1</code> unless you mean to try it.</p>
 <h2 id="approval-mode">Approval mode</h2><p><code>defaults.approval.mode</code> decides whose writing is enough to publish.
 <code>off</code> - the built-in - is the behaviour Blowhorn has always had: whoever
 writes a content activity sets its <code>Approved?</code>, and actions that publish
@@ -1266,7 +1289,7 @@ per-command flag.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 27, 2026
+  Last modified November 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/configuration.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
     <div class="docs-contributor-resources">
@@ -1332,6 +1355,7 @@ per-command flag.</p>
         <li><a href="#typing-pauses">Typing pauses</a></li>
         <li><a href="#typing-mistakes">Typing mistakes</a></li>
         <li><a href="#pointer-timing">Pointer timing</a></li>
+        <li><a href="#humanisation-mode">Humanisation mode</a></li>
       </ul>
     </li>
     <li><a href="#approval-mode">Approval mode</a></li>

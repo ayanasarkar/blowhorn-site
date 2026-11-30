@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.99776eb13a645483f2b7804b4a1a0b86.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ecea1e9ff1bd5a732bc7125ab252c4d4.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -277,12 +277,16 @@
     <a href="/docs/how-to/set-up/finish-setup/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upfinish-setup"><span class="">Finish setup on this computer</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcheck-onboarding-li">
     <a href="/docs/how-to/set-up/check-onboarding/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcheck-onboarding"><span class="">Check that onboarding still finishes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcreate-an-account-as-an-agent-li">
+    <a href="/docs/how-to/set-up/create-an-account-as-an-agent/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcreate-an-account-as-an-agent"><span class="">Create an account as an agent</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upinstall-the-chrome-extension-li">
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
+    <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-mcp-client-li">
     <a href="/docs/how-to/set-up/connect-mcp-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-mcp-client"><span class="">Connect an AI assistant over MCP</span></a>
   </li>
@@ -513,6 +517,8 @@
     <a href="/docs/reference/cli/star/" title="blowhorn star" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistar"><span class="">star</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistop-li">
     <a href="/docs/reference/cli/stop/" title="blowhorn stop" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistop"><span class="">stop</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistorage-li">
+    <a href="/docs/reference/cli/storage/" title="blowhorn storage" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistorage"><span class="">storage</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistore-li">
     <a href="/docs/reference/cli/store/" title="blowhorn store" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistore"><span class="">store</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliunfollow-li">
@@ -606,7 +612,7 @@
 </nav><div class="prose docs-page">
   <h1 class="h1">blowhorn uninstall</h1>
   <p class="body-lg docs-lead">Remove Blowhorn from this machine.</p>
-  <!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+  <!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 <p><a id="blowhorn-uninstall"></a></p>
 <p>Remove Blowhorn from this machine: the background service (the ai.blowhorn.service LaunchAgent, booted out and its file removed), the Chrome native host (the com.blowhorn.chrome_extension manifest, its launcher under ~/Library/Application Support/Blowhorn, and the every-profile install entries 'chrome extension-install <code>--all-profiles</code>' wrote), the ~/.local/bin/blowhorn launcher tools/install.sh wrote (a launcher without the installer's marker is kept), the marked PATH block in ~/.zshrc, ~/.bashrc and ~/.config/fish/config.fish (only the block comes out; the rest of each file stays), /Applications/Blowhorn.app (the bundle first unregisters its own Login Items entries - open at login and the background service - through its <code>--unregister-login-items</code>; a bundle too old to have it is reported not unregistered, naming System Settings &gt; General &gt; Login Items as the step left to you), and the checkout's venv/ (<code>--venv-dir</code>, else <code>BLOWHORN_VENV_DIR</code>, else &lt;checkout&gt;/venv, removed only when it holds pyvenv.cfg), node_modules/, desktop/node_modules/ and data/logs/. Every item is reported as removed, not present, not checked, kept, not unregistered or failed, in that order; a failed or not-unregistered item is reported and the run goes on, exiting 1 at the end. The sign-in on this machine (the Keychain item, the account record, and the guided setup progress) is removed on every uninstall. Local data is kept and named -- the store connection file an older version wrote (no longer read), the desktop app's state, Blowhorn's own Chrome trees and the checkout's data/cache/ (each profile's runtime state) -- unless <code>--purge</code> is given, which removes it after you type <code>purge</code> at the prompt (or pass <code>--yes</code>, which <code>--json</code> needs); your Blowhorn account is never touched. Nothing under a Chrome profile is read or written: nobody is signed out of Chrome, Google Chrome stays installed, and the extension stays on the Chrome Web Store. Refused by name, in a dry run too, while a scheduler tick, a service pass, an extension run, Blowhorn.app, a desktop app started from this checkout or, with <code>--purge</code>, a Chrome on ~/.blowhorn is running, and while a write-back spool this run removes (under the checkout's data/logs/, or the app's state under <code>--purge</code>) holds run records that have not reached the shared store (run <code>blowhorn store --replay-spool</code> first, or pass <code>--discard-unsynced-runs</code> when the store will never be reachable again); a spool in any other log directory is left in place and named with its count. <code>--dry-run</code> lists every item and removes nothing. ./tools/uninstall.sh at the checkout root runs the same code with the system Python once the venv is gone. <code>--from-trash</code> is the run the app makes on itself after you drag it to the Trash, before the Trash is emptied: purge scope is forced, the bundle is looked for in ~/.Trash as well as /Applications and removing it takes it out of the Trash, and the Login Items entry of a bundle that is already gone is reported instead of failing the run. macOS only; Linux and any other platform are refused by name.</p>
 <figure class="term term-output" data-lang="text">
@@ -718,7 +724,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 24, 2026
+  Last modified November 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/uninstall.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
     <div class="docs-contributor-resources">

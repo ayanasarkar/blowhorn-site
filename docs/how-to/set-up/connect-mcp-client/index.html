@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.99776eb13a645483f2b7804b4a1a0b86.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ecea1e9ff1bd5a732bc7125ab252c4d4.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -277,12 +277,16 @@
     <a href="/docs/how-to/set-up/finish-setup/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upfinish-setup"><span class="">Finish setup on this computer</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcheck-onboarding-li">
     <a href="/docs/how-to/set-up/check-onboarding/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcheck-onboarding"><span class="">Check that onboarding still finishes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcreate-an-account-as-an-agent-li">
+    <a href="/docs/how-to/set-up/create-an-account-as-an-agent/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcreate-an-account-as-an-agent"><span class="">Create an account as an agent</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upinstall-the-chrome-extension-li">
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
+    <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-docshow-toset-upconnect-mcp-client-li">
     <a href="/docs/how-to/set-up/connect-mcp-client/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-mcp-client"><span class="td-sidebar-nav-active-item">Connect an AI assistant over MCP</span></a>
   </li>
@@ -513,6 +517,8 @@
     <a href="/docs/reference/cli/star/" title="blowhorn star" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistar"><span class="">star</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistop-li">
     <a href="/docs/reference/cli/stop/" title="blowhorn stop" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistop"><span class="">stop</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistorage-li">
+    <a href="/docs/reference/cli/storage/" title="blowhorn storage" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistorage"><span class="">storage</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistore-li">
     <a href="/docs/reference/cli/store/" title="blowhorn store" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistore"><span class="">store</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliunfollow-li">
@@ -900,16 +906,16 @@ Blowhorn API token as a Bearer token instead.
 <a href="https://docs.x.ai/grok/connectors">Vendor docs</a>.</p>
 <h3 id="grok-bot">Grok Bot</h3><p>Blowhorn is not in Grok Bot's connector catalog yet. Add it as a
 custom MCP server. Grok Bot runs in the cloud, so it cannot start
-Blowhorn's local server on your computer. It connects to the hosted
-server at <code>https://mcp.blowhorn.ai/mcp</code>. No token or header is needed
-for the add step: you sign in with OAuth.</p>
+Blowhorn's local server on your Mac. It connects to the hosted server
+at <code>https://mcp.blowhorn.ai/mcp</code>. No token or header is needed for the
+add step: you sign in with OAuth.</p>
 <p>The hosted server has the nine tools named at the top of this page, so
 your bot can read your queue, a post, your activity, your connections,
 where your social accounts are signed in and your schedules, and can
 queue a draft for your approval. The writes need <code>content:write</code>. They
 do not approve or publish. To publish after you approve, use the
 <a href="/docs/how-to/publish/post-content/">CLI</a> or
-<a href="/docs/reference/cli/blowhorn-axi/">blowhorn-axi</a> on the computer where
+<a href="/docs/reference/cli/blowhorn-axi/">blowhorn-axi</a> on the Mac where
 Blowhorn runs, or the desktop app's own process described in the
 <a href="/docs/reference/mcp-server/">MCP server reference</a>.</p>
 <ol>
@@ -972,7 +978,13 @@ as Arcade's Atlassian remote MCP guide.</li>
 This is a connection in your Arcade account. Blowhorn is not listed in
 Arcade's public catalog.</p>
 <p><a href="https://docs.arcade.dev/en/operate/governance/remote-mcp-servers">Arcade Remote MCP docs</a>.</p>
-<h2 id="authentication">Authentication</h2><h3 id="get-a-blowhorn-api-token">Get a Blowhorn API token</h3><p>Use this when the client cannot finish OAuth. The Blowhorn desktop app
+<h2 id="authentication">Authentication</h2><h3 id="create-an-account-as-an-agent">Create an account as an agent</h3><p>If you do not have a Blowhorn account yet, do not look for an MCP tool
+that creates one. The <code>auth_sign_up</code> tool is intentionally not
+exposed, because account creation is consequential. Create the
+account with <code>blowhorn auth sign-up</code> or <code>blowhorn-axi auth sign-up</code>,
+then come back here for a token. The steps are in
+<a href="/docs/how-to/set-up/create-an-account-as-an-agent/">Create an account as an agent</a>.</p>
+<h3 id="get-a-blowhorn-api-token">Get a Blowhorn API token</h3><p>Use this when the client cannot finish OAuth. The Blowhorn desktop app
 has no screen for creating a token. Create it on your Blowhorn
 account's web page:</p>
 <ol>
@@ -1056,8 +1068,8 @@ the token by ID instead. List your tokens with
 <code>GET https://cloud.blowhorn.ai/api/identity/tokens</code>, then send
 <code>DELETE https://cloud.blowhorn.ai/api/identity/tokens?tokenId=&lt;id&gt;</code>
 with <code>Authorization: Bearer &lt;token&gt;</code>.</p>
-<h2 id="example-prompts">Example prompts</h2><p>The server can read, and it can queue a draft for your approval. Ask
-for a read, and read the result before you ask for another:</p>
+<h2 id="example-prompts">Example prompts</h2><p>The server can read. Ask for a read, and read the result before you
+ask for another:</p>
 <blockquote>
 <p>List my content items.</p>
 </blockquote>
@@ -1067,9 +1079,8 @@ for a read, and read the result before you ask for another:</p>
 <blockquote>
 <p>What events do you see, and which connections are set up?</p>
 </blockquote>
-<p>A request to post, publish, or approve something has no tool on this
-server. The write tools queue a draft; only a person approves and
-publishes it in the app. The assistant should say so.</p>
+<p>A request to post, schedule, or change anything has no tool on this
+server. The assistant should say so.</p>
 <h2 id="troubleshooting">Troubleshooting</h2><ul>
 <li><strong>The client shows no Blowhorn server.</strong> The URL must be exactly
 <code>https://mcp.blowhorn.ai/mcp</code>. Restart the client after saving the
@@ -1090,6 +1101,8 @@ and remove any command that starts a local process.</li>
 <a href="#opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</a>.</li>
 </ul>
 <h2 id="related">Related</h2><ul>
+<li><a href="/docs/how-to/set-up/create-an-account-as-an-agent/">Create an account as an agent</a> -
+create a Blowhorn account from the command line</li>
 <li><a href="/docs/reference/mcp-server/">MCP server reference</a> - the hosted
 server and the desktop app's own process</li>
 <li><a href="/docs/explanation/mcp-and-safety/">How the MCP server keeps you in control</a> -
@@ -1103,7 +1116,7 @@ CLI, for an assistant that runs shell commands instead of MCP</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 29, 2026
+  Last modified November 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/connect-mcp-client.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
     <div class="docs-contributor-resources">
@@ -1119,7 +1132,7 @@ CLI, for an assistant that runs shell commands instead of MCP</li>
 </div>
 </footer>
 </div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
-  <li><a href="/docs/how-to/set-up/platform-accounts/" aria-label="Previous - Sign a profile in to each platform" class="btn btn-primary"><span class="me-1">←</span>Previous</a></li>
+  <li><a href="/docs/how-to/set-up/connect-google-drive/" aria-label="Previous - Connect Google Drive" class="btn btn-primary"><span class="me-1">←</span>Previous</a></li>
   <li><a aria-disabled="true" class="btn btn-primary disabled">Next<span class="ms-1">→</span></a></li>
 </ul>
 
@@ -1169,6 +1182,7 @@ CLI, for an assistant that runs shell commands instead of MCP</li>
     </li>
     <li><a href="#authentication">Authentication</a>
       <ul>
+        <li><a href="#create-an-account-as-an-agent">Create an account as an agent</a></li>
         <li><a href="#get-a-blowhorn-api-token">Get a Blowhorn API token</a></li>
         <li><a href="#opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</a></li>
         <li><a href="#revoke-a-leaked-token">Revoke a leaked token</a></li>

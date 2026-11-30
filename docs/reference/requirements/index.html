@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.99776eb13a645483f2b7804b4a1a0b86.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ecea1e9ff1bd5a732bc7125ab252c4d4.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -277,12 +277,16 @@
     <a href="/docs/how-to/set-up/finish-setup/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upfinish-setup"><span class="">Finish setup on this computer</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcheck-onboarding-li">
     <a href="/docs/how-to/set-up/check-onboarding/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcheck-onboarding"><span class="">Check that onboarding still finishes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcreate-an-account-as-an-agent-li">
+    <a href="/docs/how-to/set-up/create-an-account-as-an-agent/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcreate-an-account-as-an-agent"><span class="">Create an account as an agent</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upinstall-the-chrome-extension-li">
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
+    <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-mcp-client-li">
     <a href="/docs/how-to/set-up/connect-mcp-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-mcp-client"><span class="">Connect an AI assistant over MCP</span></a>
   </li>
@@ -513,6 +517,8 @@
     <a href="/docs/reference/cli/star/" title="blowhorn star" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistar"><span class="">star</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistop-li">
     <a href="/docs/reference/cli/stop/" title="blowhorn stop" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistop"><span class="">stop</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistorage-li">
+    <a href="/docs/reference/cli/storage/" title="blowhorn storage" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistorage"><span class="">storage</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistore-li">
     <a href="/docs/reference/cli/store/" title="blowhorn store" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistore"><span class="">store</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliunfollow-li">
@@ -652,7 +658,7 @@ The engine underneath also runs on Linux; the desktop app needs a Mac.
 The supported desktop is the Mac app. Windows is a preview for 64-bit
 Windows 10 or 11, described in the matrix below.</p>
 <h2 id="compatibility-matrix">Compatibility matrix</h2><p>Floors, recorded Chrome versions, per-feature Chrome minimums, the DevTools
-protocol pin, and the Windows preview.</p>
+protocol pin, the Windows preview, and what each command needs.</p>
 <h3 id="floors">Floors</h3>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -796,6 +802,1777 @@ or interpreter shows up there first, not mid-run.</p>
 <p>Network access to your account is required for the content queue, the schedule, profiles, and run history. Your account keeps those in sync; your computer holds the app, the engine, and your Chrome sessions.
 Offline behavior is a plans question, not a requirements one: see
 <a href="/docs/reference/plans/">Plans and limits</a>.</p>
+<h3 id="commands">Commands</h3><p>What each public command needs, and which engine answers it:</p>
+<ul>
+<li>
+<p><strong>Google Chrome and Extension:</strong> the command drives a browser, so it needs real branded Google Chrome at the floor above and the Blowhorn extension at its floor.</p>
+</li>
+<li>
+<p><strong>macOS facilities:</strong> the command uses the Keychain, launchd or another macOS service.</p>
+</li>
+<li>
+<p><strong>Store:</strong> the command reads or writes your Blowhorn account.</p>
+</li>
+<li>
+<p><strong>Network</strong> and <strong>Platform API:</strong> the command reaches the network or a platform's own API.</p>
+</li>
+<li>
+<p><strong>Engine:</strong> <code>rust</code> answers in the Rust engine; <code>rust, part</code> answers some lines in Rust and the rest in the Python engine.</p>
+</li>
+<li>
+<p><strong>MCP:</strong> how the command is offered to agents: <code>ro</code> (read-only), <code>write</code>, <code>destructive</code>, or <code>hidden</code> (not offered).</p>
+</li>
+<li>
+<p><strong>Windows preview:</strong> the Windows build has no Python engine, so <code>yes</code> means the native engine answers the command there, <code>part</code> that it answers some of the command's lines and refuses the rest plainly, and <code>no</code> that the preview refuses it, changing nothing.</p>
+</li>
+</ul>
+<!-- BEGIN commands (generated by cargo xtask compatibility-matrix; do not edit) -->
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Command</th>
+      <th scope="col">Google Chrome</th>
+      <th scope="col">Extension</th>
+      <th scope="col">macOS facilities</th>
+      <th scope="col">Store</th>
+      <th scope="col">Network</th>
+      <th scope="col">Platform API</th>
+      <th scope="col">Engine</th>
+      <th scope="col">Windows preview</th>
+      <th scope="col">MCP</th>
+      <th scope="col">Schedulable</th>
+      <th scope="col"><code>--json</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>accept</code></td>
+      <td>&gt;=142, branded</td>
+      <td>&gt;=1.23.1</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust, part</td>
+      <td>no</td>
+      <td>write</td>
+      <td>yes</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>analytics</code></td>
+      <td>&gt;=142, branded</td>
+      <td>&gt;=1.23.1</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust, part</td>
+      <td>no</td>
+      <td>write</td>
+      <td>yes</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>analytics activities</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>analytics activity</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>analytics history</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>analytics import-exports</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>analytics operations</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>analytics pages</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>auth anonymous-usage-stats</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>auth login</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>auth logout</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>auth share-activity-publicly</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>auth sign-up</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>auth status</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>auth switch-organization</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome active-tab</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome attach-chrome</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome confirm</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome create-profile</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome discover</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome extension-enable</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome extension-install</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome extension-mode</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome extension-status</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome map</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome open</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome open-profile</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome profiles</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome remember</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome spaces-setup</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome status</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome suggest</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>chrome unmap</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>classify-url</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>comment</code></td>
+      <td>&gt;=142, branded</td>
+      <td>&gt;=1.23.1</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust, part</td>
+      <td>no</td>
+      <td>write</td>
+      <td>yes</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>config get</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>config path</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>config set</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>config show</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>content approve</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>content delete</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>content get</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>content list</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>content posts</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>content upsert</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>desktop activity-kinds</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>desktop build</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>desktop install</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>desktop start</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>desktop status</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>diagnostics bundle</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust, part</td>
+      <td>part</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>diagnostics bundle-preview</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>diagnostics case-prepare</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>diagnostics case-send</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>find</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>write</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>follow</code></td>
+      <td>&gt;=142, branded</td>
+      <td>&gt;=1.23.1</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust, part</td>
+      <td>no</td>
+      <td>write</td>
+      <td>yes</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>github squatters</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>org members</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>platforms capabilities</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>post</code></td>
+      <td>&gt;=142, branded</td>
+      <td>&gt;=1.23.1</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust, part</td>
+      <td>no</td>
+      <td>write</td>
+      <td>yes</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>profile accounts</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>profile auth</code></td>
+      <td>&gt;=142, branded</td>
+      <td>&gt;=1.23.1</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust, part</td>
+      <td>part</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>profile create</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>profile current</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>profile delete</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>profile get</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>profile list</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>profile set</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>profile status</code></td>
+      <td>&gt;=142, branded</td>
+      <td>&gt;=1.23.1</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust, part</td>
+      <td>part</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>profile switch</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>profile update</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>profile verify</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>python -m blowhorn.axi</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>python -m blowhorn.cloud.preferences</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>python -m blowhorn.uninstall</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>python</td>
+      <td>no</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>report</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>ro</td>
+      <td>yes</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>risk grid</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>risk set</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>risk show</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule bootstrap</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule delete</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule destinations</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule fleet</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule get</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule list</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule pause</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule resume</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule status</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule tick</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule trigger-now</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust, part</td>
+      <td>part</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule upsert</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule validate</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>schedule why</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service adopt</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service cancel</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service install</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service restart</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service run</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service start</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service status</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service stop</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service test</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service uninstall</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>service update</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>setup</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>slack delete</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>slack edit</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>slack profiles</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>slack react</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>slack send</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>slack whoami</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>source</code></td>
+      <td>&gt;=142, branded</td>
+      <td>&gt;=1.23.1</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust, part</td>
+      <td>no</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>star</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>write</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>stop</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>storage connect</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>storage disconnect</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>storage list</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>storage rename</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>store</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>unfollow</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>uninstall</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td>hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>upgrade</code></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td>destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code>withdraw</code></td>
+      <td>&gt;=142, branded</td>
+      <td>&gt;=1.23.1</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust, part</td>
+      <td>no</td>
+      <td>destructive</td>
+      <td>yes</td>
+      <td>yes</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<!-- END commands -->
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/reference/use-the-desktop-app/">The Blowhorn app, screen by screen</a> - what the Setup screen checks.</li>
 <li><a href="/docs/reference/plans/">Plans and limits</a> - what &quot;free during early access&quot; covers.</li>
@@ -807,7 +2584,7 @@ Offline behavior is a plans question, not a requirements one: see
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 27, 2026
+  Last modified November 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/requirements.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
     <div class="docs-contributor-resources">
@@ -857,6 +2634,7 @@ Offline behavior is a plans question, not a requirements one: see
         <li><a href="#per-feature-chrome-minimums">Per-feature Chrome minimums</a></li>
         <li><a href="#devtools-protocol-pin">DevTools protocol pin</a></li>
         <li><a href="#windows-preview">Windows preview</a></li>
+        <li><a href="#commands">Commands</a></li>
       </ul>
     </li>
     <li><a href="#related">Related</a></li>

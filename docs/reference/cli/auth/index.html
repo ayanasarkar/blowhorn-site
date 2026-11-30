@@ -14,12 +14,12 @@
       })();
     </script>
 <title>blowhorn auth: Blowhorn</title>
-    <meta name="description" content="blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, status, switch-organization.">
+    <meta name="description" content="blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, sign-up, status, switch-organization.">
     <link rel="canonical" href="https://blowhorn.ai/docs/reference/cli/auth/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Blowhorn">
     <meta property="og:title" content="blowhorn auth: Blowhorn">
-    <meta property="og:description" content="blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, status, switch-organization.">
+    <meta property="og:description" content="blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, sign-up, status, switch-organization.">
     <meta property="og:url" content="https://blowhorn.ai/docs/reference/cli/auth/">
     <meta property="og:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@blowhorn_ai">
     <meta name="twitter:title" content="blowhorn auth: Blowhorn">
-    <meta name="twitter:description" content="blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, status, switch-organization.">
+    <meta name="twitter:description" content="blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, sign-up, status, switch-organization.">
     <meta name="twitter:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta name="twitter:image:alt" content="The Blowhorn logo: the Crowhorn icon beside the Blowhorn wordmark">
 
@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.99776eb13a645483f2b7804b4a1a0b86.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ecea1e9ff1bd5a732bc7125ab252c4d4.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -277,12 +277,16 @@
     <a href="/docs/how-to/set-up/finish-setup/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upfinish-setup"><span class="">Finish setup on this computer</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcheck-onboarding-li">
     <a href="/docs/how-to/set-up/check-onboarding/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcheck-onboarding"><span class="">Check that onboarding still finishes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcreate-an-account-as-an-agent-li">
+    <a href="/docs/how-to/set-up/create-an-account-as-an-agent/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcreate-an-account-as-an-agent"><span class="">Create an account as an agent</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upinstall-the-chrome-extension-li">
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
+    <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-mcp-client-li">
     <a href="/docs/how-to/set-up/connect-mcp-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-mcp-client"><span class="">Connect an AI assistant over MCP</span></a>
   </li>
@@ -513,6 +517,8 @@
     <a href="/docs/reference/cli/star/" title="blowhorn star" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistar"><span class="">star</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistop-li">
     <a href="/docs/reference/cli/stop/" title="blowhorn stop" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistop"><span class="">stop</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistorage-li">
+    <a href="/docs/reference/cli/storage/" title="blowhorn storage" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistorage"><span class="">storage</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistore-li">
     <a href="/docs/reference/cli/store/" title="blowhorn store" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistore"><span class="">store</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliunfollow-li">
@@ -605,8 +611,8 @@
   </ol>
 </nav><div class="prose docs-page">
   <h1 class="h1">blowhorn auth</h1>
-  <p class="body-lg docs-lead">blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, status, switch-organization.</p>
-  <!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+  <p class="body-lg docs-lead">blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, sign-up, status, switch-organization.</p>
+  <!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 <p>The <code>blowhorn auth</code> commands. Each one's <code>--help</code> prints the same text.</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
@@ -633,6 +639,10 @@
     <tr>
       <td><a href="#blowhorn-auth-share-activity-publicly"><code>auth share-activity-publicly</code></a></td>
       <td>Show or set whether your completed runs can appear in the public activity feed.</td>
+    </tr>
+    <tr>
+      <td><a href="#blowhorn-auth-sign-up"><code>auth sign-up</code></a></td>
+      <td>Create a Blowhorn account from the command line, with no browser.</td>
     </tr>
     <tr>
       <td><a href="#blowhorn-auth-status"><code>auth status</code></a></td>
@@ -948,6 +958,127 @@
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code>--json</code>, text otherwise.</p>
+<h2 id="blowhorn-auth-sign-up">blowhorn auth sign-up</h2><p>Create a Blowhorn account from the command line, with no browser.</p>
+<p>Asks Blowhorn for a sign-up challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives, the same command with <code>--signup-id</code> and <code>--code</code> verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way <code>blowhorn auth login</code> does. The token, your password and the sign-up verifier are never printed. <code>--password-stdin</code> reads the password from stdin (preferred for agents); <code>--password</code> is also accepted. <code>--json</code> prints one object and never prompts. <code>--resend</code> asks Blowhorn to email a new code for a sign-up started on this computer. <code>--dry-run</code> names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use <code>blowhorn auth login --sign-up</code>.</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn auth sign-up [OPTIONS]</span></span></code></pre></div></div>
+</figure>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Flag</th>
+      <th scope="col">Type</th>
+      <th scope="col">Default</th>
+      <th scope="col">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>--email</code></td>
+      <td>string</td>
+      <td></td>
+      <td>Email address of the new account. The verification code is sent here.</td>
+    </tr>
+    <tr>
+      <td><code>--first-name</code></td>
+      <td>string</td>
+      <td></td>
+      <td>Given name of the new user.</td>
+    </tr>
+    <tr>
+      <td><code>--last-name</code></td>
+      <td>string</td>
+      <td></td>
+      <td>Family name of the new user.</td>
+    </tr>
+    <tr>
+      <td><code>--password</code></td>
+      <td>string</td>
+      <td></td>
+      <td>Password of the new account. Prefer <code>--password-stdin</code> so the password is not in the process list.</td>
+    </tr>
+    <tr>
+      <td><code>--password-stdin</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td>Read the password from stdin (one line).</td>
+    </tr>
+    <tr>
+      <td><code>--client-name</code></td>
+      <td>string</td>
+      <td></td>
+      <td>Name of this client, recorded on the sign-up and on the minted API token (default: blowhorn).</td>
+    </tr>
+    <tr>
+      <td><code>--signup-id</code></td>
+      <td>string</td>
+      <td></td>
+      <td>Id of a sign-up started on this computer, for <code>--code</code> or <code>--resend</code>.</td>
+    </tr>
+    <tr>
+      <td><code>--code</code></td>
+      <td>string</td>
+      <td></td>
+      <td>The six-digit verification code from the email.</td>
+    </tr>
+    <tr>
+      <td><code>--resend</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td>Email a new verification code for a sign-up started on this computer.</td>
+    </tr>
+    <tr>
+      <td><code>--json</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td>Emit machine-readable JSON output</td>
+    </tr>
+    <tr>
+      <td><code>--platform</code></td>
+      <td>string</td>
+      <td></td>
+      <td>Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+    </tr>
+    <tr>
+      <td><code>--pace</code></td>
+      <td>string</td>
+      <td></td>
+      <td>Accepted by <code>blowhorn auth sign-up</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+    </tr>
+    <tr>
+      <td><code>--risk-profile</code></td>
+      <td>string</td>
+      <td></td>
+      <td>Accepted by <code>blowhorn auth sign-up</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Also takes the <a href="/docs/reference/cli/shared-flags/">shared flags</a>: <code>--config</code>, <code>--log-dir</code>, <code>--profile</code>, <code>--exclude</code>, <code>--headless</code>, <code>--chrome-launch</code>, <code>--headed</code>, <code>--dry-run</code>, <code>--verbose</code>.</p>
+<p>Examples:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn auth sign-up --email you@example.com --first-name You --last-name Example --password-stdin --json
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn auth sign-up --signup-id 11111111-1111-4111-8111-111111111111 --code <span class="m">123456</span> --json
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn auth sign-up --signup-id 11111111-1111-4111-8111-111111111111 --resend --json</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>Output: json with <code>--json</code>, text otherwise.</p>
 <h2 id="blowhorn-auth-status">blowhorn auth status</h2><p>Show whether Blowhorn credentials and an entitlement attestation are present.</p>
 <p>Reports token configured (never the token value), organization id, api_base, enforcement mode (<code>BLOWHORN_ENTITLEMENT</code>), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; <code>BLOWHORN_CLOUD_ORGANIZATION</code> still wins when set, and the plan read and shown is that organization's. <code>--offline</code> answers from presence checks only: it reads no saved secret, so macOS shows no Keychain prompt, and it makes no network request (the desktop app runs it at launch). Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. <code>--offline</code> exits 3 only when no token is configured.</p>
 <figure class="term term-output" data-lang="text">
@@ -1110,7 +1241,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 18, 2026
+  Last modified November 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/auth.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
     <div class="docs-contributor-resources">
@@ -1157,6 +1288,7 @@
     <li><a href="#blowhorn-auth-login">blowhorn auth login</a></li>
     <li><a href="#blowhorn-auth-logout">blowhorn auth logout</a></li>
     <li><a href="#blowhorn-auth-share-activity-publicly">blowhorn auth share-activity-publicly</a></li>
+    <li><a href="#blowhorn-auth-sign-up">blowhorn auth sign-up</a></li>
     <li><a href="#blowhorn-auth-status">blowhorn auth status</a></li>
     <li><a href="#blowhorn-auth-switch-organization">blowhorn auth switch-organization</a></li>
   </ul>

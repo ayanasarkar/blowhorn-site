@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.99776eb13a645483f2b7804b4a1a0b86.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ecea1e9ff1bd5a732bc7125ab252c4d4.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -277,12 +277,16 @@
     <a href="/docs/how-to/set-up/finish-setup/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upfinish-setup"><span class="">Finish setup on this computer</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcheck-onboarding-li">
     <a href="/docs/how-to/set-up/check-onboarding/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcheck-onboarding"><span class="">Check that onboarding still finishes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upcreate-an-account-as-an-agent-li">
+    <a href="/docs/how-to/set-up/create-an-account-as-an-agent/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upcreate-an-account-as-an-agent"><span class="">Create an account as an agent</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upinstall-the-chrome-extension-li">
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
+    <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-mcp-client-li">
     <a href="/docs/how-to/set-up/connect-mcp-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-mcp-client"><span class="">Connect an AI assistant over MCP</span></a>
   </li>
@@ -513,6 +517,8 @@
     <a href="/docs/reference/cli/star/" title="blowhorn star" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistar"><span class="">star</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistop-li">
     <a href="/docs/reference/cli/stop/" title="blowhorn stop" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistop"><span class="">stop</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistorage-li">
+    <a href="/docs/reference/cli/storage/" title="blowhorn storage" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistorage"><span class="">storage</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclistore-li">
     <a href="/docs/reference/cli/store/" title="blowhorn store" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclistore"><span class="">store</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliunfollow-li">
@@ -606,11 +612,9 @@
   <p class="body-lg docs-lead">The hosted MCP server clients connect to, and the desktop app's own process: one tool per CLI command, dry run first for anything that changes state.</p>
   <p>Clients connect to the hosted server at <code>https://mcp.blowhorn.ai/mcp</code>.
 The steps are in <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
-MCP</a>. That server serves nine
-tools: seven reads and two writes that queue content for human
-approval and do not approve or publish. The rest of this page
-describes the process the desktop app ships, which speaks stdio and
-is not a client configuration.</p>
+MCP</a>. That server is read-only
+today. The rest of this page describes the process the desktop app
+ships, which speaks stdio and is not a client configuration.</p>
 <p>That process is generated, not hand-written. The app's
 <code>blowhorn mcp-server</code> binary carries the bundle compiled in from
 <code>schemas/dist/openapi.yaml</code> and builds one tool per operation, except
@@ -622,9 +626,7 @@ base tool refuses the split-out argument and names the tool that owns
 it. A command added to the CLI appears as a tool once that binary is
 rebuilt, and <code>make mcp-generate</code> fails if the tool list ever stops
 matching the bundle. <code>--schema</code> or <code>BLOWHORN_MCP_OPENAPI</code> can name
-another bundle. The Python server, used when
-<code>BLOWHORN_FRONT_DOOR=python</code> or when no Rust binary is built, reads
-the YAML file at startup instead. The tool inputs are the command's
+another bundle. The tool inputs are the command's
 flags and arguments, taken from the same schemas the CLI reference is
 built from.</p>
 <h2 id="how-it-relates-to-the-cli-and-to-blowhorn-axi">How it relates to the CLI and to blowhorn-axi</h2><p>There are two agent doors into the same commands, and they differ in
@@ -675,8 +677,10 @@ and so does a checkout install (<code>tools/install.sh</code>). That command
 starts the app's process over stdio. Any arguments after the command
 go to the server unchanged, so <code>~/.local/bin/blowhorn-mcp --list-tools</code>
 prints the tool list and exits. The npm package
-<a href="https://www.npmjs.com/package/blowhorn-mcp"><code>blowhorn-mcp</code></a> is the
-same launcher the app uses. It is not a server to point a client at.</p>
+<a href="https://www.npmjs.com/package/blowhorn-mcp"><code>blowhorn-mcp</code></a> is a
+launcher too, released separately from the app, and is not a server to
+point a client at. Until its next release it starts the server only when
+<code>~/.local/bin/blowhorn-mcp</code> exists (the app or <code>tools/install.sh</code> writes it).</p>
 <p>From a checkout with the Rust engine built (<code>make engine-rust-build</code>),
 the checkout's <code>blowhorn-mcp</code> launcher runs that binary's <code>mcp-server</code>
 subcommand:</p>
@@ -693,46 +697,23 @@ subcommand:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>engine/rust/target/release/blowhorn mcp-server</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>It takes the same options and environment as below. The tool list is the
-bundle compiled into the binary, unless <code>--schema</code> or <code>BLOWHORN_MCP_OPENAPI</code>
-names another. Set <code>BLOWHORN_FRONT_DOOR=python</code> to run the Python server
-instead. Without a built binary, a checkout starts with its Python
-environment:</p>
-<figure class="term term-prompt" data-lang="bash">
-  <figcaption class="term-bar">
-    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">terminal</span>
-    <span class="term-lang" aria-hidden="true">Shell</span>
-    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-      <span class="term-copy-text">Copy</span>
-    </button>
-  </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span><span class="nv">PYTHONPATH</span><span class="o">=</span>engine ./venv/bin/python -P -m blowhorn.mcp_server</span></span></code></pre></div></div>
-  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure>
-<p>The <code>-P</code> flag keeps the working directory off Python's import
-path, so a file there can never stand in for one of the server's own
-modules.</p>
-<p>The Python server reads the bundle from <code>--schema</code>, then
-<code>BLOWHORN_MCP_OPENAPI</code>, then <code>schemas/dist/openapi.yaml</code> under the root
-it runs from (the directory that holds <code>engine/</code>). The Rust server
-reads the same two overrides, and otherwise the bundle compiled into
-the binary. Either runs the <code>blowhorn</code> named by <code>--cli</code>, then
-<code>BLOWHORN_MCP_CLI</code>, then its own default: the Python server uses
-<code>blowhorn</code> on your PATH, then <code>tools/bin/blowhorn.sh</code> under the same
-root, and the Rust server uses the <code>blowhorn</code> binary that is serving.
-It prints nothing but protocol frames to stdout;
+<p>It takes the same options and environment as below. The server exists
+only in that binary: <code>BLOWHORN_FRONT_DOOR=python</code>, which hands CLI
+commands to the Python engine, does not apply to it, and a checkout
+that has not built the binary cannot start it (<code>blowhorn-mcp</code> says so
+on stderr and exits 1).</p>
+<p>The server reads the bundle from <code>--schema</code>, then
+<code>BLOWHORN_MCP_OPENAPI</code>, and otherwise the bundle compiled into the
+binary. It runs the <code>blowhorn</code> named by <code>--cli</code>, then
+<code>BLOWHORN_MCP_CLI</code>, and otherwise the <code>blowhorn</code> binary that is
+serving. It prints nothing but protocol frames to stdout;
 diagnostics go to stderr, and tool arguments are never logged,
 because an argument can itself be a secret.</p>
-<h3 id="from-the-installed-app">From the installed app</h3><p>The app carries everything the server needs inside
-<code>Blowhorn.app/Contents/Resources/engine</code>: its own Python
-(<code>bin/python</code>), the engine with the server (<code>engine/blowhorn/</code>,
-<code>mcp_server</code> included), and the command bundle
-(<code>schemas/dist/openapi.yaml</code>). When that engine also includes
-<code>bin/blowhorn</code>, <code>blowhorn-mcp</code> runs <code>bin/blowhorn mcp-server</code>;
-<code>BLOWHORN_FRONT_DOOR=python</code> runs the Python module instead. Each time
-it opens, the app also writes
+<h3 id="from-the-installed-app">From the installed app</h3><p>The app carries the server inside
+<code>Blowhorn.app/Contents/Resources/engine</code>: the engine binary
+(<code>bin/blowhorn</code>), with the command bundle compiled in, and
+<code>blowhorn-mcp</code> runs <code>bin/blowhorn mcp-server</code>. Each time it opens, the
+app also writes
 its commands (<code>blowhorn</code>, <code>blowhorn-axi</code> and <code>blowhorn-mcp</code>) to
 <code>~/.local/bin</code>, but only where the path is free or already holds the
 app's own command, which contains the line
@@ -746,29 +727,19 @@ to put in a client config. Clients connect to the hosted server. When
 <code>Managed by Blowhorn installer</code>), <code>BLOWHORN_MCP_CLI</code> names the
 <code>blowhorn</code> executable to use; <code>blowhorn-mcp</code> keeps a value already set
 in its environment.</p>
-<p>It finds the app again if the app moves, the way <code>blowhorn</code> does,
-sets <code>PYTHONPATH</code> itself, and sets <code>BLOWHORN_MCP_CLI</code> to the
-<code>blowhorn</code> command beside it unless the client already set one. It
-prints nothing to stdout before the server starts. With the app in the
-Trash, or no app found at all, it starts nothing: it prints one line
-to stderr and exits 1, and it never runs the uninstall or the cleanup
+<p>It finds the app again if the app moves, the way <code>blowhorn</code> does, and
+sets <code>BLOWHORN_MCP_CLI</code> to the <code>blowhorn</code> command beside it unless the
+client already set one. It prints nothing to stdout before the server
+starts. With the app in the Trash, no app found at all, or an engine
+without <code>bin/blowhorn</code>, it starts nothing: it prints one line to
+stderr and exits 1, and it never runs the uninstall or the cleanup
 that the <code>blowhorn</code> command runs in those cases. A checkout install
 (<code>tools/install.sh</code>) also writes <code>~/.local/bin/blowhorn-mcp</code>, which
 runs <code>tools/bin/blowhorn-mcp.sh</code>. That script runs
-<code>engine/rust/target/release/blowhorn mcp-server</code> when the binary is
-executable and <code>BLOWHORN_FRONT_DOOR</code> is not <code>python</code>, and otherwise
-the checkout venv. It sets <code>BLOWHORN_MCP_CLI</code> to the <code>blowhorn</code>
-launcher beside it unless the client already set one.</p>
-<h4 id="the-apps-own-python">The app's own Python</h4><p>An app older than 1.61.0 has no <code>blowhorn-mcp</code> command. The process
-then starts from the app's interpreter. With the app in
-<code>/Applications</code>, that interpreter is
-<code>/Applications/Blowhorn.app/Contents/Resources/engine/bin/python</code>, run
-as <code>-P -m blowhorn.mcp_server</code>, with <code>PYTHONPATH</code> set to
-<code>/Applications/Blowhorn.app/Contents/Resources/engine/engine</code> and
-<code>BLOWHORN_MCP_CLI</code> set to <code>~/.local/bin/blowhorn</code>.</p>
-<p>Without <code>BLOWHORN_MCP_CLI</code>, a call fails with
-<code>blowhorn executable not found: blowhorn</code>. Without <code>PYTHONPATH</code>, the
-server does not start and stderr says <code>No module named 'blowhorn'</code>.</p>
+<code>engine/rust/target/release/blowhorn mcp-server</code>, or, when the binary
+is not built, prints one line to stderr naming
+<code>make engine-rust-build</code> and exits 1. The tools run the <code>blowhorn</code>
+launcher beside it unless the client already set <code>BLOWHORN_MCP_CLI</code>.</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -784,12 +755,8 @@ server does not start and stderr says <code>No module named 'blowhorn'</code>.</
       <td><code>/Users/&lt;you&gt;/.local/bin/blowhorn-mcp</code> (1.61.0 or later). Clients do not use this.</td>
     </tr>
     <tr>
-      <td>Interpreter</td>
-      <td><code>/Applications/Blowhorn.app/Contents/Resources/engine/bin/python</code></td>
-    </tr>
-    <tr>
-      <td><code>PYTHONPATH</code></td>
-      <td><code>/Applications/Blowhorn.app/Contents/Resources/engine/engine</code></td>
+      <td>Server</td>
+      <td><code>/Applications/Blowhorn.app/Contents/Resources/engine/bin/blowhorn mcp-server</code></td>
     </tr>
     <tr>
       <td><code>blowhorn</code> command</td>
@@ -805,7 +772,7 @@ server does not start and stderr says <code>No module named 'blowhorn'</code>.</
     </tr>
     <tr>
       <td>A moved app</td>
-      <td>The <code>~/.local/bin</code> commands find the app again on their own. An entry that names the interpreter has the two <code>/Applications/...</code> paths written into it, so an app moved elsewhere, <code>~/Applications</code> for one, needs both changed.</td>
+      <td>The <code>~/.local/bin</code> commands find the app again on their own.</td>
     </tr>
   </tbody>
 </table>
@@ -992,7 +959,8 @@ world, so it is still a dry run until <code>confirm</code> is true.</p>
 <code>chrome_remember</code>,
 <code>chrome_spaces_setup</code>, <code>comment</code>,
 <code>diagnostics_opened</code>, <code>diagnostics_support</code>, <code>find</code>, <code>follow</code>, <code>post</code>,
-<code>profile_create</code>, <code>slack_react</code>, <code>slack_send</code> and <code>star</code>, and the
+<code>profile_create</code>, <code>slack_react</code>, <code>slack_send</code>, <code>star</code> and <code>storage_connect</code>
+(it only prints your Blowhorn account's Google Drive page, which you open), and the
 page-invitation tool described in the next paragraph. Every other
 changing tool is destructive. <code>risk_grid</code> is read-only: it only reads
 your profiles and runs, so it runs for real with no <code>confirm</code>. <code>find</code>
@@ -1032,19 +1000,23 @@ argument its base tool takes. The command line does not change; the
 split is only in the MCP tools. Other commands are destructive when one
 of their flags removes something, such as <code>schedule_bootstrap</code>
 (<code>--replace</code>).</p>
-<h3 id="hidden-tools">Hidden tools</h3><p>Eight tools are hidden from MCP clients by default. Seven of them
+<h3 id="hidden-tools">Hidden tools</h3><p>Nine tools are hidden from MCP clients by default. Seven of them
 remove or replace your Blowhorn install, remove a background
 service or a LaunchAgent, or sign you out: <code>uninstall</code>,
 <code>service_uninstall</code>, <code>service_adopt</code>, <code>auth_logout</code>, <code>desktop_build</code>,
 <code>desktop_install</code>, and <code>chrome_attach_chrome_uninstall_agent</code>, which is
 the <code>uninstall-agent</code> action of <code>blowhorn chrome attach-chrome</code> split
-out of that command. The eighth, <code>profile_verify</code>, reads the app
-password or token it checks on stdin, and an MCP call never has one
-to give it. They are not in <code>tools/list</code>, and a call to one
-answers that the tool is labeled experimental and is not available for
+out of that command. <code>profile_verify</code> reads the app password or token
+it checks on stdin, and an MCP call never has one to give it.
+<code>auth_sign_up</code> creates a Blowhorn account and also reads the password
+on stdin, so it stays hidden the same way. They are not in
+<code>tools/list</code>, and a call to one answers that the tool is labeled experimental and is not available for
 use. The answer never says how to enable it: that is the operator's
 choice, below. Their <code>x-mcp</code> (or the <code>x-mcp</code> variant that
-names them) says <code>expose: false</code>.</p>
+names them) says <code>expose: false</code>. Account creation is consequential,
+so agents use <code>blowhorn auth sign-up</code> or <code>blowhorn-axi auth sign-up</code>
+instead of opting <code>auth_sign_up</code> in. The steps are in <a href="/docs/how-to/set-up/create-an-account-as-an-agent/">Create an
+account as an agent</a>.</p>
 <p>To serve one, name it when the server starts, with
 <code>--allow-hidden-tool NAME</code> (repeat the flag for more) or
 <code>BLOWHORN_MCP_ALLOW_HIDDEN_TOOLS</code> (a comma-separated list). The two
@@ -1071,6 +1043,62 @@ rules as the rest and leaves a hidden one it is not serving alone.</p>
 </span></span></span><span class="line"><span class="cl">  ~/.local/bin/blowhorn-mcp --allow-hidden-tool service_uninstall</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
+<h3 id="agent-account-sign-up">Agent account sign-up</h3><p>Do not opt <code>auth_sign_up</code> in to create an account. Use
+<code>blowhorn auth sign-up</code> or <code>blowhorn-axi auth sign-up</code>, as described
+in <a href="/docs/how-to/set-up/create-an-account-as-an-agent/">Create an account as an
+agent</a>. The CLI
+sends these requests to <code>https://cloud.blowhorn.ai</code>. Every request
+sends <code>User-Agent: blowhorn-cli/&lt;version&gt;</code> and no <code>Cookie</code> header.</p>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Step</th>
+      <th scope="col">Request</th>
+      <th scope="col">Success</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Challenge</td>
+      <td><code>POST /api/identity/signup-challenges</code></td>
+      <td><code>201</code></td>
+    </tr>
+    <tr>
+      <td>Create</td>
+      <td><code>POST /api/identity/signups</code></td>
+      <td><code>202</code>, returns the signup id</td>
+    </tr>
+    <tr>
+      <td>Verify, on the same computer</td>
+      <td><code>POST /api/identity/signups/{id}/verify</code></td>
+      <td><code>201</code> and a token. A <code>202</code> means provisioning, and is retried.</td>
+    </tr>
+    <tr>
+      <td>Resend</td>
+      <td><code>POST /api/identity/signups/{id}/resend-code</code></td>
+      <td><code>202</code>. Honor <code>verification.resendAvailableAt</code> (about 60 seconds), and use the newest code.</td>
+    </tr>
+    <tr>
+      <td>After verify</td>
+      <td><code>GET /api/identity/users/profile</code>, or <code>blowhorn auth status --json</code></td>
+      <td><code>200</code>. Calls use <code>Authorization: Bearer</code>.</td>
+    </tr>
+    <tr>
+      <td>Tear down</td>
+      <td><code>DELETE /api/identity/users/self</code></td>
+      <td><code>204</code>. There is no CLI delete command yet. After that, the token returns <code>401</code>.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>The token is kept the same way <code>blowhorn auth login</code> keeps it, and
+never appears in <code>--json</code> output. Never print the password, the
+token, or the verifier. The commands landed in the
+<a href="https://github.com/blowhorn-ai/blowhorn/pull/4028">sign-up CLI change</a>.
+The axi wrappers landed in the
+<a href="https://github.com/blowhorn-ai/blowhorn/pull/4042">blowhorn-axi sign-up change</a>.</p>
 <h3 id="mcp-calls-always-run-as-an-agent">MCP calls always run as an agent</h3><p>Every command the server runs gets <code>BLOWHORN_ACTOR=agent</code>, whatever
 the server's own environment says. <code>BLOWHORN_ACTOR=human</code> (or any
 other value) in the client's <code>env</code> is ignored, and the server says so
@@ -1280,12 +1308,7 @@ again at 0 each time the process starts. Two processes need two ports.</p>
 <p>A port the server cannot bind (already in use, or not permitted) does
 not stop it. It prints one warning on stderr naming the port and the
 error, ending <code>metrics disabled for this process</code>, and then serves its
-tools as usual without metrics. The same goes for a checkout updated
-without a reinstall, which lacks the <code>prometheus_client</code> package that
-metrics need: the server prints one warning saying so, ending
-<code>metrics disabled for this process</code>, and serves its tools. Rerun
-<code>tools/install.sh</code> to install it. With metrics off the package is never
-loaded, so its absence changes nothing. A port value that is not a
+tools as usual without metrics. A port value that is not a
 number from 0 to 65535 is a usage error (exit 2).</p>
 <p>Several processes that share one fixed port leave metrics to the first
 one. The others print the warning. Port <code>0</code> picks a free port for each
@@ -1471,10 +1494,10 @@ call may run at most 600 seconds by default
 <p>The process is also checked under a real third-party client: GitHub
 Copilot CLI 1.0.116 opened a stdio session with it on 2026-11-26,
 negotiated protocol 2025-11-25 and listed its tools. The live check
-is <code>tests/test_copilot_cli_mcp_live.py</code>, and its hermetic half is in
-<code>tests/test_mcp_server.py</code>: a read call answers, a state-changing
-call dry-runs, and one with no dry-run path refuses without
-confirmation. That check exercises the process. Clients still
+is <code>tests/test_copilot_cli_mcp_live.py</code>, and its hermetic half is the
+contract suite's <code>mcp-call-*</code> cases (<code>make contract-tests</code>): a read
+call answers, a state-changing call dry-runs, and one with no dry-run
+path refuses without confirmation. That check exercises the process. Clients still
 connect to the hosted server.</p>
 <h2 id="catalog-listings">Catalog listings</h2><p>The server is listed in the
 <a href="https://registry.modelcontextprotocol.io/">official MCP Registry</a> as
@@ -1518,6 +1541,8 @@ partner or Registry listing has not been submitted.</p>
 entries; the one named <code>io.github.blowhorn-ai/blowhorn</code> with
 <code>&quot;isLatest&quot;: true</code> is the current one.</p>
 <p>See also the <a href="/docs/reference/cli/">CLI reference</a> for the commands themselves,
+<a href="/docs/how-to/set-up/create-an-account-as-an-agent/">Create an account as an agent</a>
+for command-line account sign-up,
 <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over MCP</a>
 for the client-by-client setup steps, and
 <a href="/docs/reference/configuration/">Settings and configuration</a> for the config and
@@ -1526,7 +1551,7 @@ environment the server's subprocesses inherit.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 29, 2026
+  Last modified November 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/mcp-server.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
     <div class="docs-contributor-resources">
@@ -1582,6 +1607,7 @@ environment the server's subprocesses inherit.</p>
       <ul>
         <li><a href="#destructive-and-additive-tools">Destructive and additive tools</a></li>
         <li><a href="#hidden-tools">Hidden tools</a></li>
+        <li><a href="#agent-account-sign-up">Agent account sign-up</a></li>
         <li><a href="#mcp-calls-always-run-as-an-agent">MCP calls always run as an agent</a></li>
       </ul>
     </li>

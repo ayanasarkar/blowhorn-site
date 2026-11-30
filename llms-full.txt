@@ -1630,7 +1630,7 @@ This is a standing rule, not a one-off pass. `tests/test_cli_help_coverage.py` e
 CLI framework: Python `Typer` (inspired by modern CLIs like `docker`, `kubectl`, and `gh`).
 If `typer`/`click` are missing, `blowhorn` attempts a one-time bootstrap install via `python -m pip install typer click` using the active interpreter.
 Should that bootstrap fail, `blowhorn` falls back to an argparse parser built from the same help and example constants as the Typer app, and the same test file asserts the two surfaces expose the same commands with identical prose - so the fallback can never drift into a second, staler help text.
-For a fresh virtualenv, install the full project runtime with `pip install -r engine/requirements.txt`, which declares every runtime dependency and its version range. `psycopg`, `gspread` and `oauth2client` are still listed only for one-time maintainer scripts; no command imports them, and they go with those scripts.
+For a fresh virtualenv, install the full project runtime with `pip install -r engine/requirements.txt`, which declares every runtime dependency and its version range. `psycopg` is still listed, though no command imports it any more; it goes with the Python engine.
 
 Global flags (available on all commands):
 
@@ -1676,13 +1676,13 @@ Every command has a page of its own, with its flags, their types and defaults, a
 examples. The pages are generated from the CLI's schema, which is itself generated from the CLI
 and checked against it, so a page says what `--help` says.
 
-<!-- BEGIN generated command table: release/scripts/cli_reference/build.py; do not edit -->
+<!-- BEGIN generated command table: cargo xtask docs cli-reference; do not edit -->
 
 | Command | What it does |
 | --- | --- |
 | [`blowhorn accept`](/docs/reference/cli/accept/) | Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each. |
 | [`blowhorn analytics`](/docs/reference/cli/analytics/) | blowhorn analytics: activities, activity, history, import-exports, operations, pages. |
-| [`blowhorn auth`](/docs/reference/cli/auth/) | blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, status, switch-organization. |
+| [`blowhorn auth`](/docs/reference/cli/auth/) | blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, sign-up, status, switch-organization. |
 | [`blowhorn chrome`](/docs/reference/cli/chrome/) | blowhorn chrome: active-tab, attach-chrome, confirm, create-profile, discover, extension-enable, extension-install, extension-mode, extension-status, map, open, open-profile, profiles, remember, spaces-setup, status, suggest, unmap. |
 | [`blowhorn classify-url`](/docs/reference/cli/classify-url/) | Say what a link is, by the platform rules the engine keeps. |
 | [`blowhorn comment`](/docs/reference/cli/comment/) | Post LinkedIn, Reddit, or Bluesky comments from scheduled activities or ad-hoc target/message flags. |
@@ -1697,7 +1697,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn platforms`](/docs/reference/cli/platforms/) | blowhorn platforms: capabilities. |
 | [`blowhorn post`](/docs/reference/cli/post/) | Publish pending posts or amplify existing content across supported platforms. |
 | [`blowhorn profile`](/docs/reference/cli/profile/) | blowhorn profile: accounts, auth, create, current, delete, get, list, set, status, switch, update, verify. |
-| [`blowhorn report`](/docs/reference/cli/report/) | Generate a consolidated report summary from the exports already sitting in the repository-root data/analytics/ directory. |
+| [`blowhorn report`](/docs/reference/cli/report/) | Write data/analytics/analytics_report.html. |
 | [`blowhorn risk`](/docs/reference/cli/risk/) | blowhorn risk: grid, set, show. |
 | [`blowhorn schedule`](/docs/reference/cli/schedule/) | blowhorn schedule: bootstrap, delete, destinations, fleet, get, list, pause, resume, status, tick, trigger-now, upsert, validate, why. |
 | [`blowhorn service`](/docs/reference/cli/service/) | blowhorn service: adopt, cancel, install, restart, run, start, status, stop, test, uninstall, update. |
@@ -1706,13 +1706,14 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn source`](/docs/reference/cli/source/) | GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login. |
 | [`blowhorn star`](/docs/reference/cli/star/) | Star GitHub repositories. |
 | [`blowhorn stop`](/docs/reference/cli/stop/) | Stop everything, right now: on this machine, or on every machine sharing the store with `--all`. |
+| [`blowhorn storage`](/docs/reference/cli/storage/) | blowhorn storage: connect, disconnect, list, rename. |
 | [`blowhorn store`](/docs/reference/cli/store/) | Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. |
 | [`blowhorn unfollow`](/docs/reference/cli/unfollow/) | Unfollow one Bluesky account (`--platform` bluesky `--target` &lt;handle&gt;) through the Bluesky API. |
 | [`blowhorn uninstall`](/docs/reference/cli/uninstall/) | Remove Blowhorn from this machine. |
 | [`blowhorn upgrade`](/docs/reference/cli/upgrade/) | Carry this Mac's local data from an earlier home into this one. |
 | [`blowhorn withdraw`](/docs/reference/cli/withdraw/) | Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations. |
 | [Shared flags and exit codes](/docs/reference/cli/shared-flags/) | The flags most blowhorn commands take, and its exit codes. |
-| [`blowhorn-axi`](/docs/reference/cli/blowhorn-axi/) | Reply in Slack as Blowhorn profiles, session only. Slack reads stay on the Cursor Slack connection; every write needs `--confirm`. |
+| [`blowhorn-axi`](/docs/reference/cli/blowhorn-axi/) | Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Slack reads stay on the Cursor Slack connection; every Slack write needs `--confirm`. |
 
 <!-- END generated command table -->
 
@@ -1920,6 +1921,20 @@ Confirmed writes for several profiles pause a random 10-30 seconds (scaled by
 call is stopped after 300 seconds, and a confirmed write stopped that way is
 `outcome_unknown`. It makes no Slack reads; those stay on the Cursor Slack
 connection.
+
+The rest of the account family is wrapped the same way, by one shared helper that runs
+`blowhorn <command> … --json` and prints the answer as TOON with every secret key dropped (a map of yes/no presence markers, such as which credentials are set, is kept):
+`auth` (`login`, `logout`, `status`, `switch-organization`, `anonymous-usage-stats`,
+`share-activity-publicly`), `profile` (`accounts`, `auth`, `create`, `current`, `delete`, `get`, `set`,
+`switch`, `update`, `verify`), `config` (`get`, `path`, `set`, `show`), `org members`, `risk` (`grid`,
+`set`, `show`) and `store`. A command that changes something is a dry run (blowhorn gets `--dry-run`)
+until `--confirm`, which is also what blowhorn calls `--yes` on `profile delete`; a command that only
+reads takes no `--confirm`, and one that writes only with some flags (`--on`/`--off`, `--map`/`--unmap`/`--page`,
+`store --replay-spool`) asks for it only then. `auth login` opens no browser unless `--confirm`. A
+Bluesky app password or a GitHub token goes on stdin (`profile auth --app-password-stdin`, `profile verify
+--app-password-stdin` or `--token-stdin`), never in an argument. Each command states its own exit
+codes in [its reference](/docs/reference/cli/blowhorn-axi/): 0 done (a preview included), 1 refused or failed (a
+confirmed write stopped after 300 seconds is `outcome_unknown`), 2 usage, 3 store unavailable.
 
 Desktop app:
 
@@ -2507,7 +2522,8 @@ takes a few minutes.
 
 You need:
 
-- A Blowhorn account.
+- A Blowhorn account. To create one from the command line, see
+  [Create an account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/).
 - Claude Desktop, installed and signed in.
 - A Blowhorn API token, if Claude Desktop does not finish the OAuth
   sign-in. The steps are in [Get a Blowhorn API
@@ -3034,6 +3050,16 @@ step has ticked off. The app never sees your password.
 From the command line, `blowhorn auth login --sign-up` does the same thing.
 
 
+## Create an account from the command line
+
+Agents, and anyone creating an account with no browser, use
+`blowhorn auth sign-up` or `blowhorn-axi auth sign-up`. The MCP tool
+`auth_sign_up` is not exposed, because account creation is
+consequential. The steps are in
+[Create an account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/).
+The browser path remains `blowhorn auth login --sign-up`.
+
+
 --------------------------------------------------------------------------------
 title: "Finish setup on this computer"
 url: https://blowhorn.ai/docs/how-to/set-up/finish-setup/index.md
@@ -3287,6 +3313,123 @@ Chrome is missing, or will not load the extension, the check stops and says so.
 It never downloads or falls back to another browser. The check also sets
 `BLOWHORN_KEYCHAIN=0`, so the engine keeps the fixture token in the
 throwaway home and does not write the login keychain.
+
+
+--------------------------------------------------------------------------------
+title: "Create an account as an agent"
+url: https://blowhorn.ai/docs/how-to/set-up/create-an-account-as-an-agent/index.md
+description: Create a Blowhorn account from the command line, with no browser, then verify the emailed code on the same computer.
+--------------------------------------------------------------------------------
+
+
+Agents create a Blowhorn account with `blowhorn auth sign-up` or
+`blowhorn-axi auth sign-up`, not with an MCP tool. The MCP tool
+`auth_sign_up` is intentionally not exposed (`expose: false`), because
+account creation is consequential.
+
+The flag-by-flag reference is [`blowhorn auth
+sign-up`](/docs/reference/cli/auth/#blowhorn-auth-sign-up). The
+HTTP endpoints the CLI calls are listed in the [MCP server
+reference](/docs/reference/mcp-server/#agent-account-sign-up). The
+browser path is `blowhorn auth login --sign-up`. For signing up from
+the desktop app, see [Create a Blowhorn
+account](/docs/how-to/set-up/create-an-account/).
+
+Never print the password, the token, or the verifier.
+
+## 1. Start {#section-1-start}
+
+Read the password from stdin only. Do not pass it on the argument
+list.
+
+```bash
+printf '%s\n' "$PASSWORD" | blowhorn-axi auth sign-up --email you@example.com --first-name You --last-name Example
+```
+
+or:
+
+```bash
+blowhorn auth sign-up --email you@example.com --first-name You --last-name Example --password-stdin --json
+```
+
+The start call returns a signup id. Keep it for verify and resend.
+
+## 2. Verify, on the same computer {#section-2-verify-on-the-same-computer}
+
+The emailed code is a plain six-digit number from
+`Blowhorn Service <no-reply@layer5.io>`. Check spam: in production
+the message has landed in spam.
+
+Verify on the same computer that started the sign-up. The owner-only
+local signup-state holds the PKCE verifier; it is not a flag, and you
+cannot finish the sign-up on a different computer.
+
+```bash
+blowhorn auth sign-up --signup-id <uuid> --code <emailed-code> --json
+```
+
+With blowhorn-axi, on the same computer:
+
+```bash
+blowhorn-axi auth verify --signup-id <uuid> --code <emailed-code>
+```
+
+A successful verify keeps the token the same way `blowhorn auth login`
+does. The token never appears in the JSON. If the server answers that
+provisioning is still running, the CLI retries until the token is
+kept.
+
+## 3. Resend {#section-3-resend}
+
+If the code does not arrive, wait about 60 seconds (honor
+`verification.resendAvailableAt`), then resend, and use the newest
+code:
+
+```bash
+blowhorn auth sign-up --signup-id <uuid> --resend --json
+```
+
+or:
+
+```bash
+blowhorn-axi auth resend --signup-id <uuid>
+```
+
+## After verify
+
+Authenticated calls use the stored token, as `Authorization: Bearer`.
+Check the sign-in with:
+
+```bash
+blowhorn auth status --json
+```
+
+`auth status` reports that a token is configured, never the token
+itself.
+
+## Tear the account down
+
+There is no CLI delete command yet. To remove the account, send
+`DELETE /api/identity/users/self` with the stored token. A 204 means
+the account is gone. After that, the token returns 401.
+
+The commands landed in the
+[sign-up CLI change](https://github.com/blowhorn-ai/blowhorn/pull/4028).
+The axi wrappers landed in the
+[blowhorn-axi sign-up change](https://github.com/blowhorn-ai/blowhorn/pull/4042).
+
+## Related
+
+- [Create a Blowhorn account](/docs/how-to/set-up/create-an-account/) - sign up from the
+  desktop app
+- [`blowhorn auth sign-up`](/docs/reference/cli/auth/#blowhorn-auth-sign-up) -
+  flags and examples
+- [MCP server](/docs/reference/mcp-server/#agent-account-sign-up) -
+  the endpoints, and why `auth_sign_up` stays hidden
+- [Connect an AI assistant over MCP](/docs/how-to/set-up/connect-mcp-client/) - point a
+  client at the hosted server once you have an account
+- [blowhorn-axi](/docs/reference/cli/blowhorn-axi/) - the agent CLI
+  wrappers
 
 
 --------------------------------------------------------------------------------
@@ -3657,18 +3800,6 @@ never a saved password, never a cookie's value except GitHub's
 `dotcom_user`, and never your history. The social links on a person's
 Blowhorn account may be shown on the step for recognition; they are never
 treated as permission to post.
-
-## Troubleshooting validation errors
-
-If you encounter a validation error during Chrome profile discovery that mentions "missing lastName" or other missing fields, it means the system could not match your Chrome profile's account information with your organization's member data. The exact cause is still under investigation, and the error can appear intermittently.
-
-**To resolve this:**
-
-1. Click **Discover** again in the Confirm troops step to refresh the member data
-2. If the error persists, try logging out of Blowhorn and signing back in to refresh your local data
-3. Ensure your Chrome profile's account information (name, email) exactly matches your organization member record
-
-If the error appears, these steps usually let you continue setup. If it keeps appearing, please report it with the steps you tried.
 
 ## Before you start
 
@@ -4199,6 +4330,69 @@ and runs across the organization; see
 
 
 --------------------------------------------------------------------------------
+title: "Connect Google Drive"
+url: https://blowhorn.ai/docs/how-to/set-up/connect-google-drive/index.md
+description: Connect a Google Drive account to your Blowhorn account, from the app or the command line, and rename or disconnect it.
+--------------------------------------------------------------------------------
+
+
+Connect a Google Drive account to your Blowhorn account. The
+connection belongs to you, not to a profile, and you can connect more than one
+Google account. Google's answer goes to your Blowhorn account: Blowhorn on your
+computer never sees a Google password or token.
+
+## From the app
+
+1. Open Settings from the account menu (or press ⌘,), then choose **Connections**.
+2. Choose **Connect**. Your browser opens your Blowhorn account's Google Drive page.
+3. Sign in to Blowhorn there if it asks, as the same person who is signed in to
+   the app. Then choose your Google account and allow access.
+4. Come back to the app. The card says **Connected as** your Google email as soon
+   as the connection appears. It checks again every few seconds for five minutes,
+   and whenever you come back to the window; **Check again** checks at once.
+
+If your browser showed a problem instead, choose **Connect** again. The `?`
+beside the line lists what each problem means.
+
+To change a connection's name, choose **Rename**. To remove it, choose
+**Disconnect** and confirm: your Blowhorn account takes back Blowhorn's access
+with Google and removes the connection.
+
+## From the command line
+
+Open the page in your browser and wait up to five minutes for the new
+connection:
+
+```bash
+blowhorn storage connect gdrive --wait 300
+```
+
+`--no-browser` prints the address instead of opening it. List, rename and
+disconnect your connections by id:
+
+```bash
+blowhorn storage list
+blowhorn storage rename <id> "Work Drive"
+blowhorn storage disconnect <id> --yes
+```
+
+`--dry-run` shows what a rename or disconnect would do and changes nothing.
+Every command takes `--json`. See [`blowhorn storage`](/docs/reference/cli/storage/).
+
+## When it does not connect
+
+- **Signed in to Blowhorn as someone else in your browser:** sign in there as the
+  same person who is signed in to the app, then connect again. An attempt started
+  as one person cannot finish as another.
+- **Google Drive connections are not available yet:** your Blowhorn account cannot
+  connect Google Drive yet. Try again later.
+- **No organization chosen:** a connection takes the organization chosen in your
+  Blowhorn account on the web, not the one in the app. Choose your organization
+  there, then connect again. This comes up only when the app is set to a Blowhorn
+  address other than the default `cloud.blowhorn.ai`.
+
+
+--------------------------------------------------------------------------------
 title: "Connect an AI assistant over MCP"
 url: https://blowhorn.ai/docs/how-to/set-up/connect-mcp-client/index.md
 description: Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at https://mcp.blowhorn.ai/mcp.
@@ -4443,9 +4637,9 @@ Blowhorn API token as a Bearer token instead.
 
 Blowhorn is not in Grok Bot's connector catalog yet. Add it as a
 custom MCP server. Grok Bot runs in the cloud, so it cannot start
-Blowhorn's local server on your computer. It connects to the hosted
-server at `https://mcp.blowhorn.ai/mcp`. No token or header is needed
-for the add step: you sign in with OAuth.
+Blowhorn's local server on your Mac. It connects to the hosted server
+at `https://mcp.blowhorn.ai/mcp`. No token or header is needed for the
+add step: you sign in with OAuth.
 
 The hosted server has the nine tools named at the top of this page, so
 your bot can read your queue, a post, your activity, your connections,
@@ -4453,7 +4647,7 @@ where your social accounts are signed in and your schedules, and can
 queue a draft for your approval. The writes need `content:write`. They
 do not approve or publish. To publish after you approve, use the
 [CLI](/docs/how-to/publish/post-content/) or
-[blowhorn-axi](/docs/reference/cli/blowhorn-axi/) on the computer where
+[blowhorn-axi](/docs/reference/cli/blowhorn-axi/) on the Mac where
 Blowhorn runs, or the desktop app's own process described in the
 [MCP server reference](/docs/reference/mcp-server/).
 
@@ -4515,6 +4709,15 @@ Arcade's public catalog.
 [Arcade Remote MCP docs](https://docs.arcade.dev/en/operate/governance/remote-mcp-servers).
 
 ## Authentication
+
+### Create an account as an agent
+
+If you do not have a Blowhorn account yet, do not look for an MCP tool
+that creates one. The `auth_sign_up` tool is intentionally not
+exposed, because account creation is consequential. Create the
+account with `blowhorn auth sign-up` or `blowhorn-axi auth sign-up`,
+then come back here for a token. The steps are in
+[Create an account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/).
 
 ### Get a Blowhorn API token
 
@@ -4588,8 +4791,8 @@ with `Authorization: Bearer <token>`.
 
 ## Example prompts
 
-The server can read, and it can queue a draft for your approval. Ask
-for a read, and read the result before you ask for another:
+The server can read. Ask for a read, and read the result before you
+ask for another:
 
 > List my content items.
 
@@ -4597,9 +4800,8 @@ for a read, and read the result before you ask for another:
 
 > What events do you see, and which connections are set up?
 
-A request to post, publish, or approve something has no tool on this
-server. The write tools queue a draft; only a person approves and
-publishes it in the app. The assistant should say so.
+A request to post, schedule, or change anything has no tool on this
+server. The assistant should say so.
 
 ## Troubleshooting
 
@@ -4623,6 +4825,8 @@ publishes it in the app. The assistant should say so.
 
 ## Related
 
+- [Create an account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/) -
+  create a Blowhorn account from the command line
 - [MCP server reference](/docs/reference/mcp-server/) - the hosted
   server and the desktop app's own process
 - [How the MCP server keeps you in control](/docs/explanation/mcp-and-safety/) -
@@ -4957,10 +5161,10 @@ posts instead.
 --------------------------------------------------------------------------------
 title: "blowhorn-axi"
 url: https://blowhorn.ai/docs/reference/cli/blowhorn-axi/index.md
-description: Reply in Slack as Blowhorn profiles, session only. Slack reads stay on the Cursor Slack connection; every write needs `--confirm`.
+description: Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Slack reads stay on the Cursor Slack connection; every Slack write needs `--confirm`.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/blowhorn-axi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/blowhorn-axi.yaml. Do not edit; run `make cli-reference`. -->
 
 The agent interface to Blowhorn: TOON output, every write a dry run until `--confirm`, and every answer ending in a `help[]` list of next commands. It is installed with Blowhorn, next to `blowhorn`. Each command's `--help` prints the same text.
 
@@ -4975,18 +5179,46 @@ Exit codes:
 
 | Command | What it does |
 | --- | --- |
-| [`blowhorn-axi`](#blowhorn-axi) | Reply in Slack as Blowhorn profiles, session only. |
+| [`blowhorn-axi`](#blowhorn-axi) | Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. |
 | [`blowhorn-axi profile list`](#blowhorn-axi-profile-list) | Every profile: workspace, Slack user, session state |
 | [`blowhorn-axi profile status`](#blowhorn-axi-profile-status) | One profile: its Slack credential and each workspace's session |
+| [`blowhorn-axi profile accounts`](#blowhorn-axi-profile-accounts) | List a profile's social accounts, or map (`--map`), unmap (`--unmap`) or record the page of (`--page`) one. |
+| [`blowhorn-axi profile auth`](#blowhorn-axi-profile-auth) | Refresh the authentication state of one or more platforms for a profile. |
+| [`blowhorn-axi profile create`](#blowhorn-axi-profile-create) | Create a profile in your organization. |
+| [`blowhorn-axi profile current`](#blowhorn-axi-profile-current) | Show the active profile after resolving the command line, the environment and the config defaults. |
+| [`blowhorn-axi profile delete`](#blowhorn-axi-profile-delete) | Delete a profile named by its name or its id: its accounts are unlinked and the accounts themselves are kept; nothing on this computer is removed. |
+| [`blowhorn-axi profile get`](#blowhorn-axi-profile-get) | Print one profile as your Blowhorn account holds it: its id, description, who it represents and its run settings. |
+| [`blowhorn-axi profile set`](#blowhorn-axi-profile-set) | Store KEY=VALUE pairs on a profile: its platform credentials and its run settings. |
+| [`blowhorn-axi profile switch`](#blowhorn-axi-profile-switch) | Set a profile as the default profile in global config. |
+| [`blowhorn-axi profile update`](#blowhorn-axi-profile-update) | Replace the description and who a profile represents. |
+| [`blowhorn-axi profile verify`](#blowhorn-axi-profile-verify) | Check a Bluesky app password or a GitHub token without storing it. |
+| [`blowhorn-axi auth sign-up`](#blowhorn-axi-auth-sign-up) | Start a Blowhorn account sign-up; the password is read from stdin |
+| [`blowhorn-axi auth verify`](#blowhorn-axi-auth-verify) | Verify a sign-up with the emailed code, on the same machine |
+| [`blowhorn-axi auth resend`](#blowhorn-axi-auth-resend) | Email a new verification code for a sign-up started on this computer |
+| [`blowhorn-axi auth anonymous-usage-stats`](#blowhorn-axi-auth-anonymous-usage-stats) | Show whether your Blowhorn account shares anonymous usage data for product improvement, or turn it on (`--on`) or off (`--off`). |
+| [`blowhorn-axi auth login`](#blowhorn-axi-auth-login) | Start a Blowhorn sign-in. |
+| [`blowhorn-axi auth logout`](#blowhorn-axi-auth-logout) | Sign out of Blowhorn and clear the local entitlement attestation cache. |
+| [`blowhorn-axi auth share-activity-publicly`](#blowhorn-axi-auth-share-activity-publicly) | Show whether your completed runs can appear in the public activity feed, or turn it on (`--on`) or off (`--off`). |
+| [`blowhorn-axi auth status`](#blowhorn-axi-auth-status) | Show whether Blowhorn credentials and an entitlement attestation are present on this computer. |
+| [`blowhorn-axi auth switch-organization`](#blowhorn-axi-auth-switch-organization) | Switch the signed-in account to another of its organizations, named by its id. |
+| [`blowhorn-axi config get`](#blowhorn-axi-config-get) | Print one option's effective value and which layer supplied it: a flag, the environment, the file or the built-in. |
+| [`blowhorn-axi config path`](#blowhorn-axi-config-path) | Print the effective path of the global config file. |
+| [`blowhorn-axi config set`](#blowhorn-axi-config-set) | Set a dotted key in the global config file, keeping its comments, key order and unknown keys. |
+| [`blowhorn-axi config show`](#blowhorn-axi-config-show) | Report every option .blowhorn.yaml honours. |
+| [`blowhorn-axi org members`](#blowhorn-axi-org-members) | List the members of your organization on Blowhorn, with the ids profile create and profile update take as `--user`Id. |
+| [`blowhorn-axi risk grid`](#blowhorn-axi-risk-grid) | Show the Risk Profile of every profile on every platform at once, and where each choice comes from. |
+| [`blowhorn-axi risk set`](#blowhorn-axi-risk-set) | Choose a Risk Profile: cautious, standard (the built-in default) or brisk; default clears the choice. |
+| [`blowhorn-axi risk show`](#blowhorn-axi-risk-show) | Show the Risk Profile in effect for each platform: the one chosen, the level and the source that chose it, and what the preset sets. |
 | [`blowhorn-axi slack send`](#blowhorn-axi-slack-send) | Send one message (a thread reply from a message link) as each profile, once. |
 | [`blowhorn-axi slack edit`](#blowhorn-axi-slack-edit) | Replace the text of a message the profile sent with blowhorn (the send ledger says so). |
 | [`blowhorn-axi slack delete`](#blowhorn-axi-slack-delete) | Delete a message the profile sent with blowhorn (the send ledger says so). |
 | [`blowhorn-axi slack react`](#blowhorn-axi-slack-react) | Add (or with `--remove` take back) an emoji reaction to any message as each profile. |
 | [`blowhorn-axi setup hooks`](#blowhorn-axi-setup-hooks) | Install or repair the SessionStart hooks that show this home view to Claude Code, Codex and OpenCode. |
+| [`blowhorn-axi store`](#blowhorn-axi-store) | Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. |
 
 ## blowhorn-axi
 
-Reply in Slack as Blowhorn profiles, session only. Slack reads stay on the Cursor Slack connection; every write needs `--confirm`.
+Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Slack reads stay on the Cursor Slack connection; every Slack write needs `--confirm`.
 
 ```text
 blowhorn-axi
@@ -5045,6 +5277,831 @@ blowhorn-axi profile status --profile work --full
 ```
 
 Output: text.
+
+## blowhorn-axi profile accounts
+
+List a profile's social accounts, or map (`--map`), unmap (`--unmap`) or record the page of (`--page`) one. Mapping and unmapping need `--confirm`; without it the change is only previewed. `--unmap` leaves the connection itself intact.
+
+```text
+blowhorn-axi profile accounts [-h] [--name NAME] [--map MAP_CONNECTION] [--unmap UNMAP_CONNECTION] [--page ACCOUNT_PAGE] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string |  | Profile name |
+| `--map` | string |  | Map this connection id to the profile, replacing its account on that platform |
+| `--unmap` | string |  | Unmap this connection id from the profile; the connection is left intact |
+| `--page` | string |  | Record this account page (x.com/&lt;handle&gt;, linkedin.com/in/&lt;name&gt;, github.com/&lt;login&gt;, reddit.com/user/&lt;name&gt; or bsky.app/profile/&lt;handle&gt;) on the account mapped for its platform |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Apply `--map`, `--unmap` or `--page`; without it the change is only previewed |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi profile accounts --name work
+blowhorn-axi profile accounts --name work --map conn_123
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The accounts were listed, or the change was made or previewed |
+| `1` | The accounts could not be read or changed, or blowhorn refused the request. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi profile auth
+
+Refresh the authentication state of one or more platforms for a profile. It can open a browser window (LinkedIn, X, Reddit, Slack) or log in to Bluesky with a handle and an app password, which is read from stdin with `--app-password-stdin` and never printed. Needs `--confirm`; without it the refresh is only previewed.
+
+```text
+blowhorn-axi profile auth [-h] [--all] [--workspace WORKSPACE] [--mode MODE] [--handle HANDLE] [--app-password-stdin] [--revoke] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--all` | boolean | `false` | Refresh every platform `blowhorn profile auth` can log in to (linkedin, x, reddit, slack). Supersedes `--platform`: when `--all` is set the platform is ignored, whether you typed it or inherited it from `BLOWHORN_PLATFORM` or defaults.platform |
+| `--workspace` | string |  | Slack only: capture session credentials for this workspace domain (e.g. `mesheryio.slack.com`). Opens a browser window; sign in to Slack, and the xoxc token + d cookie are extracted. If omitted, all workspaces listed under `slack_workspaces` in the profile's Slack credential in the store are refreshed. |
+| `--mode` | string |  | Slack only: `session` (default) captures xoxc/d via browser; `paste` prompts for a User OAuth Token (xoxp-…) - requires app install. |
+| `--handle` | string |  | Bluesky only, one named profile: the handle to log in as (alice.bsky.social; a leading @ is dropped). Stored with the app password only when Bluesky accepts the login; omit it to use the stored handle |
+| `--app-password-stdin` | boolean | `false` | Bluesky only, one named profile: read the app password from the first line of stdin, so it never reaches argv, the daily log or a prompt. A blank line is refused and nothing is written |
+| `--revoke` | boolean | `false` | YouTube only, one named profile: take the Data API consent back instead of giving it. Revokes the refresh token at Google, then deletes that profile's stored YouTube readings and clears `YT_OAUTH_REFRESH_TOKEN` and `YT_OAUTH_SCOPES`; the OAuth client stays. With no consent held nothing is sent to Google and the readings are still deleted, so running it twice is harmless |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually refresh; without it nothing changes |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi profile auth --profile work --all
+printf %s "$APP_PASSWORD" | blowhorn-axi profile auth --profile work --handle alice.bsky.social --app-password-stdin --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The sign-in was refreshed, or the refresh was previewed |
+| `1` | The refresh failed or blowhorn refused it. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi profile create
+
+Create a profile in your organization. The name is handle-shaped (lowercase letters, digits, `-` or `_`) and not one another profile uses; `--user`Id is the organization member it represents, as org members lists them, and is left out for a brand. Needs `--confirm`; without it only the checks run.
+
+```text
+blowhorn-axi profile create [-h] [--name NAME] [--description DESCRIPTION] [--userId USERID] [--confirm]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string |  | The profile's name, handle-shaped: lowercase letters, digits, `-` or `_`, starting with a letter or digit, at most 64 characters, never `all`, and not a name another visible profile uses. Trimmed and lowercased before it is checked. |
+| `--description` | string |  | What the profile is for. Blank is the same as left out. |
+| `--userId` | string |  | The member of the organization the profile represents, as `org members` lists them. Null or left out for a brand. |
+| `--confirm` | boolean | `false` | Actually create the profile; without it only the checks run |
+
+Examples:
+
+```bash
+blowhorn-axi profile create --name work --description "My own account"
+blowhorn-axi profile create --name work --description "My own account" --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The profile was created, or the checks passed |
+| `1` | The profile was refused or could not be created. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi profile current
+
+Show the active profile after resolving the command line, the environment and the config defaults.
+
+```text
+blowhorn-axi profile current [-h] [--profile PROFILE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi profile current
+blowhorn-axi profile current --profile work
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The active profile was reported |
+| `1` | The active profile could not be worked out, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi profile delete
+
+Delete a profile named by its name or its id: its accounts are unlinked and the accounts themselves are kept; nothing on this computer is removed. A profile your organization does not list is refused. Needs `--confirm` (blowhorn calls it `--yes`); without it nothing is deleted.
+
+```text
+blowhorn-axi profile delete [-h] [--name NAME] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string |  | The profile's name, or its id as profile list prints it |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually delete the profile; without it nothing is deleted |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi profile delete --name work
+blowhorn-axi profile delete --name work --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The profile was deleted, or the delete was previewed |
+| `1` | The delete was refused or failed. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi profile get
+
+Print one profile as your Blowhorn account holds it: its id, description, who it represents and its run settings. Credentials are shown only as set or not set, never their values.
+
+```text
+blowhorn-axi profile get [-h] [--name NAME] [--profile PROFILE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string |  | Profile name |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi profile get --name work
+blowhorn-axi profile get --name 3f9c1d2e
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The profile was printed |
+| `1` | The profile was not found or could not be read, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi profile set
+
+Store KEY=VALUE pairs on a profile: its platform credentials and its run settings. A blank value clears a key, and the output names the keys that changed, never their values. The pairs are passed to blowhorn as arguments; prefer profile auth with its stdin flag for a password. Needs `--confirm`; without it the change is only previewed.
+
+```text
+blowhorn-axi profile set [-h] [--name NAME] [--assignments ASSIGNMENTS] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string |  | Profile name |
+| `--assignments` | string, repeatable |  | KEY=VALUE pairs to write (slack_workspaces takes a comma-delimited list). A secret-shaped key (a token, password, cookie or similar) is refused; use profile auth with `--token-stdin` or `--app-password-stdin`. |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually store the pairs; without it nothing is written |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi profile set --name work --assignments "Risk Profile=cautious"
+blowhorn-axi profile set --name work --assignments "Risk Profile=cautious" --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The keys were stored, or the change was previewed |
+| `1` | A key or value was refused, or the write failed. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi profile switch
+
+Set a profile as the default profile in global config. The profile must be in your organization list; a store that cannot be reached is exit 3. Needs `--confirm`; without it the switch is only previewed.
+
+```text
+blowhorn-axi profile switch [-h] [--name NAME] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string |  | Profile name to set as default |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually switch the default; without it nothing changes |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi profile switch --name work
+blowhorn-axi profile switch --name work --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The default profile was switched, or the switch was previewed |
+| `1` | The profile is not listed or the switch failed. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi profile update
+
+Replace the description and who a profile represents. The document is the whole of them: a description left out is cleared, and a `--user`Id left out makes the profile a brand. Its run settings and owner are unchanged, and the name is not renamed. Needs `--confirm`; without it only the checks run.
+
+```text
+blowhorn-axi profile update [-h] [--name NAME] [--description DESCRIPTION] [--userId USERID] [--confirm]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string |  | The profile's name, handle-shaped: lowercase letters, digits, `-` or `_`, starting with a letter or digit, at most 64 characters, never `all`, and not a name another visible profile uses. Trimmed and lowercased before it is checked. |
+| `--description` | string |  | What the profile is for. Blank is the same as left out. |
+| `--userId` | string |  | The member of the organization the profile represents, as `org members` lists them. Null or left out for a brand. |
+| `--confirm` | boolean | `false` | Actually update the profile; without it only the checks run |
+
+Examples:
+
+```bash
+blowhorn-axi profile update --name work --description "My own account"
+blowhorn-axi profile update --name work --description "My own account" --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The profile was updated, or the checks passed |
+| `1` | The update was refused or failed. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi profile verify
+
+Check a Bluesky app password or a GitHub token without storing it. The secret is read from stdin (`--app-password-stdin` for Bluesky with `--handle`, `--token-stdin` for GitHub) and never printed; give one of them. The outcome is ok, wrong_account, rejected or unreachable, and the handle the platform signed in as. Needs `--confirm`: without it nothing is sent to the platform.
+
+```text
+blowhorn-axi profile verify [-h] [--handle HANDLE] [--app-password-stdin] [--token-stdin] [--expected-handle EXPECTED_HANDLE] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--handle` | string |  | Bluesky only: the handle or email to log in as (alice.bsky.social; a leading @ is dropped). Required for a Bluesky check |
+| `--app-password-stdin` | boolean | `false` | Bluesky only: read the app password from the first line of stdin, so it never reaches argv, the daily log or a prompt. Required for a Bluesky check. A blank line is refused and nothing is written |
+| `--token-stdin` | boolean | `false` | GitHub only: read the token from the first line of stdin, so it never reaches argv, the daily log or a prompt. Required for a GitHub check. A blank line is refused and nothing is written |
+| `--expected-handle` | string |  | Handle or login you expect this secret to sign in as (a leading @ is dropped). When the platform signs in as someone else, the outcome is wrong_account |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually send the secret to the platform to check it; without it nothing is sent |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+printf %s "$APP_PASSWORD" | blowhorn-axi profile verify --handle alice.bsky.social --app-password-stdin --confirm
+printf %s "$GH_TOKEN" | blowhorn-axi profile verify --token-stdin --expected-handle alice --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The secret was checked, or the check was previewed |
+| `1` | The check failed or blowhorn refused it. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi auth sign-up
+
+Start a Blowhorn account sign-up; the password is read from stdin
+
+```text
+blowhorn-axi auth sign-up [-h] [--email EMAIL] [--first-name FIRST_NAME] [--last-name LAST_NAME]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--email` | string |  | Email address of the new account. The verification code is sent here. |
+| `--first-name` | string |  | Given name of the new user. |
+| `--last-name` | string |  | Family name of the new user. |
+
+Examples:
+
+```bash
+blowhorn-axi auth sign-up --email you@example.com --first-name You --last-name Example
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The step succeeded |
+| `1` | blowhorn auth sign-up refused or failed the step, or its outcome is unknown after a timeout |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+
+## blowhorn-axi auth verify
+
+Verify a sign-up with the emailed code, on the same machine
+
+```text
+blowhorn-axi auth verify [-h] [--signup-id SIGNUP_ID] [--code CODE]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--signup-id` | string |  | Id of a sign-up started on this computer. |
+| `--code` | string |  | The six-digit verification code from the email. |
+
+Examples:
+
+```bash
+blowhorn-axi auth verify --signup-id 11111111-1111-1111-1111-111111111111 --code 123456
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The step succeeded |
+| `1` | blowhorn auth sign-up refused or failed the step, or its outcome is unknown after a timeout |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+
+## blowhorn-axi auth resend
+
+Email a new verification code for a sign-up started on this computer
+
+```text
+blowhorn-axi auth resend [-h] [--signup-id SIGNUP_ID]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--signup-id` | string |  | Id of a sign-up started on this computer. |
+
+Examples:
+
+```bash
+blowhorn-axi auth resend --signup-id 11111111-1111-1111-1111-111111111111
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The step succeeded |
+| `1` | blowhorn auth sign-up refused or failed the step, or its outcome is unknown after a timeout |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+
+## blowhorn-axi auth anonymous-usage-stats
+
+Show whether your Blowhorn account shares anonymous usage data for product improvement, or turn it on (`--on`) or off (`--off`). Setting it needs `--confirm`; without it the change is only previewed.
+
+```text
+blowhorn-axi auth anonymous-usage-stats [-h] [--on] [--off] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--on` | boolean | `false` | Share anonymous usage data for product improvement (saved to your account). |
+| `--off` | boolean | `false` | Stop sharing anonymous usage data (saved to your account). |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Save `--on` or `--off` to your account; without it the change is only previewed |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi auth anonymous-usage-stats
+blowhorn-axi auth anonymous-usage-stats --off
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The setting was shown, or the change was saved or previewed |
+| `1` | The setting could not be read or saved, or blowhorn refused it. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi auth login
+
+Start a Blowhorn sign-in. Without `--confirm` it prints the sign-in address and opens no browser, waits for nothing and saves nothing (a dry run). With `--confirm` the browser opens, and the token is kept on this computer once you allow the app; add `--no-browser` to `--confirm` to open nothing and finish the sign-in at the printed address. The token is never printed.
+
+```text
+blowhorn-axi auth login [-h] [--sign-up] [--no-browser] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--sign-up` | boolean | `false` | Open https://cloud.blowhorn.ai to create a new account instead of signing in; it comes back the same way. |
+| `--no-browser` | boolean | `false` | Print the sign-in address and wait for the answer on 127.0.0.1 without opening a browser (`--json` implies it). |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Open the browser and finish the sign-in; without it only the address is printed |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi auth login
+blowhorn-axi auth login --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The sign-in address was printed, or the sign-in finished |
+| `1` | The sign-in failed or timed out, or blowhorn refused it. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi auth logout
+
+Sign out of Blowhorn and clear the local entitlement attestation cache. Needs `--confirm`; without it the sign-out is only previewed.
+
+```text
+blowhorn-axi auth logout [-h] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually sign out; without it nothing changes |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi auth logout
+blowhorn-axi auth logout --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The sign-out finished, or was previewed |
+| `1` | The sign-out failed or blowhorn refused it. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi auth share-activity-publicly
+
+Show whether your completed runs can appear in the public activity feed, or turn it on (`--on`) or off (`--off`). Setting it needs `--confirm`; without it the change is only previewed.
+
+```text
+blowhorn-axi auth share-activity-publicly [-h] [--on] [--off] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--on` | boolean | `false` | Share your activity publicly (saved to your account). |
+| `--off` | boolean | `false` | Keep your activity private to your org (saved to your account). |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Save `--on` or `--off` to your account; without it the change is only previewed |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi auth share-activity-publicly
+blowhorn-axi auth share-activity-publicly --on
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The setting was shown, or the change was saved or previewed |
+| `1` | The setting could not be read or saved, or blowhorn refused it. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi auth status
+
+Show whether Blowhorn credentials and an entitlement attestation are present on this computer. With `--offline` it does not ask the server.
+
+```text
+blowhorn-axi auth status [-h] [--offline] [--profile PROFILE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--offline` | boolean | `false` | Check only whether a token and a saved plan are present; read no secret and make no request. |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi auth status
+blowhorn-axi auth status --offline
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The sign-in state was reported |
+| `1` | The sign-in state could not be read, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi auth switch-organization
+
+Switch the signed-in account to another of its organizations, named by its id. Needs `--confirm`; without it the switch is only previewed.
+
+```text
+blowhorn-axi auth switch-organization [-h] [--organization-id ORGANIZATION_ID] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--organization-id` | string |  | The id of one of the account's organizations (auth status `--json`: account.organizations). |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually switch; without it nothing changes |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi auth switch-organization --organization-id org_123
+blowhorn-axi auth switch-organization --organization-id org_123 --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The organization was switched, or the switch was previewed |
+| `1` | The switch failed or blowhorn refused it. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi config get
+
+Print one option's effective value and which layer supplied it: a flag, the environment, the file or the built-in.
+
+```text
+blowhorn-axi config get [-h] [--key KEY] [--profile PROFILE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--key` | string |  | Dotted option key, defaults.&lt;name&gt;, as `blowhorn config show --json` lists them |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi config get --key defaults.risk_profile
+blowhorn-axi config get --key defaults.profile
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The option was printed |
+| `1` | The option is unknown or could not be read, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi config path
+
+Print the effective path of the global config file.
+
+```text
+blowhorn-axi config path [-h] [--profile PROFILE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi config path
+blowhorn-axi config path --profile work
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The path was printed |
+| `1` | The path could not be worked out, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi config set
+
+Set a dotted key in the global config file, keeping its comments, key order and unknown keys. A value that starts with a dash is passed after the options, so it is read as a value. An empty `--value` clears the key. Needs `--confirm`; without it the change is only previewed.
+
+```text
+blowhorn-axi config set [-h] [--key KEY] [--value VALUE] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--key` | string |  | Dotted option key, defaults.&lt;name&gt;, as `blowhorn config show --json` lists them |
+| `--value` | string |  | Value to assign to the key; pass an explicit '' to clear a stored value |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually write the file; without it nothing changes |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi config set --key defaults.risk_profile --value cautious
+blowhorn-axi config set --key defaults.risk_profile --value cautious --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The key was set, or the change was previewed |
+| `1` | The key or value was refused, or the file could not be written. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi config show
+
+Report every option .blowhorn.yaml honours: the value stored in the file, the environment override in force, the effective value and which of them supplied it, plus any keys under defaults the engine does not read.
+
+```text
+blowhorn-axi config show [-h] [--profile PROFILE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi config show
+blowhorn-axi config show --profile work
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The config was reported |
+| `1` | The config could not be read, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi org members
+
+List the members of your organization on Blowhorn, with the ids profile create and profile update take as `--user`Id.
+
+```text
+blowhorn-axi org members [-h] [--profile PROFILE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi org members
+blowhorn-axi org members --profile work
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The members were listed |
+| `1` | The members could not be listed, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi risk grid
+
+Show the Risk Profile of every profile on every platform at once, and where each choice comes from. Reads the store once.
+
+```text
+blowhorn-axi risk grid [-h] [--profile PROFILE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi risk grid
+blowhorn-axi risk grid --profile work
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The grid was printed |
+| `1` | The grid could not be read, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi risk set
+
+Choose a Risk Profile: cautious, standard (the built-in default) or brisk; default clears the choice. With `--profile` it is stored on that profile. Needs `--confirm`; without it the change is only previewed.
+
+```text
+blowhorn-axi risk set [-h] [--preset PRESET] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--preset` | string |  | cautious, standard or brisk; default clears the choice at this scope |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually write the choice; without it nothing changes |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi risk set --preset cautious --profile work
+blowhorn-axi risk set --preset cautious --profile work --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The Risk Profile was set, or the change was previewed |
+| `1` | The preset was refused or the write failed. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi risk show
+
+Show the Risk Profile in effect for each platform: the one chosen, the level and the source that chose it, and what the preset sets.
+
+```text
+blowhorn-axi risk show [-h] [--profile PROFILE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi risk show
+blowhorn-axi risk show --profile work
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The Risk Profile was reported |
+| `1` | The Risk Profile could not be read, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
 
 ## blowhorn-axi slack send
 
@@ -5180,6 +6237,37 @@ npx -y blowhorn-axi setup hooks --remove
 
 Output: text.
 
+## blowhorn-axi store
+
+Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. `--replay-spool` also drains the results already waiting in the local write-back spool, and needs `--confirm`; apart from it nothing here writes anything.
+
+```text
+blowhorn-axi store [-h] [--replay-spool] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--replay-spool` | boolean | `false` | Write out the results waiting in the local write-back spool now, rather than leaving them for the next run to drain, and report how many write-backs were pushed, kept and dropped. An entry whose activity no longer exists is named and dropped from the pending file (the month's ledger still holds it); nothing else is ever deleted. With `--dry-run` it writes nothing and reports what the run without it would have done |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Drain the spool; without it `--replay-spool` is only previewed |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi store
+blowhorn-axi store --replay-spool --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | This computer's readiness was reported, or the spool was drained or previewed |
+| `1` | The report failed or blowhorn refused it. A timeout after `--confirm` reports outcome_unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
 
 --------------------------------------------------------------------------------
 title: "blowhorn shared flags"
@@ -5187,7 +6275,7 @@ url: https://blowhorn.ai/docs/reference/cli/shared-flags/index.md
 description: The flags most blowhorn commands take, and its exit codes.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 Taken before the command word (`blowhorn <flag> <command>`) and by every command:
 
@@ -5227,7 +6315,7 @@ url: https://blowhorn.ai/docs/reference/cli/accept/index.md
 description: Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-accept"></a>
 
@@ -5372,7 +6460,7 @@ url: https://blowhorn.ai/docs/reference/cli/analytics/index.md
 description: blowhorn analytics: activities, activity, history, import-exports, operations, pages.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn analytics` commands. Each one's `--help` prints the same text.
 
@@ -5608,10 +6696,10 @@ Output: json with `--json`, text otherwise.
 --------------------------------------------------------------------------------
 title: "blowhorn auth"
 url: https://blowhorn.ai/docs/reference/cli/auth/index.md
-description: blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, status, switch-organization.
+description: blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, sign-up, status, switch-organization.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn auth` commands. Each one's `--help` prints the same text.
 
@@ -5621,6 +6709,7 @@ The `blowhorn auth` commands. Each one's `--help` prints the same text.
 | [`auth login`](#blowhorn-auth-login) | Sign in to Blowhorn at https://cloud.blowhorn.ai in your browser. |
 | [`auth logout`](#blowhorn-auth-logout) | Sign out of Blowhorn and clear the local entitlement attestation cache. |
 | [`auth share-activity-publicly`](#blowhorn-auth-share-activity-publicly) | Show or set whether your completed runs can appear in the public activity feed. |
+| [`auth sign-up`](#blowhorn-auth-sign-up) | Create a Blowhorn account from the command line, with no browser. |
 | [`auth status`](#blowhorn-auth-status) | Show whether Blowhorn credentials and an entitlement attestation are present. |
 | [`auth switch-organization`](#blowhorn-auth-switch-organization) | Switch the signed-in account to another of its organizations. |
 
@@ -5745,6 +6834,44 @@ blowhorn auth share-activity-publicly --json
 
 Output: json with `--json`, text otherwise.
 
+## blowhorn auth sign-up
+
+Create a Blowhorn account from the command line, with no browser.
+
+Asks Blowhorn for a sign-up challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives, the same command with `--signup-id` and `--code` verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way `blowhorn auth login` does. The token, your password and the sign-up verifier are never printed. `--password-stdin` reads the password from stdin (preferred for agents); `--password` is also accepted. `--json` prints one object and never prompts. `--resend` asks Blowhorn to email a new code for a sign-up started on this computer. `--dry-run` names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use `blowhorn auth login --sign-up`.
+
+```text
+blowhorn auth sign-up [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--email` | string |  | Email address of the new account. The verification code is sent here. |
+| `--first-name` | string |  | Given name of the new user. |
+| `--last-name` | string |  | Family name of the new user. |
+| `--password` | string |  | Password of the new account. Prefer `--password-stdin` so the password is not in the process list. |
+| `--password-stdin` | boolean | `false` | Read the password from stdin (one line). |
+| `--client-name` | string |  | Name of this client, recorded on the sign-up and on the minted API token (default: blowhorn). |
+| `--signup-id` | string |  | Id of a sign-up started on this computer, for `--code` or `--resend`. |
+| `--code` | string |  | The six-digit verification code from the email. |
+| `--resend` | boolean | `false` | Email a new verification code for a sign-up started on this computer. |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Accepted and ignored by `blowhorn auth`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn auth sign-up` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn auth sign-up` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn auth sign-up --email you@example.com --first-name You --last-name Example --password-stdin --json
+blowhorn auth sign-up --signup-id 11111111-1111-4111-8111-111111111111 --code 123456 --json
+blowhorn auth sign-up --signup-id 11111111-1111-4111-8111-111111111111 --resend --json
+```
+
+Output: json with `--json`, text otherwise.
+
 ## blowhorn auth status
 
 Show whether Blowhorn credentials and an entitlement attestation are present.
@@ -5814,7 +6941,7 @@ url: https://blowhorn.ai/docs/reference/cli/chrome/index.md
 description: blowhorn chrome: active-tab, attach-chrome, confirm, create-profile, discover, extension-enable, extension-install, extension-mode, extension-status, map, open, open-profile, profiles, remember, spaces-setup, status, suggest, unmap.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn chrome` commands. Each one's `--help` prints the same text.
 
@@ -6425,7 +7552,7 @@ url: https://blowhorn.ai/docs/reference/cli/classify-url/index.md
 description: Say what a link is, by the platform rules the engine keeps.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-classify-url"></a>
 
@@ -6464,7 +7591,7 @@ url: https://blowhorn.ai/docs/reference/cli/comment/index.md
 description: Post LinkedIn, Reddit, or Bluesky comments from scheduled activities or ad-hoc target/message flags.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-comment"></a>
 
@@ -6575,7 +7702,7 @@ url: https://blowhorn.ai/docs/reference/cli/config/index.md
 description: blowhorn config: get, path, set, show.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn config` commands. Each one's `--help` prints the same text.
 
@@ -6626,6 +7753,7 @@ blowhorn config path [OPTIONS]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit the option report as machine-readable JSON |
 | `--platform` | string |  | Accepted and ignored by `blowhorn config`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
 | `--pace` | string |  | Accepted by `blowhorn config path` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
 | `--risk-profile` | string |  | Accepted by `blowhorn config path` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
@@ -6638,7 +7766,7 @@ Examples:
 blowhorn config path
 ```
 
-Output: text.
+Output: json with `--json`, text otherwise.
 
 ## blowhorn config set
 
@@ -6712,7 +7840,7 @@ url: https://blowhorn.ai/docs/reference/cli/content/index.md
 description: blowhorn content: approve, delete, get, list, posts, upsert.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn content` commands. Each one's `--help` prints the same text.
 
@@ -6922,7 +8050,7 @@ url: https://blowhorn.ai/docs/reference/cli/desktop/index.md
 description: blowhorn desktop: activity-kinds, build, install, start, status.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn desktop` commands. Each one's `--help` prints the same text.
 
@@ -7073,7 +8201,7 @@ url: https://blowhorn.ai/docs/reference/cli/diagnostics/index.md
 description: blowhorn diagnostics: bundle, bundle-preview, case-prepare, case-send.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn diagnostics` commands. Each one's `--help` prints the same text.
 
@@ -7186,7 +8314,7 @@ url: https://blowhorn.ai/docs/reference/cli/find/index.md
 description: Search Bluesky and GitHub for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-find"></a>
 
@@ -7381,7 +8509,7 @@ url: https://blowhorn.ai/docs/reference/cli/follow/index.md
 description: Follow accounts on X, Bluesky, or GitHub.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-follow"></a>
 
@@ -7430,7 +8558,7 @@ url: https://blowhorn.ai/docs/reference/cli/github/index.md
 description: blowhorn github: squatters.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn github` commands. Each one's `--help` prints the same text.
 
@@ -7596,7 +8724,28 @@ Studio opens, not shortened. `<` and `>` are refused in both.
 Once the file is attached, Studio has already saved the upload as
 private, including during a dry fire through Google Chrome or a walk
 that later stops. Delete that draft in YouTube Studio if you do not want
-it. A retry starts a new upload; it does not resume the leftover draft.
+it. Blowhorn records that leftover draft for the row on this computer.
+A later post of the same row (the same file, channel, title, description
+and visibility) is held, and the file is not attached again. The run
+summary for that hold says "held (Studio draft to resolve)". A hold for
+a daily cap still says "held (daily cap)". The report
+names the draft: its title, when it was attached, and the video id or
+Studio address when the walk read one. Delete or finish the draft in
+YouTube Studio, then clear Blowhorn's record:
+
+```bash
+blowhorn post --resolve-studio-draft --platform youtube --profile your-profile
+```
+
+That clears the record for each pending YouTube upload the same post
+would run. It does not open Chrome, attach a file, or mark the activity
+done. The next post of the row attaches again. A post that clicks
+Studio's final button clears the record too. The Data API path keeps
+its own resumable upload and leaves this record where it is. A preview
+that does not download the file (`blowhorn post --dry-run` without a
+dry fire) cannot see the record, because the record is keyed by the
+file. Changing the title, the file, the channel or the visibility is a
+different row.
 
 Through the Data API, which is experimental for uploads and has not
 been live-verified, the same row is sent as a resumable upload under
@@ -7835,7 +8984,7 @@ url: https://blowhorn.ai/docs/reference/cli/org/index.md
 description: blowhorn org: members.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn org` commands. Each one's `--help` prints the same text.
 
@@ -7876,7 +9025,7 @@ url: https://blowhorn.ai/docs/reference/cli/platforms/index.md
 description: blowhorn platforms: capabilities.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn platforms` commands. Each one's `--help` prints the same text.
 
@@ -7919,11 +9068,11 @@ url: https://blowhorn.ai/docs/reference/cli/post/index.md
 description: Publish pending posts or amplify existing content across supported platforms.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-post"></a>
 
-Publish pending posts or amplify existing content across supported platforms. GitHub is the one platform `blowhorn post` cannot publish to: it is amplify-only, so `--platform github` needs an issue or pull-request URL (from `--amplify` or a github activity's `Amplify` column) and refuses without one. That amplification adds all five uplifting reactions -- +1, laugh, hooray, heart, rocket -- to the target from every selected profile under its own `GH_TOKEN`, over the REST API with no browser, and re-running it adds none of them twice. With `--payload-stdin` it is a dry fire instead: one order that is not saved, read on stdin, is walked through the same dry run as far as the platform's final click, and nothing is posted or written to your Blowhorn account.
+Publish pending posts or amplify existing content across supported platforms. GitHub is the one platform `blowhorn post` cannot publish to: it is amplify-only, so `--platform github` needs an issue or pull-request URL (from `--amplify` or a github activity's `Amplify` column) and refuses without one. That amplification adds all five uplifting reactions -- +1, laugh, hooray, heart, rocket -- to the target from every selected profile under its own `GH_TOKEN`, over the REST API with no browser, and re-running it adds none of them twice. With `--payload-stdin` it is a dry fire instead: one order that is not saved, read on stdin, is walked through the same dry run as far as the platform's final click, and nothing is posted or written to your Blowhorn account. A YouTube Studio upload that stops after the file is attached leaves a private draft; the next post of that same row is held and the file is not attached again until you delete or finish the draft in YouTube Studio and run with `--resolve-studio-draft`.
 
 ```text
 blowhorn post [OPTIONS]
@@ -7936,6 +9085,7 @@ blowhorn post [OPTIONS]
 | `--message` | string |  | Send this text as one ad-hoc Slack message instead of posting from the content queue: no activity is read or marked done. Needs `--platform` slack, one profile named with `--profile` (not all, not a list) and `--target` (`#channel`, `@user`, a Slack channel link, or a Slack message link for a thread reply -- anything else is refused, never sent to #general); a profile from .blowhorn.yaml or `BLOWHORN_PROFILE` does not count as named. A link also picks the workspace's credentials. Refused with `--check-queue` or `--amplify`. `--dry-run` says what would be sent and sends nothing. |
 | `--amplify` | string |  | URL of existing content to amplify instead of publishing something new. Overrides the activity's `Amplify` column for this run. LinkedIn repost, X retweet/quote, Reddit upvote, Bluesky repost, GitHub reactions. On GitHub it names an issue or pull request and blowhorn adds all five uplifting reactions to it (+1, laugh, hooray, heart, rocket) from every selected profile under that profile's own `GH_TOKEN`; re-running adds none of them twice. `--platform` github REQUIRES a target -- this flag, or a github activity's `Amplify` column -- because it amplifies only and cannot publish a new GitHub post; it refuses the run rather than doing nothing. Ignored for Slack -- use `--target` instead; Slack's `Amplify` column selects the channel/DM/thread target, not an amplified source. |
 | `--check-queue` | boolean | `false` | Show pending posts from the content queue without publishing anything. Honors `--platform` / `--profile` / `--exclude` for filtering. Read-only - does not open a browser, hit a platform API, or invoke `claude` for blog activities. |
+| `--resolve-studio-draft` | boolean | `false` | Clear the leftover YouTube Studio draft record for each pending YouTube upload this post would run, after you have deleted or finished that draft in YouTube Studio. Does not open Chrome, attach a file, or mark the activity done. The next post of the row attaches again. |
 | `--payload-stdin` | boolean | `false` | Dry fire one order that is not saved: read one content item's values as JSON on stdin (the fields `content upsert` takes, naming one Profile and one Platform) and walk it through the dry run as far as the platform's final click, printing each stage as it is reached. Needs `--dry-run`; `--profile` and `--platform` are not read. Writes nothing - no content item, schedule, ledger entry or run record. Hacker News is refused, because its dry run signs in. |
 | `--json` | boolean | `false` | With `--payload-stdin`, end with the dry fire's result as one JSON object |
 | `--platform` | string |  | Platform scope for `blowhorn post`. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (`all` means every platform listed here) |
@@ -7980,6 +9130,7 @@ blowhorn post --platform github --profile personal
 blowhorn chrome open-profile personal --sign-in youtube
 blowhorn post --platform youtube --profile personal
 cat youtube-order.json | blowhorn post --dry-run --payload-stdin --json
+blowhorn post --resolve-studio-draft --platform youtube --profile personal
 ```
 
 Output: json with `--json`, text otherwise.
@@ -8061,7 +9212,7 @@ url: https://blowhorn.ai/docs/reference/cli/profile/index.md
 description: blowhorn profile: accounts, auth, create, current, delete, get, list, set, status, switch, update, verify.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn profile` commands. Each one's `--help` prints the same text.
 
@@ -8213,6 +9364,7 @@ blowhorn profile current [OPTIONS]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--platform` | string |  | Platform scope for `blowhorn profile`. One of: bluesky, linkedin, reddit, slack, x, youtube, all (`all` means every platform listed here) |
 | `--pace` | string |  | Accepted by `blowhorn profile current` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
 | `--risk-profile` | string |  | Accepted by `blowhorn profile current` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
@@ -8226,7 +9378,7 @@ blowhorn profile current
 blowhorn profile current --config ~/.blowhorn.yaml
 ```
 
-Output: text.
+Output: json with `--json`, text otherwise.
 
 ## blowhorn profile delete
 
@@ -8402,6 +9554,7 @@ blowhorn profile switch [OPTIONS] name
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--platform` | string |  | Platform scope for `blowhorn profile`. One of: bluesky, linkedin, reddit, slack, x, youtube, all (`all` means every platform listed here) |
 | `--pace` | string |  | Accepted by `blowhorn profile switch` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
 | `--risk-profile` | string |  | Accepted by `blowhorn profile switch` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
@@ -8415,7 +9568,7 @@ blowhorn profile switch james
 blowhorn profile switch acme
 ```
 
-Output: text.
+Output: json with `--json`, text otherwise.
 
 ## blowhorn profile update
 
@@ -8452,7 +9605,7 @@ Output: json with `--json`, text otherwise.
 
 Check a Bluesky app password or a GitHub token without storing it.
 
-This does not write to a profile. Bluesky is checked by logging in the same way a post does; GitHub is checked by asking GitHub who the token is for. The document reports the outcome (ok, wrong_account, rejected, or unreachable) and, when the platform accepted the secret, the handle it signed in as. Use `--expected-handle` to compare that handle to one you already have.
+This does not write to a profile. Bluesky is checked by logging in the same way a post does; GitHub is checked by asking GitHub who the token is for. The document reports the outcome (ok, wrong_account, rejected, or unreachable) and, when the platform accepted the secret, the handle it signed in as. Use `--expected-handle` to compare that handle to one you already have. With `--dry-run` the flags and the secret are validated and nothing is sent to the platform.
 
 ```text
 blowhorn profile verify [OPTIONS]
@@ -8591,14 +9744,14 @@ cannot read sends every queued activity to `#general`.
 --------------------------------------------------------------------------------
 title: "blowhorn report"
 url: https://blowhorn.ai/docs/reference/cli/report/index.md
-description: Generate a consolidated report summary from the exports already sitting in the repository-root data/analytics/ directory.
+description: Write data/analytics/analytics_report.html.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-report"></a>
 
-Generate a consolidated report summary from the exports already sitting in the repository-root data/analytics/ directory. Reads local files only - run `blowhorn analytics` first if you want fresh numbers.
+Write data/analytics/analytics_report.html. LinkedIn page figures come from the store. When the store has none, the report says so and still writes the X history and the rest. Run `blowhorn analytics` first if you want fresh numbers.
 
 ```text
 blowhorn report [OPTIONS]
@@ -8632,7 +9785,7 @@ url: https://blowhorn.ai/docs/reference/cli/risk/index.md
 description: blowhorn risk: grid, set, show.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn risk` commands. Each one's `--help` prints the same text.
 
@@ -8734,7 +9887,7 @@ url: https://blowhorn.ai/docs/reference/cli/schedule/index.md
 description: blowhorn schedule: bootstrap, delete, destinations, fleet, get, list, pause, resume, status, tick, trigger-now, upsert, validate, why.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn schedule` commands. Each one's `--help` prints the same text.
 
@@ -9280,7 +10433,7 @@ url: https://blowhorn.ai/docs/reference/cli/service/index.md
 description: blowhorn service: adopt, cancel, install, restart, run, start, status, stop, test, uninstall, update.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn service` commands. Each one's `--help` prints the same text.
 
@@ -9592,7 +10745,7 @@ url: https://blowhorn.ai/docs/reference/cli/setup/index.md
 description: Set up Blowhorn on this computer, safely and repeatably.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-setup"></a>
 
@@ -9629,7 +10782,7 @@ url: https://blowhorn.ai/docs/reference/cli/slack/index.md
 description: blowhorn slack: delete, edit, profiles, react, send, whoami.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 The `blowhorn slack` commands. Each one's `--help` prints the same text.
 
@@ -9942,7 +11095,7 @@ url: https://blowhorn.ai/docs/reference/cli/source/index.md
 description: GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-source"></a>
 
@@ -9979,7 +11132,7 @@ url: https://blowhorn.ai/docs/reference/cli/star/index.md
 description: Star GitHub repositories.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-star"></a>
 
@@ -10057,7 +11210,7 @@ url: https://blowhorn.ai/docs/reference/cli/stop/index.md
 description: Stop everything, right now: on this machine, or on every machine sharing the store with `--all`.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-stop"></a>
 
@@ -10129,40 +11282,137 @@ required. `--limit` caps the people examined in the run.
 
 
 --------------------------------------------------------------------------------
-title: "blowhorn store"
-url: https://blowhorn.ai/docs/reference/cli/store/index.md
-description: Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization.
+title: "blowhorn storage"
+url: https://blowhorn.ai/docs/reference/cli/storage/index.md
+description: blowhorn storage: connect, disconnect, list, rename.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
-<a id="blowhorn-store"></a>
+The `blowhorn storage` commands. Each one's `--help` prints the same text.
 
-Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. `--replay-spool` also drains the results already waiting in the local write-back spool; apart from it, nothing here writes anything.
+| Command | What it does |
+| --- | --- |
+| [`storage connect`](#blowhorn-storage-connect) | Connect a Google Drive account: open your Blowhorn account's Google Drive page in your |
+| [`storage disconnect`](#blowhorn-storage-disconnect) | Disconnect one of your Google Drive connections, named by its id: your Blowhorn account |
+| [`storage list`](#blowhorn-storage-list) | List your Google Drive connections in your Blowhorn account, by email. |
+| [`storage rename`](#blowhorn-storage-rename) | Rename one of your Google Drive connections, named by its id (as storage list prints |
 
-Exits 0 when the store is usable and 3 when it is not -- the same code every other command uses for an unreachable store, so a wrapper can tell an outage from a failed job. `--json` emits the check as one object: ok, exitCode, cause, error, organization, reachable, spoolDepth, warnings, rungs, replay and cloud; configured is always true, and configPath, configMode, dsn, tunnel, serverVersion, schema and validation are always null.
+## blowhorn storage connect
+
+Connect a Google Drive account: open your Blowhorn account's Google Drive page in your browser, where you sign in and allow access. Google's answer goes to your Blowhorn account, never to this computer. `--no-browser` prints the address instead of opening it, and `--json` opens nothing and prints it as the first line. `--wait` SECONDS checks every 2 seconds for the new connection and answers it, or names the timeout (exit 1). `--dry-run` prints the address and opens, reads and waits for nothing.
 
 ```text
-blowhorn store [OPTIONS]
+blowhorn storage connect [OPTIONS] kind
 ```
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `kind` | yes | The storage to connect: gdrive (Google Drive), the one kind Blowhorn connects today |
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--json` | boolean | `false` | Emit the check as machine-readable JSON (the shape the desktop app's Setup row reads) |
-| `--replay-spool` | boolean | `false` | Write out the results waiting in the local write-back spool now, rather than leaving them for the next run to drain, and report how many write-backs were pushed, kept and dropped. An entry whose activity no longer exists is named and dropped from the pending file (the month's ledger still holds it); nothing else is ever deleted. With `--dry-run` it writes nothing and reports what the run without it would have done |
-| `--platform` | string |  | Accepted and ignored by `blowhorn store`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
-| `--pace` | string |  | Accepted by `blowhorn store` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
-| `--risk-profile` | string |  | Accepted by `blowhorn store` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+| `--no-browser` | boolean | `false` | Print the address instead of opening the browser |
+| `--wait` | integer | `0` | Wait up to SECONDS (0 to 1800) for the connection, checking every 2 seconds; 0, the default, does not wait |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Accepted and ignored by `blowhorn storage`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn storage connect` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn storage connect` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
 
 Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
 
 Examples:
 
 ```bash
-blowhorn store
-blowhorn store --json
-blowhorn store --replay-spool
-blowhorn store --replay-spool --dry-run
+blowhorn storage connect gdrive --wait 300
+blowhorn storage connect gdrive --no-browser
+```
+
+Output: json with `--json`, text otherwise.
+
+## blowhorn storage disconnect
+
+Disconnect one of your Google Drive connections, named by its id: your Blowhorn account revokes Blowhorn's access with Google and removes the connection. Requires `--yes`; `--dry-run` asks nothing and disconnects nothing.
+
+```text
+blowhorn storage disconnect [OPTIONS] ID
+```
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `ID` | yes | The connection's id, as storage list prints it |
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--yes` | boolean | `false` | Confirm the disconnect; without it the command refuses and exits 1 |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Accepted and ignored by `blowhorn storage`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn storage disconnect` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn storage disconnect` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn storage disconnect 3f2b1c4d-8a9e-4c6b-9d1e-2a3b4c5d6e7f --dry-run
+blowhorn storage disconnect 3f2b1c4d-8a9e-4c6b-9d1e-2a3b4c5d6e7f --yes --json
+```
+
+Output: json with `--json`, text otherwise.
+
+## blowhorn storage list
+
+List your Google Drive connections in your Blowhorn account, by email. Each one's id, name, email and state: connected, or needs reconnect when Google no longer lets Blowhorn in. A connection is yours alone, never a profile's. Needs the store: unreachable is exit 3.
+
+```text
+blowhorn storage list [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Accepted and ignored by `blowhorn storage`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn storage list` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn storage list` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn storage list
+blowhorn storage list --json
+```
+
+Output: json with `--json`, text otherwise.
+
+## blowhorn storage rename
+
+Rename one of your Google Drive connections, named by its id (as storage list prints it). Only the name changes. `--dry-run` says what would change and writes nothing.
+
+```text
+blowhorn storage rename [OPTIONS] ID name
+```
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `ID` | yes | The connection's id, as storage list prints it |
+| `name` | yes | The connection's new name (1 to 255 characters) |
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Accepted and ignored by `blowhorn storage`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn storage rename` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn storage rename` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn storage rename 3f2b1c4d-8a9e-4c6b-9d1e-2a3b4c5d6e7f "Work Drive"
 ```
 
 Output: json with `--json`, text otherwise.
@@ -10242,12 +11492,52 @@ rate-limit answers (`Retry-After`, `x-ratelimit-remaining` and
 
 
 --------------------------------------------------------------------------------
+title: "blowhorn store"
+url: https://blowhorn.ai/docs/reference/cli/store/index.md
+description: Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization.
+--------------------------------------------------------------------------------
+
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+
+<a id="blowhorn-store"></a>
+
+Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. `--replay-spool` also drains the results already waiting in the local write-back spool; apart from it, nothing here writes anything.
+
+Exits 0 when the store is usable and 3 when it is not -- the same code every other command uses for an unreachable store, so a wrapper can tell an outage from a failed job. `--json` emits the check as one object: ok, exitCode, cause, error, organization, reachable, spoolDepth, warnings, rungs, replay and cloud; configured is always true, and configPath, configMode, dsn, tunnel, serverVersion, schema and validation are always null.
+
+```text
+blowhorn store [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit the check as machine-readable JSON (the shape the desktop app's Setup row reads) |
+| `--replay-spool` | boolean | `false` | Write out the results waiting in the local write-back spool now, rather than leaving them for the next run to drain, and report how many write-backs were pushed, kept and dropped. An entry whose activity no longer exists is named and dropped from the pending file (the month's ledger still holds it); nothing else is ever deleted. With `--dry-run` it writes nothing and reports what the run without it would have done |
+| `--platform` | string |  | Accepted and ignored by `blowhorn store`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn store` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn store` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn store
+blowhorn store --json
+blowhorn store --replay-spool
+blowhorn store --replay-spool --dry-run
+```
+
+Output: json with `--json`, text otherwise.
+
+
+--------------------------------------------------------------------------------
 title: "blowhorn unfollow"
 url: https://blowhorn.ai/docs/reference/cli/unfollow/index.md
 description: Unfollow one Bluesky account (`--platform` bluesky `--target` &lt;handle&gt;) through the Bluesky API.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-unfollow"></a>
 
@@ -10284,7 +11574,7 @@ url: https://blowhorn.ai/docs/reference/cli/uninstall/index.md
 description: Remove Blowhorn from this machine.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-uninstall"></a>
 
@@ -10319,44 +11609,6 @@ blowhorn uninstall --purge --yes --json
 blowhorn uninstall --bin-dir ~/bin --dry-run
 blowhorn uninstall --discard-unsynced-runs
 blowhorn uninstall --from-trash --yes
-```
-
-Output: json with `--json`, text otherwise.
-
-
---------------------------------------------------------------------------------
-title: "blowhorn upgrade"
-url: https://blowhorn.ai/docs/reference/cli/upgrade/index.md
-description: Carry this Mac's local data from an earlier home into this one.
---------------------------------------------------------------------------------
-
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
-
-<a id="blowhorn-upgrade"></a>
-
-Carry this Mac's local data from an earlier home into this one. It carries profiles, analytics history, every run-ledger line (duplicates included), the write-back spool, the pause and the settings you changed. The earlier home is left exactly as it was, nothing already in the new home is overwritten, and a file that differs is kept and named in the report. Browser session folders are never carried. The pause is carried first, so a paused Mac is paused in the new home even if a later part fails. Each completed carry is recorded in upgrades.json in the new home, so it runs once; a carry that fails is not recorded and the next run tries again, adding nothing twice. While a scheduled pass is still running from the earlier home the answer is busy and nothing is touched. The earlier home is found from `--source`, then from the engine record the app wrote before this launch, then from the previous checkout at ~/code/blowhorn. A folder that belongs to another macOS user is never carried, even when named with `--source`; the report says so and carries nothing. `--dry-run` -- including one that comes from your settings -- only plans: the answer is planned, nothing is written, and the upgrade is still due. The desktop app runs this itself at launch; you never need a terminal for it.
-
-```text
-blowhorn upgrade [OPTIONS]
-```
-
-| Flag | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--source` | string |  | The earlier version's home to carry data from; without it the engine record from before this launch is read, then the previous checkout at ~/code/blowhorn |
-| `--json` | boolean | `false` | Emit the report as one JSON object: ok, status (upgraded, planned, current, busy or failed), dry_run, target, source, a one-line summary, and one entry per step with its counts and any files kept |
-| `--platform` | string |  | Accepted and ignored by `blowhorn upgrade`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
-| `--pace` | string |  | Accepted by `blowhorn upgrade` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
-| `--risk-profile` | string |  | Accepted by `blowhorn upgrade` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
-
-Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
-
-Examples:
-
-```bash
-blowhorn upgrade
-blowhorn upgrade --dry-run
-blowhorn upgrade --dry-run --json
-blowhorn upgrade --source ~/code/blowhorn-old
 ```
 
 Output: json with `--json`, text otherwise.
@@ -10423,12 +11675,50 @@ underneath the run, and continuing would click blindly down a list.
 
 
 --------------------------------------------------------------------------------
+title: "blowhorn upgrade"
+url: https://blowhorn.ai/docs/reference/cli/upgrade/index.md
+description: Carry this Mac's local data from an earlier home into this one.
+--------------------------------------------------------------------------------
+
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+
+<a id="blowhorn-upgrade"></a>
+
+Carry this Mac's local data from an earlier home into this one. It carries profiles, analytics history, every run-ledger line (duplicates included), the write-back spool, the pause and the settings you changed. The earlier home is left exactly as it was, nothing already in the new home is overwritten, and a file that differs is kept and named in the report. Browser session folders are never carried. The pause is carried first, so a paused Mac is paused in the new home even if a later part fails. Each completed carry is recorded in upgrades.json in the new home, so it runs once; a carry that fails is not recorded and the next run tries again, adding nothing twice. While a scheduled pass is still running from the earlier home the answer is busy and nothing is touched. The earlier home is found from `--source`, then from the engine record the app wrote before this launch, then from the previous checkout at ~/code/blowhorn. A folder that belongs to another macOS user is never carried, even when named with `--source`; the report says so and carries nothing. `--dry-run` -- including one that comes from your settings -- only plans: the answer is planned, nothing is written, and the upgrade is still due. The desktop app runs this itself at launch; you never need a terminal for it.
+
+```text
+blowhorn upgrade [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--source` | string |  | The earlier version's home to carry data from; without it the engine record from before this launch is read, then the previous checkout at ~/code/blowhorn |
+| `--json` | boolean | `false` | Emit the report as one JSON object: ok, status (upgraded, planned, current, busy or failed), dry_run, target, source, a one-line summary, and one entry per step with its counts and any files kept |
+| `--platform` | string |  | Accepted and ignored by `blowhorn upgrade`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn upgrade` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn upgrade` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn upgrade
+blowhorn upgrade --dry-run
+blowhorn upgrade --dry-run --json
+blowhorn upgrade --source ~/code/blowhorn-old
+```
+
+Output: json with `--json`, text otherwise.
+
+
+--------------------------------------------------------------------------------
 title: "blowhorn withdraw"
 url: https://blowhorn.ai/docs/reference/cli/withdraw/index.md
 description: Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations.
 --------------------------------------------------------------------------------
 
-<!-- Generated by release/scripts/cli_reference/build.py from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-withdraw"></a>
 
@@ -11434,10 +12724,10 @@ blowhorn report --no-open
 ```
 
 `report` builds `data/analytics/analytics_report.html` and opens it;
-`--no-open` writes the file and leaves it closed. Its LinkedIn figures come
-from the store - the daily series and totals the exports landed on import -
-so collect first when you want fresh numbers. When the store cannot be
-reached, or holds nothing yet, the report falls back to the exports on disk.
+`--no-open` writes the file and leaves it closed. Its LinkedIn page figures
+come from the store. When the store has none, the report says so in one line
+and still writes the rest, including X history. Collect first when you want
+fresh numbers.
 
 ## Related
 
@@ -12544,7 +13834,8 @@ again.
 
 When Reddit reports the session expired, sign in again in the mapped Chrome
 profile and run again. A failed step leaves a screenshot and a scrubbed copy
-of the page under the checkout's `data/cache/diagnostics/<profile>/` directory, and
+of the page under `data/cache/diagnostics/<profile>/` in the engine's folder
+(`~/Library/Application Support/Blowhorn/home` for the app, or your checkout), and
 names the step and the reason. Field values are never in that copy.
 
 ## CAPTCHA and second factors
@@ -13080,13 +14371,14 @@ An install from the DMG puts the `blowhorn` command on your `PATH` (see
 [The `blowhorn` command](/docs/how-to/set-up/install-the-app/#the-blowhorn-command)),
 so the commands above work as written. With an app installed before the
 command was added, or if the app has not opened since, run the same command
-through the engine the app carries, with its own interpreter, and the same
-flags:
+through the engine the app carries, and the same flags:
 
 ```bash
-BLOWHORN="$HOME/Library/Application Support/Blowhorn/home"
-"$BLOWHORN/venv/bin/python" "$BLOWHORN/engine/blowhorn.py" uninstall --dry-run
+BLOWHORN_HOME="$HOME/Library/Application Support/Blowhorn/home" \
+  /Applications/Blowhorn.app/Contents/Resources/engine/bin/blowhorn uninstall --dry-run
 ```
+
+If the app is somewhere other than `/Applications`, use that copy's path.
 
 Quit the app before the real run (see [When it refuses](#when-it-refuses));
 the engine in that folder still runs with the app closed.
@@ -13664,7 +14956,7 @@ Windows 10 or 11, described in the matrix below.
 ## Compatibility matrix
 
 Floors, recorded Chrome versions, per-feature Chrome minimums, the DevTools
-protocol pin, and the Windows preview.
+protocol pin, the Windows preview, and what each command needs.
 
 ### Floors
 
@@ -13752,6 +15044,148 @@ or interpreter shows up there first, not mid-run.
 Network access to your account is required for the content queue, the schedule, profiles, and run history. Your account keeps those in sync; your computer holds the app, the engine, and your Chrome sessions.
 Offline behavior is a plans question, not a requirements one: see
 [Plans and limits](/docs/reference/plans/).
+
+### Commands
+
+What each public command needs, and which engine answers it:
+- **Google Chrome and Extension:** the command drives a browser, so it needs real branded Google Chrome at the floor above and the Blowhorn extension at its floor.
+- **macOS facilities:** the command uses the Keychain, launchd or another macOS service.
+- **Store:** the command reads or writes your Blowhorn account.
+- **Network** and **Platform API:** the command reaches the network or a platform's own API.
+- **Engine:** `rust` answers in the Rust engine; `rust, part` answers some lines in Rust and the rest in the Python engine.
+- **MCP:** how the command is offered to agents: `ro` (read-only), `write`, `destructive`, or `hidden` (not offered).
+
+- **Windows preview:** the Windows build has no Python engine, so `yes` means the native engine answers the command there, `part` that it answers some of the command's lines and refuses the rest plainly, and `no` that the preview refuses it, changing nothing.
+
+<!-- BEGIN commands (generated by cargo xtask compatibility-matrix; do not edit) -->
+
+| Command | Google Chrome | Extension | macOS facilities | Store | Network | Platform API | Engine | Windows preview | MCP | Schedulable | `--json` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `accept` | >=142, branded | >=1.23.1 | yes | yes | yes | - | rust, part | no | write | yes | yes |
+| `analytics` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust, part | no | write | yes | yes |
+| `analytics activities` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `analytics activity` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `analytics history` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `analytics import-exports` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `analytics operations` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `analytics pages` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `auth anonymous-usage-stats` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
+| `auth login` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
+| `auth logout` | - | - | - | - | yes | - | rust | yes | hidden | - | yes |
+| `auth share-activity-publicly` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
+| `auth sign-up` | - | - | - | - | yes | - | rust | yes | hidden | - | yes |
+| `auth status` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
+| `auth switch-organization` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
+| `chrome active-tab` | - | - | - | - | yes | - | rust | no | ro | - | yes |
+| `chrome attach-chrome` | - | - | yes | - | yes | - | rust | yes | destructive | - | yes |
+| `chrome confirm` | - | - | - | yes | yes | - | rust | no | destructive | - | yes |
+| `chrome create-profile` | - | - | - | - | - | - | rust | yes | write | - | yes |
+| `chrome discover` | - | - | - | yes | yes | - | rust | no | destructive | - | yes |
+| `chrome extension-enable` | - | - | yes | - | - | - | rust | no | write | - | yes |
+| `chrome extension-install` | - | - | yes | - | yes | - | rust | yes | destructive | - | yes |
+| `chrome extension-mode` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
+| `chrome extension-status` | - | - | yes | yes | yes | - | rust | no | ro | - | yes |
+| `chrome map` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
+| `chrome open` | - | - | - | - | - | - | rust | yes | write | - | yes |
+| `chrome open-profile` | - | - | - | - | - | - | rust | no | write | - | yes |
+| `chrome profiles` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `chrome remember` | - | - | - | - | - | - | rust | yes | write | - | yes |
+| `chrome spaces-setup` | - | - | yes | - | - | - | rust | yes | write | - | yes |
+| `chrome status` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `chrome suggest` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `chrome unmap` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
+| `classify-url` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `comment` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust, part | no | write | yes | - |
+| `config get` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `config path` | - | - | - | - | - | - | rust | yes | ro | - | - |
+| `config set` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
+| `config show` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `content approve` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `content delete` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `content get` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `content list` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `content posts` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `content upsert` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `desktop activity-kinds` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `desktop build` | - | - | - | - | - | - | rust | yes | hidden | - | yes |
+| `desktop install` | - | - | - | - | - | - | rust | yes | hidden | - | yes |
+| `desktop start` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
+| `desktop status` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `diagnostics bundle` | - | - | - | - | - | - | rust, part | part | write | - | yes |
+| `diagnostics bundle-preview` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `diagnostics case-prepare` | - | - | - | - | yes | - | rust | yes | write | - | yes |
+| `diagnostics case-send` | - | - | - | - | yes | - | rust | yes | write | - | yes |
+| `find` | - | - | - | yes | yes | yes | rust | no | write | - | - |
+| `follow` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust, part | no | write | yes | - |
+| `github squatters` | - | - | - | - | yes | yes | rust | yes | destructive | - | - |
+| `org members` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `platforms capabilities` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `post` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust, part | no | write | yes | yes |
+| `profile accounts` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `profile auth` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust, part | part | destructive | - | yes |
+| `profile create` | - | - | - | yes | yes | - | rust | yes | write | - | yes |
+| `profile current` | - | - | - | - | - | - | rust | yes | ro | - | - |
+| `profile delete` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `profile get` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `profile list` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `profile set` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `profile status` | >=142, branded | >=1.23.1 | - | yes | yes | - | rust, part | part | destructive | - | yes |
+| `profile switch` | - | - | - | - | - | - | rust | yes | destructive | - | - |
+| `profile update` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `profile verify` | - | - | - | - | yes | - | rust | yes | hidden | - | yes |
+| `python -m blowhorn.axi` | - | - | - | - | - | - | rust | no | hidden | - | - |
+| `python -m blowhorn.cloud.preferences` | - | - | - | - | yes | - | rust | no | hidden | - | - |
+| `python -m blowhorn.uninstall` | - | - | yes | - | yes | - | python | no | hidden | - | - |
+| `report` | - | - | - | yes | yes | - | rust | no | ro | yes | yes |
+| `risk grid` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `risk set` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `risk show` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `schedule bootstrap` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `schedule delete` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `schedule destinations` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
+| `schedule fleet` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
+| `schedule get` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
+| `schedule list` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
+| `schedule pause` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `schedule resume` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `schedule status` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
+| `schedule tick` | - | - | yes | yes | yes | - | rust | no | destructive | - | yes |
+| `schedule trigger-now` | - | - | yes | yes | yes | - | rust, part | part | destructive | - | yes |
+| `schedule upsert` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `schedule validate` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
+| `schedule why` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
+| `service adopt` | - | - | yes | yes | yes | - | rust | yes | hidden | - | yes |
+| `service cancel` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `service install` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `service restart` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `service run` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `service start` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `service status` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
+| `service stop` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `service test` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
+| `service uninstall` | - | - | yes | yes | yes | - | rust | yes | hidden | - | yes |
+| `service update` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `setup` | - | - | - | - | yes | - | rust | no | destructive | - | yes |
+| `slack delete` | - | - | - | yes | yes | yes | rust | no | destructive | - | yes |
+| `slack edit` | - | - | - | yes | yes | yes | rust | no | destructive | - | yes |
+| `slack profiles` | - | - | - | yes | yes | yes | rust | no | ro | - | yes |
+| `slack react` | - | - | - | yes | yes | yes | rust | no | write | - | yes |
+| `slack send` | - | - | - | yes | yes | yes | rust | no | write | - | yes |
+| `slack whoami` | - | - | - | yes | yes | yes | rust | no | ro | - | yes |
+| `source` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust, part | no | destructive | - | - |
+| `star` | - | - | - | yes | yes | yes | rust | no | write | - | - |
+| `stop` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
+| `storage connect` | - | - | - | yes | yes | - | rust | yes | write | - | yes |
+| `storage disconnect` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `storage list` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `storage rename` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `store` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
+| `unfollow` | - | - | - | yes | yes | yes | rust | no | destructive | - | - |
+| `uninstall` | - | - | yes | - | yes | - | rust | no | hidden | - | yes |
+| `upgrade` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
+| `withdraw` | >=142, branded | >=1.23.1 | yes | yes | yes | - | rust, part | no | destructive | yes | yes |
+
+<!-- END commands -->
 
 ## Related
 
@@ -14066,6 +15500,8 @@ them. There is no Save button.
 
 - **General:** appearance, notifications, Major Blowhorn, sounds and usage
   sharing. See [Change how the app looks](/docs/how-to/settings/appearance/).
+- **Connections:** your Google Drive connections: connect, check again, rename
+  and disconnect. See [Connect Google Drive](/docs/how-to/set-up/connect-google-drive/).
 - **Background & updates:** startup, staying on duty after you quit, the
   update channel and uninstall.
 - **Setup:** guided setup and the extension card, which sets the
@@ -14722,6 +16158,7 @@ environment variables.
 | `defaults.typing_micro_pause_chance_pct`, `defaults.typing_micro_pause_min_ms`, `defaults.typing_micro_pause_max_ms`, `defaults.typing_long_pause_min_chars`, `defaults.typing_long_pause_max_chars`, `defaults.typing_long_pause_min_ms`, `defaults.typing_long_pause_max_ms` | `BLOWHORN_TYPING_MICRO_PAUSE_CHANCE_PCT`, `BLOWHORN_TYPING_MICRO_PAUSE_MIN_MS`, `BLOWHORN_TYPING_MICRO_PAUSE_MAX_MS`, `BLOWHORN_TYPING_LONG_PAUSE_MIN_CHARS`, `BLOWHORN_TYPING_LONG_PAUSE_MAX_CHARS`, `BLOWHORN_TYPING_LONG_PAUSE_MIN_MS`, `BLOWHORN_TYPING_LONG_PAUSE_MAX_MS` | 7, 50, 220, 45, 85, 350, 1250 | Short hesitations between keys and longer pauses every so many keys. Playwright only: the extension driver sends one key per message and runs no pause plan (see below) |
 | `defaults.typing_allow_mistakes`, `defaults.typing_mistake_rate_pct`, `defaults.typing_max_mistakes_per_entry`, `defaults.typing_mistake_min_text_length`, `defaults.typing_mistake_delay_min_ms`, `defaults.typing_mistake_delay_max_ms`, `defaults.typing_mistake_pause_min_ms`, `defaults.typing_mistake_pause_max_ms` | `BLOWHORN_TYPING_ALLOW_MISTAKES`, `BLOWHORN_TYPING_MISTAKE_RATE_PCT`, `BLOWHORN_TYPING_MAX_MISTAKES_PER_ENTRY`, `BLOWHORN_TYPING_MISTAKE_MIN_TEXT_LENGTH`, `BLOWHORN_TYPING_MISTAKE_DELAY_MIN_MS`, `BLOWHORN_TYPING_MISTAKE_DELAY_MAX_MS`, `BLOWHORN_TYPING_MISTAKE_PAUSE_MIN_MS`, `BLOWHORN_TYPING_MISTAKE_PAUSE_MAX_MS` | on, 3, 4, 20, 55, 170, 80, 350 | Whether a typed entry may include a wrong key that is then corrected, how often, and the pauses around the correction. Playwright only, never on sign-in (see below) |
 | `defaults.pointer_click_hold_min_ms`, `defaults.pointer_click_hold_max_ms`, `defaults.pointer_key_dwell_min_ms`, `defaults.pointer_key_dwell_max_ms`, `defaults.pointer_hover_pause_min_ms`, `defaults.pointer_hover_pause_max_ms` | `BLOWHORN_POINTER_CLICK_HOLD_MIN_MS`, `BLOWHORN_POINTER_CLICK_HOLD_MAX_MS`, `BLOWHORN_POINTER_KEY_DWELL_MIN_MS`, `BLOWHORN_POINTER_KEY_DWELL_MAX_MS`, `BLOWHORN_POINTER_HOVER_PAUSE_MIN_MS`, `BLOWHORN_POINTER_HOVER_PAUSE_MAX_MS` | 40, 140, 25, 90, 50, 250 | How long a click stays held, how long a key stays pressed, and the pause after the pointer arrives before a click, all in milliseconds (see below) |
+| `defaults.humanisation_mode` | `BLOWHORN_HUMANISATION_MODE` | `v1` | How typing, the pointer and scrolling are paced from the dials above: `v1` as Blowhorn has always paced them, or `v2`, shaped more like a person's, with anything a person could not do refused (see below) |
 | `defaults.logs.directory` | `BLOWHORN_LOG_DIR` | `data/logs/` in the checkout | Where daily logs go |
 | `defaults.logs.retention_days` | `BLOWHORN_LOG_RETENTION_DAYS` | 30 | Days of daily logs kept; 0 keeps all |
 | `defaults.diagnostics.enabled` | `BLOWHORN_DIAGNOSTICS_ENABLED` | on | Queue and send anonymous failure reports (see [Failure reports](/docs/explanation/your-data/#failure-reports)); off means nothing is queued or sent, and the Send failure reports switch in Posture is the same choice. Only an on word (`1`, `true`, `yes`, `y` or `on`, in any case) turns them on; anything else written there (`false`, `0`, an empty value) turns them off |
@@ -14867,6 +16304,7 @@ These dials are not preset values: no preset sets a typing delay or a click hold
 | Typing pauses | [#typing-pauses](#typing-pauses) |
 | Typing mistakes | [#typing-mistakes](#typing-mistakes) |
 | Pointer timing | [#pointer-timing](#pointer-timing) |
+| Humanisation mode | [#humanisation-mode](#humanisation-mode) |
 
 ### Typing delay
 
@@ -14883,6 +16321,16 @@ Whether a typed entry may include a wrong key that is then corrected (`defaults.
 ### Pointer timing
 
 How long a click stays held (`defaults.pointer_click_hold_min_ms` to `defaults.pointer_click_hold_max_ms`, 40 to 140 milliseconds), how long a key stays pressed when a driver sends press and release as two events (`defaults.pointer_key_dwell_min_ms` to `defaults.pointer_key_dwell_max_ms`, 25 to 90 milliseconds), and the pause after the pointer arrives before a click (`defaults.pointer_hover_pause_min_ms` to `defaults.pointer_hover_pause_max_ms`, 50 to 250 milliseconds). The hover pause is shared by both drivers; the hold and dwell apply where a driver sends the two events, and Playwright's own click and keyboard type keep their own gaps.
+
+### Humanisation mode
+
+`defaults.humanisation_mode` (`BLOWHORN_HUMANISATION_MODE`) chooses how the dials above become keystrokes, pointer moves and scrolls. `v1`, the built-in, paces them as Blowhorn always has. `v2` reads the same dials and shapes them more like a person's:
+
+- **Typing** keeps the speed the delay band and the target duration set, but the gap between two keys varies the way a person's does: common letter pairs come faster, a shifted key or two keys under one finger slower, a word now and then in a quick burst. Thinking pauses (the long-pause band) come between words, mostly after a sentence ends. Mistakes keep the mistake dials' rate and cap, and are of several kinds (a neighbouring key, two keys swapped, an extra key, a key left out), sometimes noticed a key or two later and corrected with Backspace.
+- **The pointer** reaches a target in the time a hand takes for that distance, sometimes passes it and comes back, and rests on it for the hover band (sometimes a little longer, as if reading) before the click, drifting a pixel or two.
+- **Scrolling** to bring something into view turns the wheel in slowing steps with a pause to read between them, instead of one jump, and sometimes scrolls a little past and back. When the wheel cannot bring it (it sits in a panel of its own, or off to one side), the page's own scroll finishes the job. A click on something off screen still brings it into view in one step.
+
+`v2` also refuses, by name, an act no person could make: keys typed faster or more evenly than any hand types (a delay band of about 22 milliseconds a key or less is refused for any entry of nine keys or more, rather than typed), a pointer that jumps, or a press on a point that no longer hits what was aimed at. Nothing is typed or pressed, that item of work fails, and nothing is retried. `v2` applies to runs the Rust engine drives; leave it at `v1` unless you mean to try it.
 
 ## Approval mode
 
@@ -16518,7 +17966,7 @@ Blowhorn works on LinkedIn in your own signed-in Google Chrome, through the Blow
 Posts to the feed from an activity; comments on a post when the activity's "Comment on"
 holds its address; amplifies by reposting.
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -16558,11 +18006,9 @@ description: The hosted MCP server clients connect to, and the desktop app's own
 
 Clients connect to the hosted server at `https://mcp.blowhorn.ai/mcp`.
 The steps are in [Connect an AI assistant over
-MCP](/docs/how-to/set-up/connect-mcp-client/). That server serves nine
-tools: seven reads and two writes that queue content for human
-approval and do not approve or publish. The rest of this page
-describes the process the desktop app ships, which speaks stdio and
-is not a client configuration.
+MCP](/docs/how-to/set-up/connect-mcp-client/). That server is read-only
+today. The rest of this page describes the process the desktop app
+ships, which speaks stdio and is not a client configuration.
 
 That process is generated, not hand-written. The app's
 `blowhorn mcp-server` binary carries the bundle compiled in from
@@ -16575,9 +18021,7 @@ base tool refuses the split-out argument and names the tool that owns
 it. A command added to the CLI appears as a tool once that binary is
 rebuilt, and `make mcp-generate` fails if the tool list ever stops
 matching the bundle. `--schema` or `BLOWHORN_MCP_OPENAPI` can name
-another bundle. The Python server, used when
-`BLOWHORN_FRONT_DOOR=python` or when no Rust binary is built, reads
-the YAML file at startup instead. The tool inputs are the command's
+another bundle. The tool inputs are the command's
 flags and arguments, taken from the same schemas the CLI reference is
 built from.
 
@@ -16638,8 +18082,10 @@ and so does a checkout install (`tools/install.sh`). That command
 starts the app's process over stdio. Any arguments after the command
 go to the server unchanged, so `~/.local/bin/blowhorn-mcp --list-tools`
 prints the tool list and exits. The npm package
-[`blowhorn-mcp`](https://www.npmjs.com/package/blowhorn-mcp) is the
-same launcher the app uses. It is not a server to point a client at.
+[`blowhorn-mcp`](https://www.npmjs.com/package/blowhorn-mcp) is a
+launcher too, released separately from the app, and is not a server to
+point a client at. Until its next release it starts the server only when
+`~/.local/bin/blowhorn-mcp` exists (the app or `tools/install.sh` writes it).
 
 From a checkout with the Rust engine built (`make engine-rust-build`),
 the checkout's `blowhorn-mcp` launcher runs that binary's `mcp-server`
@@ -16649,42 +18095,27 @@ subcommand:
 engine/rust/target/release/blowhorn mcp-server
 ```
 
-It takes the same options and environment as below. The tool list is the
-bundle compiled into the binary, unless `--schema` or `BLOWHORN_MCP_OPENAPI`
-names another. Set `BLOWHORN_FRONT_DOOR=python` to run the Python server
-instead. Without a built binary, a checkout starts with its Python
-environment:
+It takes the same options and environment as below. The server exists
+only in that binary: `BLOWHORN_FRONT_DOOR=python`, which hands CLI
+commands to the Python engine, does not apply to it, and a checkout
+that has not built the binary cannot start it (`blowhorn-mcp` says so
+on stderr and exits 1).
 
-```bash
-PYTHONPATH=engine ./venv/bin/python -P -m blowhorn.mcp_server
-```
-
-The `-P` flag keeps the working directory off Python's import
-path, so a file there can never stand in for one of the server's own
-modules.
-
-The Python server reads the bundle from `--schema`, then
-`BLOWHORN_MCP_OPENAPI`, then `schemas/dist/openapi.yaml` under the root
-it runs from (the directory that holds `engine/`). The Rust server
-reads the same two overrides, and otherwise the bundle compiled into
-the binary. Either runs the `blowhorn` named by `--cli`, then
-`BLOWHORN_MCP_CLI`, then its own default: the Python server uses
-`blowhorn` on your PATH, then `tools/bin/blowhorn.sh` under the same
-root, and the Rust server uses the `blowhorn` binary that is serving.
-It prints nothing but protocol frames to stdout;
+The server reads the bundle from `--schema`, then
+`BLOWHORN_MCP_OPENAPI`, and otherwise the bundle compiled into the
+binary. It runs the `blowhorn` named by `--cli`, then
+`BLOWHORN_MCP_CLI`, and otherwise the `blowhorn` binary that is
+serving. It prints nothing but protocol frames to stdout;
 diagnostics go to stderr, and tool arguments are never logged,
 because an argument can itself be a secret.
 
 ### From the installed app
 
-The app carries everything the server needs inside
-`Blowhorn.app/Contents/Resources/engine`: its own Python
-(`bin/python`), the engine with the server (`engine/blowhorn/`,
-`mcp_server` included), and the command bundle
-(`schemas/dist/openapi.yaml`). When that engine also includes
-`bin/blowhorn`, `blowhorn-mcp` runs `bin/blowhorn mcp-server`;
-`BLOWHORN_FRONT_DOOR=python` runs the Python module instead. Each time
-it opens, the app also writes
+The app carries the server inside
+`Blowhorn.app/Contents/Resources/engine`: the engine binary
+(`bin/blowhorn`), with the command bundle compiled in, and
+`blowhorn-mcp` runs `bin/blowhorn mcp-server`. Each time it opens, the
+app also writes
 its commands (`blowhorn`, `blowhorn-axi` and `blowhorn-mcp`) to
 `~/.local/bin`, but only where the path is free or already holds the
 app's own command, which contains the line
@@ -16702,43 +18133,28 @@ to put in a client config. Clients connect to the hosted server. When
 `blowhorn` executable to use; `blowhorn-mcp` keeps a value already set
 in its environment.
 
-It finds the app again if the app moves, the way `blowhorn` does,
-sets `PYTHONPATH` itself, and sets `BLOWHORN_MCP_CLI` to the
-`blowhorn` command beside it unless the client already set one. It
-prints nothing to stdout before the server starts. With the app in the
-Trash, or no app found at all, it starts nothing: it prints one line
-to stderr and exits 1, and it never runs the uninstall or the cleanup
+It finds the app again if the app moves, the way `blowhorn` does, and
+sets `BLOWHORN_MCP_CLI` to the `blowhorn` command beside it unless the
+client already set one. It prints nothing to stdout before the server
+starts. With the app in the Trash, no app found at all, or an engine
+without `bin/blowhorn`, it starts nothing: it prints one line to
+stderr and exits 1, and it never runs the uninstall or the cleanup
 that the `blowhorn` command runs in those cases. A checkout install
 (`tools/install.sh`) also writes `~/.local/bin/blowhorn-mcp`, which
 runs `tools/bin/blowhorn-mcp.sh`. That script runs
-`engine/rust/target/release/blowhorn mcp-server` when the binary is
-executable and `BLOWHORN_FRONT_DOOR` is not `python`, and otherwise
-the checkout venv. It sets `BLOWHORN_MCP_CLI` to the `blowhorn`
-launcher beside it unless the client already set one.
-
-#### The app's own Python
-
-An app older than 1.61.0 has no `blowhorn-mcp` command. The process
-then starts from the app's interpreter. With the app in
-`/Applications`, that interpreter is
-`/Applications/Blowhorn.app/Contents/Resources/engine/bin/python`, run
-as `-P -m blowhorn.mcp_server`, with `PYTHONPATH` set to
-`/Applications/Blowhorn.app/Contents/Resources/engine/engine` and
-`BLOWHORN_MCP_CLI` set to `~/.local/bin/blowhorn`.
-
-Without `BLOWHORN_MCP_CLI`, a call fails with
-`blowhorn executable not found: blowhorn`. Without `PYTHONPATH`, the
-server does not start and stderr says `No module named 'blowhorn'`.
+`engine/rust/target/release/blowhorn mcp-server`, or, when the binary
+is not built, prints one line to stderr naming
+`make engine-rust-build` and exits 1. The tools run the `blowhorn`
+launcher beside it unless the client already set `BLOWHORN_MCP_CLI`.
 
 | Fact | With the app |
 |---|---|
 | App launcher | `/Users/<you>/.local/bin/blowhorn-mcp` (1.61.0 or later). Clients do not use this. |
-| Interpreter | `/Applications/Blowhorn.app/Contents/Resources/engine/bin/python` |
-| `PYTHONPATH` | `/Applications/Blowhorn.app/Contents/Resources/engine/engine` |
+| Server | `/Applications/Blowhorn.app/Contents/Resources/engine/bin/blowhorn mcp-server` |
 | `blowhorn` command | `~/.local/bin/blowhorn`, rewritten by the app each time it opens |
 | Config file the tools read | `~/Library/Application Support/Blowhorn/home/.blowhorn.yaml`, the app's own home, not a `.blowhorn.yaml` in the client's working directory |
 | Tool list | Follows the app's version; updating the app updates the tools |
-| A moved app | The `~/.local/bin` commands find the app again on their own. An entry that names the interpreter has the two `/Applications/...` paths written into it, so an app moved elsewhere, `~/Applications` for one, needs both changed. |
+| A moved app | The `~/.local/bin` commands find the app again on their own. |
 
 The `blowhorn` command runs through the app's engine record, the same
 way the app and the background service do, which is why its config is
@@ -16863,7 +18279,8 @@ The additive tools are `accept`, `analytics`, `diagnostics_bundle`, `diagnostics
 `chrome_remember`,
 `chrome_spaces_setup`, `comment`,
 `diagnostics_opened`, `diagnostics_support`, `find`, `follow`, `post`,
-`profile_create`, `slack_react`, `slack_send` and `star`, and the
+`profile_create`, `slack_react`, `slack_send`, `star` and `storage_connect`
+(it only prints your Blowhorn account's Google Drive page, which you open), and the
 page-invitation tool described in the next paragraph. Every other
 changing tool is destructive. `risk_grid` is read-only: it only reads
 your profiles and runs, so it runs for real with no `confirm`. `find`
@@ -16908,19 +18325,23 @@ of their flags removes something, such as `schedule_bootstrap`
 
 ### Hidden tools
 
-Eight tools are hidden from MCP clients by default. Seven of them
+Nine tools are hidden from MCP clients by default. Seven of them
 remove or replace your Blowhorn install, remove a background
 service or a LaunchAgent, or sign you out: `uninstall`,
 `service_uninstall`, `service_adopt`, `auth_logout`, `desktop_build`,
 `desktop_install`, and `chrome_attach_chrome_uninstall_agent`, which is
 the `uninstall-agent` action of `blowhorn chrome attach-chrome` split
-out of that command. The eighth, `profile_verify`, reads the app
-password or token it checks on stdin, and an MCP call never has one
-to give it. They are not in `tools/list`, and a call to one
-answers that the tool is labeled experimental and is not available for
+out of that command. `profile_verify` reads the app password or token
+it checks on stdin, and an MCP call never has one to give it.
+`auth_sign_up` creates a Blowhorn account and also reads the password
+on stdin, so it stays hidden the same way. They are not in
+`tools/list`, and a call to one answers that the tool is labeled experimental and is not available for
 use. The answer never says how to enable it: that is the operator's
 choice, below. Their `x-mcp` (or the `x-mcp` variant that
-names them) says `expose: false`.
+names them) says `expose: false`. Account creation is consequential,
+so agents use `blowhorn auth sign-up` or `blowhorn-axi auth sign-up`
+instead of opting `auth_sign_up` in. The steps are in [Create an
+account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/).
 
 To serve one, name it when the server starts, with
 `--allow-hidden-tool NAME` (repeat the flag for more) or
@@ -16939,6 +18360,31 @@ rules as the rest and leaves a hidden one it is not serving alone.
 BLOWHORN_MCP_ALLOW_HIDDEN_TOOLS=auth_logout \
   ~/.local/bin/blowhorn-mcp --allow-hidden-tool service_uninstall
 ```
+
+### Agent account sign-up
+
+Do not opt `auth_sign_up` in to create an account. Use
+`blowhorn auth sign-up` or `blowhorn-axi auth sign-up`, as described
+in [Create an account as an
+agent](/docs/how-to/set-up/create-an-account-as-an-agent/). The CLI
+sends these requests to `https://cloud.blowhorn.ai`. Every request
+sends `User-Agent: blowhorn-cli/<version>` and no `Cookie` header.
+
+| Step | Request | Success |
+| --- | --- | --- |
+| Challenge | `POST /api/identity/signup-challenges` | `201` |
+| Create | `POST /api/identity/signups` | `202`, returns the signup id |
+| Verify, on the same computer | `POST /api/identity/signups/{id}/verify` | `201` and a token. A `202` means provisioning, and is retried. |
+| Resend | `POST /api/identity/signups/{id}/resend-code` | `202`. Honor `verification.resendAvailableAt` (about 60 seconds), and use the newest code. |
+| After verify | `GET /api/identity/users/profile`, or `blowhorn auth status --json` | `200`. Calls use `Authorization: Bearer`. |
+| Tear down | `DELETE /api/identity/users/self` | `204`. There is no CLI delete command yet. After that, the token returns `401`. |
+
+The token is kept the same way `blowhorn auth login` keeps it, and
+never appears in `--json` output. Never print the password, the
+token, or the verifier. The commands landed in the
+[sign-up CLI change](https://github.com/blowhorn-ai/blowhorn/pull/4028).
+The axi wrappers landed in the
+[blowhorn-axi sign-up change](https://github.com/blowhorn-ai/blowhorn/pull/4042).
 
 ### MCP calls always run as an agent
 
@@ -17099,12 +18545,7 @@ again at 0 each time the process starts. Two processes need two ports.
 A port the server cannot bind (already in use, or not permitted) does
 not stop it. It prints one warning on stderr naming the port and the
 error, ending `metrics disabled for this process`, and then serves its
-tools as usual without metrics. The same goes for a checkout updated
-without a reinstall, which lacks the `prometheus_client` package that
-metrics need: the server prints one warning saying so, ending
-`metrics disabled for this process`, and serves its tools. Rerun
-`tools/install.sh` to install it. With metrics off the package is never
-loaded, so its absence changes nothing. A port value that is not a
+tools as usual without metrics. A port value that is not a
 number from 0 to 65535 is a usage error (exit 2).
 
 Several processes that share one fixed port leave metrics to the first
@@ -17257,10 +18698,10 @@ call may run at most 600 seconds by default
 The process is also checked under a real third-party client: GitHub
 Copilot CLI 1.0.116 opened a stdio session with it on 2026-11-26,
 negotiated protocol 2025-11-25 and listed its tools. The live check
-is `tests/test_copilot_cli_mcp_live.py`, and its hermetic half is in
-`tests/test_mcp_server.py`: a read call answers, a state-changing
-call dry-runs, and one with no dry-run path refuses without
-confirmation. That check exercises the process. Clients still
+is `tests/test_copilot_cli_mcp_live.py`, and its hermetic half is the
+contract suite's `mcp-call-*` cases (`make contract-tests`): a read
+call answers, a state-changing call dry-runs, and one with no dry-run
+path refuses without confirmation. That check exercises the process. Clients still
 connect to the hosted server.
 
 ## Catalog listings
@@ -17303,6 +18744,8 @@ entries; the one named `io.github.blowhorn-ai/blowhorn` with
 `"isLatest": true` is the current one.
 
 See also the [CLI reference](/docs/reference/cli/) for the commands themselves,
+[Create an account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/)
+for command-line account sign-up,
 [Connect an AI assistant over MCP](/docs/how-to/set-up/connect-mcp-client/)
 for the client-by-client setup steps, and
 [Settings and configuration](/docs/reference/configuration/) for the config and
@@ -17335,7 +18778,7 @@ response = ConfigShowResponse.from_dict(json.loads(stdout))
 
 ## What it covers
 
-Every operation in the OpenAPI bundle: 128 commands, each as one
+Every operation in the OpenAPI bundle: 133 commands, each as one
 function under `blowhorn_schemas.api.<group>.<command>`, with the
 request and response models under `blowhorn_schemas.models`. The
 operations are shaped like the CLI, not like an HTTP service: each
@@ -17389,7 +18832,7 @@ publishes 50 original posts and 200 replies a day for an account without
 a checkmark, and no setting in Blowhorn goes past any of the three
 ([the one hard stop](/docs/how-to/settings/choose-your-rules-of-engagement/#a-limit-the-platform-publishes-is-the-one-hard-stop)).
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -17441,7 +18884,7 @@ Posts to the subreddit the activity's "Destination" names as `r/<name>`; with
 no subreddit the activity is skipped, never guessed. Comments when "Comment
 on" holds a Reddit post or comment address. Amplifies with an upvote.
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -17555,7 +18998,7 @@ submissions per profile per UTC day count; only link submissions are
 recorded, so only they count toward the cap. Blowhorn never votes:
 there is nothing to configure and no way to turn it on.
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -17607,7 +19050,7 @@ Sends a message as you to a channel, a person, or a thread. One
 profile sends. `blowhorn post --platform slack --message` sends one
 ad-hoc message with no queue activity.
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -17675,7 +19118,7 @@ account, every post, like, repost, reply and follow counted together.
 Blowhorn counts them together too and never goes past it
 ([the one hard stop](/docs/how-to/settings/choose-your-rules-of-engagement/#a-limit-the-platform-publishes-is-the-one-hard-stop)).
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -17741,7 +19184,7 @@ or unauthenticated is a hard error, never a silent fallback.
 A dry run is the default: without `--apply` nothing is
 written. See [Sweep stalled GitHub assignments](/docs/how-to/grow/squatter-sweep/).
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -17781,6 +19224,11 @@ app](/docs/reference/use-the-desktop-app/#debug-area-and-support).
 
 Choose the single scoped log directory for the account or computer involved. Do not use another
 person's account directory. The output directory must not exist.
+
+`--log-dir` takes the log root (the folder the desktop passes) or one scoped folder. The bundle reads
+`launchd.stdout.log`, `launchd.stderr.log` and `service/state.json` in the folder you name, and the
+error log and the day's stdout and stderr copies in the account's folder (or `machine/` when nobody is
+signed in) that the log layout resolves for it; a path already inside a scoped folder is that folder.
 
 ```sh
 blowhorn diagnostics bundle --log-dir ./data/logs/machine --output ./support-review --json
@@ -18243,7 +19691,22 @@ after that, or the walk stops on Checks or a channel mismatch, the row
 fails and the report tells you the draft is still in YouTube Studio.
 If attaching the file itself fails after the browser may have sent it,
 the report says Studio may have saved a draft; check YouTube Studio.
-A retry starts a new upload; it does not resume the leftover draft.
+When the attach itself succeeded, Blowhorn also records the leftover
+draft for that row on this computer (owner-only, next to the Data API
+upload sessions, and not in your Blowhorn account). A later Studio post
+of the same row is held and the file is not attached again. The run
+summary for that hold says "held (Studio draft to resolve)". A hold for
+a daily cap still says "held (daily cap)". The one
+sentence names the draft's title, when it was attached, and the video
+id or Studio address when the walk read one, and it tells you to delete
+or finish the draft in YouTube Studio, then run `blowhorn post
+--resolve-studio-draft` for the row. That command clears the record for
+the pending YouTube uploads the post would run. It does not open
+Chrome, attach a file, or mark the activity done. The next post
+attaches again. A Studio post that clicks the final button clears the
+record too. A Data API upload of the row leaves the record where it is
+and still resumes its own session. A plan-only `--dry-run` does not
+download the file, so it cannot see the record.
 
 ## Per-profile daily ceilings
 
@@ -18293,7 +19756,7 @@ no integer
 read 2026-11-24). Blowhorn does not upload custom thumbnails or live
 streams as these activities.
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -18334,7 +19797,7 @@ description: What Blowhorn can do on Instagram, and how each action behaves ther
 Blowhorn works on Instagram in your own signed-in Google Chrome,
 and this page lists what it can do there.
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -18368,7 +19831,7 @@ description: What Blowhorn can do on TikTok, and how each action behaves there.
 Blowhorn works on TikTok in your own signed-in Google Chrome,
 and this page lists what it can do there.
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -18404,7 +19867,7 @@ description: What Blowhorn can do on Facebook, and how each action behaves there
 Blowhorn works on Facebook in your own signed-in Google Chrome,
 and this page lists what it can do there.
 
-<!-- BEGIN generated limits: release/scripts/capabilities_docs/build.py; do not edit -->
+<!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
 ## Limits
 
@@ -18779,7 +20242,7 @@ right-skewed distribution around the computed delay and stretches
 after a word or a sentence ends. The extension path does not insert
 the plan's extra pauses and does not type-and-correct typos. In
 background mode those same per-character messages are sent as real
-key events through the browser's debugger, on that same cadence, and the
+input through the browser's debugger, on that same cadence, and the
 field is read back afterwards; in classic mode the extension writes
 each character into the field directly, which is why the flows that
 read a page's own input handling (X posting and sign-in among them)
@@ -19067,14 +20530,15 @@ LinkedIn. X and Bluesky append one follower and following trend activity
 each per run instead of tiles: two counts and a timestamp, growing the
 CSV history the report reads.
 
-`blowhorn analytics` collects into the repository-root `data/analytics/`
-directory and records the readings beside the exports, so a later
+`blowhorn analytics` collects into `data/analytics/` in the engine's folder
+(`~/Library/Application Support/Blowhorn/home` for the app, or a contributor's
+checkout) and records the readings beside the exports, so a later
 collection reads as change, not as a fresh claim. The exports also land
 in the store on import - the daily series as well as the summary
 readings - and `blowhorn report` builds `analytics_report.html` from
-those stored rows, falling back to the exports on disk when the store
-cannot answer; either way stale figures give a stale report and it says
-which exports its figures came from. The analytics
+those stored rows. When the store has no LinkedIn page metrics, the report
+says so and still writes the rest. Stale figures give a stale report, and
+it says which exports its figures came from. The analytics
 screen states each number's freshness in its header for the same
 reason: a count without a date is decoration.
 
