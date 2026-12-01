@@ -15,12 +15,12 @@
     </script>
 <title>Connect an AI assistant over MCP: Blowhorn</title>
     <meta name="robots" content="noindex, nofollow">
-    <meta name="description" content="Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at https://mcp.blowhorn.ai/mcp.">
+    <meta name="description" content="Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at https://mcp.blowhorn.ai.">
     <link rel="canonical" href="/pr-preview/pr-912/docs/how-to/set-up/connect-mcp-client/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Blowhorn">
     <meta property="og:title" content="Connect an AI assistant over MCP: Blowhorn">
-    <meta property="og:description" content="Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at https://mcp.blowhorn.ai/mcp.">
+    <meta property="og:description" content="Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at https://mcp.blowhorn.ai.">
     <meta property="og:url" content="/pr-preview/pr-912/docs/how-to/set-up/connect-mcp-client/">
     <meta property="og:image" content="/pr-preview/pr-912/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta property="og:image:type" content="image/png">
@@ -30,7 +30,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@blowhorn_ai">
     <meta name="twitter:title" content="Connect an AI assistant over MCP: Blowhorn">
-    <meta name="twitter:description" content="Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at https://mcp.blowhorn.ai/mcp.">
+    <meta name="twitter:description" content="Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at https://mcp.blowhorn.ai.">
     <meta name="twitter:image" content="/pr-preview/pr-912/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta name="twitter:image:alt" content="The Blowhorn logo: the Crowhorn icon beside the Blowhorn wordmark">
 
@@ -602,9 +602,12 @@
   </ol>
 </nav><div class="prose docs-page">
   <h1 class="h1">Connect an AI assistant over MCP</h1>
-<p class="body-lg docs-lead">Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at <a href="https://mcp.blowhorn.ai/mcp">https://mcp.blowhorn.ai/mcp</a>.</p>
+<p class="body-lg docs-lead">Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at <a href="https://mcp.blowhorn.ai">https://mcp.blowhorn.ai</a>.</p>
 <p>Connect an MCP client to Blowhorn's hosted MCP server at
-<code>https://mcp.blowhorn.ai/mcp</code>. The server is Streamable HTTP. At Cloud
+<code>https://mcp.blowhorn.ai</code>. <code>https://mcp.blowhorn.ai/mcp</code> still works for
+setups saved before December 2026, with its own metadata at
+<code>https://mcp.blowhorn.ai/.well-known/oauth-protected-resource/mcp</code>. The
+server is Streamable HTTP. At Cloud
 1.0.405 and later it serves 14 tools. Ten reads: <code>listContentItems</code>,
 <code>getContentItem</code>, <code>getEvents</code>, <code>getConnections</code>, <code>listSchedules</code>,
 <code>getScheduleById</code>, <code>getPlatformSessions</code>, <code>getMediaAssetQuota</code>,
@@ -622,7 +625,7 @@ tools only: no prompts, resources, or sampling. Where a tool needs an
 organization, pass it as the <code>organizationId</code> argument.</p>
 <p>Sign in with OAuth when the client can. A client that supports MCP
 OAuth 2.1 needs only the URL. Dynamic client registration and PKCE are
-on. The resource is <code>https://mcp.blowhorn.ai/mcp</code>. The authorization
+on. The resource is <code>https://mcp.blowhorn.ai</code>. The authorization
 server is the one advertised in
 <code>https://mcp.blowhorn.ai/.well-known/oauth-protected-resource</code>. A
 client that cannot finish that sign-in sends a Blowhorn API token as
@@ -648,7 +651,7 @@ queue</a> first.</p>
 </span></span><span class="line"><span class="cl">  <span class="nt">&#34;mcpServers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;http&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai/mcp&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
@@ -669,7 +672,7 @@ queue</a> first.</p>
 </span></span><span class="line"><span class="cl">  <span class="nt">&#34;mcpServers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;http&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai/mcp&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">      <span class="nt">&#34;headers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="nt">&#34;Authorization&#34;</span><span class="p">:</span> <span class="s2">&#34;Bearer &lt;token&gt;&#34;</span>
 </span></span><span class="line"><span class="cl">      <span class="p">}</span>
@@ -696,7 +699,7 @@ the header.</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>claude mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>claude mcp add --transport http blowhorn https://mcp.blowhorn.ai</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>If sign-in does not complete, add the header:</p>
@@ -710,13 +713,13 @@ the header.</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>claude mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp <span class="se">\
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>claude mcp add --transport http blowhorn https://mcp.blowhorn.ai <span class="se">\
 </span></span></span><span class="line"><span class="cl">  --header <span class="s2">&#34;Authorization: Bearer &lt;token&gt;&#34;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Check it with <code>claude mcp list</code>.</p>
 <h3 id="chatgpt">ChatGPT</h3><p>ChatGPT on the web connects only to remote servers. Add a custom
-connector with the URL <code>https://mcp.blowhorn.ai/mcp</code>. Sign in with
+connector with the URL <code>https://mcp.blowhorn.ai</code>. Sign in with
 OAuth if ChatGPT offers it. Otherwise send the Bearer token where it
 asks for an authorization header.</p>
 <h3 id="openai-codex-cli">OpenAI Codex CLI</h3><figure class="term term-prompt" data-lang="bash">
@@ -729,12 +732,12 @@ asks for an authorization header.</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>codex mcp add blowhorn --url https://mcp.blowhorn.ai/mcp</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>codex mcp add blowhorn --url https://mcp.blowhorn.ai</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>If the CLI asks for a bearer token, give it the Blowhorn API token.</p>
 <h3 id="cursor">Cursor</h3><p>In <strong>Settings</strong>, then <strong>MCP</strong>, add a server with the URL
-<code>https://mcp.blowhorn.ai/mcp</code>. Or write <code>.cursor/mcp.json</code>:</p>
+<code>https://mcp.blowhorn.ai</code>. Or write <code>.cursor/mcp.json</code>:</p>
 <figure class="term" data-lang="json">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -748,7 +751,7 @@ asks for an authorization header.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&#34;mcpServers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai/mcp&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
@@ -771,7 +774,7 @@ OAuth sign-in.</p>
 </span></span><span class="line"><span class="cl">  <span class="nt">&#34;servers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;http&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai/mcp&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
@@ -790,7 +793,7 @@ does not complete. For GitHub Copilot in the terminal, see
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>copilot mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>copilot mcp add --transport http blowhorn https://mcp.blowhorn.ai</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Check it with <code>copilot mcp list</code>, and see its details with
@@ -807,7 +810,7 @@ does not complete. For GitHub Copilot in the terminal, see
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>copilot mcp add --transport http --header <span class="s2">&#34;Authorization: Bearer &lt;token&gt;&#34;</span> blowhorn https://mcp.blowhorn.ai/mcp</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>copilot mcp add --transport http --header <span class="s2">&#34;Authorization: Bearer &lt;token&gt;&#34;</span> blowhorn https://mcp.blowhorn.ai</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>The add command writes the user config at <code>~/.copilot/mcp-config.json</code>.
@@ -827,13 +830,13 @@ the workspace:</p>
 </span></span><span class="line"><span class="cl">  <span class="nt">&#34;mcpServers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;http&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai/mcp&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<h3 id="windsurf-devin-desktop">Windsurf (Devin Desktop)</h3><p>Add an MCP server with the URL <code>https://mcp.blowhorn.ai/mcp</code>. Use the
+<h3 id="windsurf-devin-desktop">Windsurf (Devin Desktop)</h3><p>Add an MCP server with the URL <code>https://mcp.blowhorn.ai</code>. Use the
 same JSON entry as <a href="#the-server-url">The server URL</a>, including the
 Bearer header when Windsurf does not finish OAuth.</p>
 <h3 id="gemini-cli">Gemini CLI</h3><figure class="term term-prompt" data-lang="bash">
@@ -846,22 +849,22 @@ Bearer header when Windsurf does not finish OAuth.</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>gemini mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>gemini mcp add --transport http blowhorn https://mcp.blowhorn.ai</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>If it cannot finish OAuth, pass the Bearer header the same way Claude
 Code does.</p>
 <h3 id="zed">Zed</h3><p>In Zed's settings, add an MCP server whose URL is
-<code>https://mcp.blowhorn.ai/mcp</code>. Add the Bearer header when Zed does not
+<code>https://mcp.blowhorn.ai</code>. Add the Bearer header when Zed does not
 finish OAuth.</p>
 <h3 id="cline">Cline</h3><p>In Cline's MCP settings, set the server URL to
-<code>https://mcp.blowhorn.ai/mcp</code>. Add the Bearer header when Cline does
+<code>https://mcp.blowhorn.ai</code>. Add the Bearer header when Cline does
 not finish OAuth.</p>
 <h3 id="goose">Goose</h3><p>Add an extension of type <strong>streamable HTTP</strong> with the URI
-<code>https://mcp.blowhorn.ai/mcp</code>. Add the Bearer header when Goose does
+<code>https://mcp.blowhorn.ai</code>. Add the Bearer header when Goose does
 not finish OAuth.</p>
 <h3 id="muse">Muse</h3><p>A Muse bot connects as a custom MCP connector. Set the server URL to
-<code>https://mcp.blowhorn.ai/mcp</code> and send the Blowhorn API token as a
+<code>https://mcp.blowhorn.ai</code> and send the Blowhorn API token as a
 Bearer token.</p>
 <h3 id="grok">Grok</h3><p>Grok Build connects over HTTP. If it completes the OAuth sign-in from
 the URL alone, add the server with no header:</p>
@@ -875,7 +878,7 @@ the URL alone, add the server with no header:</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>grok mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>grok mcp add --transport http blowhorn https://mcp.blowhorn.ai</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>If it cannot finish OAuth, pass a Blowhorn API token instead:</p>
@@ -889,7 +892,7 @@ the URL alone, add the server with no header:</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>grok mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp <span class="se">\
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>grok mcp add --transport http blowhorn https://mcp.blowhorn.ai <span class="se">\
 </span></span></span><span class="line"><span class="cl">  --header <span class="s2">&#34;Authorization: Bearer &lt;token&gt;&#34;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
@@ -902,7 +905,7 @@ Blowhorn API token as a Bearer token instead.
 <h3 id="grok-bot">Grok Bot</h3><p>Blowhorn is not in Grok Bot's connector catalog yet. Add it as a
 custom MCP server. Grok Bot runs in the cloud, so it cannot start
 Blowhorn's local server on your Mac. It connects to the hosted server
-at <code>https://mcp.blowhorn.ai/mcp</code>. No token or header is needed for the
+at <code>https://mcp.blowhorn.ai</code>. No token or header is needed for the
 add step: you sign in with OAuth.</p>
 <p>The hosted server has the 14 tools named at the top of this page, so
 your bot can read your queue, a post, your activity, your connections,
@@ -920,12 +923,12 @@ Blowhorn runs, or the desktop app's own process described in the
 &quot;custom&quot; so the bot does not look in the catalog:</p>
 <blockquote>
 <p>Add a custom MCP server named blowhorn at
-<a href="https://mcp.blowhorn.ai/mcp">https://mcp.blowhorn.ai/mcp</a>.</p>
+<a href="https://mcp.blowhorn.ai">https://mcp.blowhorn.ai</a>.</p>
 </blockquote>
 </li>
 <li>
 <p>The bot shows the name and the URL and asks you to confirm. Check
-that the URL is exactly <code>https://mcp.blowhorn.ai/mcp</code>, then confirm.</p>
+that the URL is exactly <code>https://mcp.blowhorn.ai</code>, then confirm.</p>
 </li>
 <li>
 <p>The bot shows a connect card. Open it. You land on the Blowhorn
@@ -962,7 +965,7 @@ MCP.</p>
 <ol>
 <li>Open the <a href="https://app.arcade.dev/servers">Arcade servers dashboard</a>.</li>
 <li>Choose <strong>Add Server</strong>, then <strong>Remote MCP</strong>.</li>
-<li>Set the ID to <code>blowhorn</code> and the URI to <code>https://mcp.blowhorn.ai/mcp</code>.</li>
+<li>Set the ID to <code>blowhorn</code> and the URI to <code>https://mcp.blowhorn.ai</code>.</li>
 <li>Under <strong>Advanced settings</strong>, choose <strong>OAuth2 authorization</strong>. Leave
 Client ID, Client Secret, Authorization URL, and Token URL empty so
 Arcade can use dynamic client registration. That is the same pattern
@@ -1027,7 +1030,7 @@ others, and delete the downloaded file once the token is in the
 client. To stop using a token, delete it from the same page with the
 <strong>Delete</strong> icon in its row, or see
 <a href="#revoke-a-leaked-token">Revoke a leaked token</a>.</p>
-<h3 id="opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</h3><p><code>https://mcp.blowhorn.ai/mcp</code> is an endpoint for MCP clients, not a web
+<h3 id="opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</h3><p><code>https://mcp.blowhorn.ai</code> is an endpoint for MCP clients, not a web
 page. A client sends each request as a JSON-RPC <code>POST</code>. A browser
 sends a plain <code>GET</code> without a token, so it gets a short JSON error
 instead of a page, such as:</p>
@@ -1104,7 +1107,7 @@ ask for another:</p>
 server. The assistant should say so.</p>
 <h2 id="troubleshooting">Troubleshooting</h2><ul>
 <li><strong>The client shows no Blowhorn server.</strong> The URL must be exactly
-<code>https://mcp.blowhorn.ai/mcp</code>. Restart the client after saving the
+<code>https://mcp.blowhorn.ai</code>. Restart the client after saving the
 config. Claude Desktop only reads its config at startup.</li>
 <li><strong>The client reports 401.</strong> The OAuth sign-in did not finish, or the
 Bearer header is missing or malformed. Use the header
@@ -1116,7 +1119,7 @@ completes sign-in once.</li>
 expired, or the token was revoked. Sign in again, or create a new
 token and update the header.</li>
 <li><strong>The tool list is not the 14 tools.</strong> The client is pointed
-at a different server. Set the URL to <code>https://mcp.blowhorn.ai/mcp</code>
+at a different server. Set the URL to <code>https://mcp.blowhorn.ai</code>
 and remove any command that starts a local process.</li>
 <li><strong>A browser shows a JSON error at <code>/mcp</code>.</strong> That is expected. See
 <a href="#opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</a>.</li>
@@ -1137,7 +1140,7 @@ CLI, for an assistant that runs shell commands instead of MCP</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 30, 2026
+  Last modified December 1, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/connect-mcp-client.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

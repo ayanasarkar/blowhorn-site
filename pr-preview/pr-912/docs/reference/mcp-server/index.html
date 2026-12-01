@@ -603,7 +603,10 @@
 </nav><div class="prose docs-page">
   <h1 class="h1">MCP server</h1>
 <p class="body-lg docs-lead">The hosted MCP server clients connect to, and the desktop app's own process: one tool per CLI command, dry run first for anything that changes state.</p>
-<p>Clients connect to the hosted server at <code>https://mcp.blowhorn.ai/mcp</code>.
+<p>Clients connect to the hosted server at <code>https://mcp.blowhorn.ai</code>.
+<code>https://mcp.blowhorn.ai/mcp</code> still works for setups saved before
+December 2026, with its own metadata at
+<code>https://mcp.blowhorn.ai/.well-known/oauth-protected-resource/mcp</code>.
 The steps are in <a href="/pr-preview/pr-912/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
 MCP</a>. That server is read-only
 today. The rest of this page describes the process the desktop app
@@ -1381,8 +1384,10 @@ refuses at startup:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>~/.local/bin/blowhorn-mcp --transport http</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<h3 id="the-interim-hosted-gateway">The interim hosted gateway</h3><p>Until Cloud answers on <code>mcp.blowhorn.ai</code> itself, an interim transport proxy
-runs at <code>https://mcp.blowhorn.ai/mcp</code> (<code>hosted/</code> in blowhorn-ai/blowhorn-mcp).
+<h3 id="the-hosted-gateway">The hosted gateway</h3><p>A permanent transport proxy runs at <code>https://mcp.blowhorn.ai</code>
+(<code>hosted/</code> in blowhorn-ai/blowhorn-mcp). It is the public edge of the
+hosted server. <code>https://mcp.blowhorn.ai/mcp</code> still works for setups saved
+before December 2026.
 It forwards each MCP request to Cloud's <code>/mcp</code> and Cloud's answer
 back. Cloud owns the tools, token checks and activity events. The Worker
 serves RFC 9728 protected-resource metadata locally (both
@@ -1394,7 +1399,7 @@ authorization server, and rewrites Cloud's <code>401</code> <code>WWW-Authentica
 a Blowhorn API token as <code>Authorization: Bearer &lt;token&gt;</code>. The
 authorization server is the one advertised in
 <code>https://mcp.blowhorn.ai/.well-known/oauth-protected-resource</code>. The
-resource is <code>https://mcp.blowhorn.ai/mcp</code>. Create a token on the Tokens
+resource is <code>https://mcp.blowhorn.ai</code>. Create a token on the Tokens
 page of your Blowhorn account; the steps are in
 <a href="/pr-preview/pr-912/docs/how-to/set-up/connect-mcp-client/#get-a-blowhorn-api-token">Get a Blowhorn API token</a>. The
 Blowhorn desktop app has no screen for creating one.
@@ -1723,7 +1728,7 @@ environment the server's subprocesses inherit.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 30, 2026
+  Last modified December 1, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/mcp-server.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1782,7 +1787,7 @@ environment the server's subprocesses inherit.</p>
     <li><a href="#protocol-details">Protocol details</a></li>
     <li><a href="#what-it-does-not-do">What it does not do</a>
       <ul>
-        <li><a href="#the-interim-hosted-gateway">The interim hosted gateway</a></li>
+        <li><a href="#the-hosted-gateway">The hosted gateway</a></li>
         <li><a href="#upload-images-and-video">Upload images and video</a></li>
         <li><a href="#where-an-account-is-signed-in">Where an account is signed in</a></li>
       </ul>
