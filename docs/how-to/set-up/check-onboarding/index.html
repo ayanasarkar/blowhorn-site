@@ -599,20 +599,12 @@
       </aside>
       <main id="main" class="docs-main">
         <nav aria-label="breadcrumb" class="td-breadcrumbs">
-  <ol class="breadcrumb">
-  <li class="breadcrumb-item">
-    <a href="/docs/">Docs</a></li>
-  <li class="breadcrumb-item">
-    <a href="/docs/how-to/">How-to guides</a></li>
-  <li class="breadcrumb-item">
-    <a href="/docs/how-to/set-up/">Set up</a></li>
-  <li class="breadcrumb-item active" aria-current="page">
-    Check that onboarding still finishes</li>
+  <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/docs/">Docs</a></li><li class="breadcrumb-item"><a href="/docs/how-to/">How-to guides</a></li><li class="breadcrumb-item"><a href="/docs/how-to/set-up/">Set up</a></li>
   </ol>
 </nav><div class="prose docs-page">
   <h1 class="h1">Check that onboarding still finishes</h1>
-  <p class="body-lg docs-lead">Run the onboarding happy path against the built app before a release.</p>
-  <p><code>make onboarding-e2e</code> walks the desktop app's first-muster wizard from sign-in
+<p class="body-lg docs-lead">Run the onboarding happy path against the built app before a release.</p>
+<p><code>make onboarding-e2e</code> walks the desktop app's first-muster wizard from sign-in
 through a dry run of the first post, and Create account on its own. It uses the app you just built
 (<code>desktop/out</code>), a local stand-in for the Blowhorn service, and a throwaway Google Chrome
 profile. It does not sign in to a social platform, and it does not open your

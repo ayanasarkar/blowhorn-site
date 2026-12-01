@@ -599,18 +599,12 @@
       </aside>
       <main id="main" class="docs-main">
         <nav aria-label="breadcrumb" class="td-breadcrumbs">
-  <ol class="breadcrumb">
-  <li class="breadcrumb-item">
-    <a href="/docs/">Docs</a></li>
-  <li class="breadcrumb-item">
-    <a href="/docs/reference/">Reference</a></li>
-  <li class="breadcrumb-item active" aria-current="page">
-    Content item contract</li>
+  <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/docs/">Docs</a></li><li class="breadcrumb-item"><a href="/docs/reference/">Reference</a></li>
   </ol>
 </nav><div class="prose docs-page">
   <h1 class="h1">Content item contract</h1>
-  <p class="body-lg docs-lead">What a content item carries: row number, fingerprint, rules of engagement, and thread identity.</p>
-  <p>A content item is what the owning service persists for one queued post, and what <code>blowhorn content list</code>, <code>content get</code>, and <code>content posts</code> read back. This page is the contract the generated code references: the TypeScript <code>ContentItem</code> type, the <code>ContentThread</code> schema, and the CLI reference all point here, so a change to the item's shape starts here.</p>
+<p class="body-lg docs-lead">What a content item carries: row number, fingerprint, rules of engagement, and thread identity.</p>
+<p>A content item is what the owning service persists for one queued post, and what <code>blowhorn content list</code>, <code>content get</code>, and <code>content posts</code> read back. This page is the contract the generated code references: the TypeScript <code>ContentItem</code> type, the <code>ContentThread</code> schema, and the CLI reference all point here, so a change to the item's shape starts here.</p>
 <h2 id="row-number-and-fingerprint">Row number and fingerprint</h2><p>Each item carries a row number, unique across the live content items of the organization, assigned by the server on insert. Each item also carries a fingerprint: a hex digest the server computes over the item's canonical values (<code>data</code>, <code>profile</code>, <code>rowNumber</code> and, when set, <code>rulesOfEngagement</code> and <code>mediaAssetIds</code>), typed so null, empty string, zero, and false differ. An item without those fields hashes exactly as it did before they existed.</p>
 <p>Updates are conditional on the fingerprint the writer read: <code>content upsert --activity N --expected-fingerprint &lt;fingerprint&gt;</code> is refused when the fingerprint no longer matches, so a stale write is refused rather than silently applied.</p>
 <h2 id="rules-of-engagement">Rules of engagement</h2><p>An item may carry its own rules of engagement, which can only tighten.</p>

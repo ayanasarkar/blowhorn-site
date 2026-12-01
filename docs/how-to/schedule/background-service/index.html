@@ -599,20 +599,12 @@
       </aside>
       <main id="main" class="docs-main">
         <nav aria-label="breadcrumb" class="td-breadcrumbs">
-  <ol class="breadcrumb">
-  <li class="breadcrumb-item">
-    <a href="/docs/">Docs</a></li>
-  <li class="breadcrumb-item">
-    <a href="/docs/how-to/">How-to guides</a></li>
-  <li class="breadcrumb-item">
-    <a href="/docs/how-to/schedule/">Schedule</a></li>
-  <li class="breadcrumb-item active" aria-current="page">
-    Keep posting when the app is closed</li>
+  <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/docs/">Docs</a></li><li class="breadcrumb-item"><a href="/docs/how-to/">How-to guides</a></li><li class="breadcrumb-item"><a href="/docs/how-to/schedule/">Schedule</a></li>
   </ol>
 </nav><div class="prose docs-page">
   <h1 class="h1">Keep posting when the app is closed</h1>
-  <p class="body-lg docs-lead">Run scheduled passes from the background service, and quit cleanly.</p>
-  <p>Scheduled passes keep running with no window open. One background service owns
+<p class="body-lg docs-lead">Run scheduled passes from the background service, and quit cleanly.</p>
+<p>Scheduled passes keep running with no window open. One background service owns
 the schedule: it runs a pass when an activity falls due, re-scans at least once
 a minute, and starts with a pass as soon as it starts.</p>
 <h2 id="check-the-service">Check the service</h2><figure class="term term-prompt" data-lang="bash">

@@ -599,18 +599,12 @@
       </aside>
       <main id="main" class="docs-main">
         <nav aria-label="breadcrumb" class="td-breadcrumbs">
-  <ol class="breadcrumb">
-  <li class="breadcrumb-item">
-    <a href="/docs/">Docs</a></li>
-  <li class="breadcrumb-item">
-    <a href="/docs/explanation/">Explanation</a></li>
-  <li class="breadcrumb-item active" aria-current="page">
-    What runs when the app is closed</li>
+  <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/docs/">Docs</a></li><li class="breadcrumb-item"><a href="/docs/explanation/">Explanation</a></li>
   </ol>
 </nav><div class="prose docs-page">
   <h1 class="h1">What runs when the app is closed</h1>
-  <p class="body-lg docs-lead">The background service, quitting, keep-running, and how updates reach a closed app.</p>
-  <p>Closing the app stops the window, not the work. The background service
+<p class="body-lg docs-lead">The background service, quitting, keep-running, and how updates reach a closed app.</p>
+<p>Closing the app stops the window, not the work. The background service
 keeps running the schedule: a pass whenever an activity falls due, at least once a minute, claiming due
 activities and writing the ledger, with no window open and no person
 watching. Quitting pauses nothing and resumes nothing; the pause
