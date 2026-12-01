@@ -23,7 +23,7 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png">
-<link rel="stylesheet" href="/css/site.min.b9e06bfdc032dc8dbfcf0808eef772437189687ca774a53cc6b7cb96117795a8.css">
+<link rel="stylesheet" href="/css/site.min.e8f2fd2879472591fc09204334ccf5c530631c61be7d764b5d547efeed73e258.css">
 
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -274,6 +274,12 @@
             <img class="download-icon" src="/assets/icons/blowhorn-bookmark.svg" alt="Bookmark" width="72" height="72">
             <h2 class="h3">The Blowhorn bookmarklet</h2>
             <p>Click it on any page to start a Blowhorn post from that page, its title and the text you selected.</p>
+            <button type="button" class="video-card-poster download-video" data-play-video data-title="How to use the Blowhorn bookmarklet" data-sources="[{&#34;src&#34;:&#34;/assets/video/blowhorn-bookmarklet.webm&#34;,&#34;type&#34;:&#34;video/webm&#34;},{&#34;src&#34;:&#34;/assets/video/blowhorn-bookmarklet.mp4&#34;,&#34;type&#34;:&#34;video/mp4&#34;}]" data-poster="/assets/video/blowhorn-bookmarklet-poster.webp" aria-label="Play video: How to use the Blowhorn bookmarklet" aria-describedby="bookmarklet-video-desc">
+              <img src="/assets/video/blowhorn-bookmarklet-poster.webp" alt="" width="1920" height="1080" loading="lazy">
+              <span class="video-card-play" aria-hidden="true"><span class="play-disc">&#9654;</span></span>
+              <span class="video-card-duration">0:28</span>
+            </button>
+            <p id="bookmarklet-video-desc" class="visually-hidden">A 28-second video with on-screen captions. On the download page, Blowhorn: capture is dragged to the Google Chrome bookmarks bar. On an article, one sentence is selected and the bookmark is clicked. The Blowhorn Mac app opens Add to the queue with the selected text, the link and the page title filled in, ready for a platform and a profile.</p>
             <p class="download-req caption">Requires the Blowhorn Mac app and Google Chrome</p>
             <p class="actions">
               <a class="button button-secondary" href="javascript:(function(w,d){var s=String((w.getSelection&amp;&amp;w.getSelection())||&#34;&#34;).slice(0,4000);var u=&#34;blowhorn://content/new?url=&#34;+encodeURIComponent(String(w.location.href).slice(0,2048))+&#34;&amp;title=&#34;+encodeURIComponent(String(d.title||&#34;&#34;).slice(0,300))+&#34;&amp;text=&#34;+encodeURIComponent(s);var left=false;function gone(){left=true}w.addEventListener(&#34;blur&#34;,gone);d.addEventListener(&#34;visibilitychange&#34;,gone);w.setTimeout(function(){w.removeEventListener(&#34;blur&#34;,gone);d.removeEventListener(&#34;visibilitychange&#34;,gone);if(left||d.visibilityState===&#34;hidden&#34;||(d.hasFocus&amp;&amp;!d.hasFocus()))return;var n=d.createElement(&#34;div&#34;);n.setAttribute(&#34;role&#34;,&#34;alert&#34;);n.textContent=&#34;Blowhorn did not open. Install or start the Blowhorn desktop app, then try the bookmarklet again.&#34;;n.style.cssText=&#34;position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;padding:10px 14px;background:#111;color:#f5f5f5;font:13px/1.4 -apple-system,system-ui,sans-serif;border:1px solid #444;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer&#34;;n.onclick=function(){n.parentNode&amp;&amp;n.parentNode.removeChild(n)};d.body.appendChild(n);w.setTimeout(function(){n.parentNode&amp;&amp;n.parentNode.removeChild(n)},8000);},2000);w.location.href=u;})(window,document)">Blowhorn: capture</a>
@@ -327,6 +333,15 @@
         </aside>
       </div>
     </main>
+    <dialog class="video-dialog" data-video-dialog aria-labelledby="video-dialog-title">
+  <video controls preload="metadata" playsinline></video>
+  <div class="video-dialog-youtube" data-dialog-youtube hidden></div>
+  <div class="video-dialog-bar">
+    <span class="vd-title" id="video-dialog-title" data-dialog-title></span>
+    <button type="button" class="video-dialog-close" data-dialog-close>Close</button>
+  </div>
+</dialog>
+
 
     <footer class="site-footer">
       <div class="wrap">
@@ -394,6 +409,8 @@
 
 
     <script src="/js/download.min.0d267da0c98c909efa4396777c1af645cbef27e7e0c6ef5c9541cb961b100194.js" defer></script>
+<script src="/js/resources.bundle.min.937990ac2d017ec7110ae1d8d7b52da183cf057c78ad7ed251d6d5f982f285a5.js" defer></script>
+
     <script src="/js/code-card.min.681cde1d563b320da97fa3f2c094be9469b193e726a2734eb3eb264d3a5e33e4.js" defer></script>
     <script type="application/json" id="docs-events">{"$schema":"../schemas/docs_events.schema.json","attribution_params":["first_source","first_medium","first_campaign","first_content","first_term","first_referrer_host","landing_guide","landing_page"],"clients":{"chatgpt":"ChatGPT","claude-code":"Claude Code","claude-desktop":"Claude Desktop","cline":"Cline","cursor":"Cursor","gemini-cli":"Gemini CLI","goose":"Goose","openai-codex-cli":"OpenAI Codex CLI","vs-code":"VS Code with GitHub Copilot","vs-code-with-github-copilot":"VS Code with GitHub Copilot","windsurf-devin-desktop":"Windsurf (Devin Desktop)","zed":"Zed"},"consent_event":"blowhorn:consent","consent_key":"blowhorn-consent","default_client":"general","events":{"docs_guide_view":{"description":"A tracked guide was viewed after consent: once per page load.","params":["page_path","guide","client"]},"docs_outbound_click":{"description":"A link to npm, an MCP registry or a Blowhorn download was followed.","params":["page_path","client","link_kind","link_url"]},"docs_snippet_copy":{"description":"The copy button on a code card was pressed. Never carries the copied text.","params":["page_path","client","snippet_kind","snippet_title"]}},"internal_hosts":["blowhorn.ai","www.blowhorn.ai"],"outbound":[{"hosts":["npmjs.com","www.npmjs.com","registry.npmjs.org"],"kind":"npm"},{"hosts":["registry.modelcontextprotocol.io"],"kind":"registry"},{"hosts":["github.com"],"kind":"registry","paths":["^/mcp(/|$)"]},{"hosts":["github.com"],"kind":"download","paths":["^/blowhorn-ai/[^/]+/releases(/|$)"]},{"hosts":["blowhorn.ai","www.blowhorn.ai"],"kind":"download","paths":["^/download/"]}],"pages":["/docs/how-to/set-up/connect-mcp-client/","/docs/reference/mcp-server/","/docs/reference/python-client/","/docs/tutorials/first-mcp-connection/","/docs/explanation/mcp-and-safety/","/ai/mcp/"],"snippet_kinds":{"bash":"shell","console":"shell","json":"json","sh":"shell","shell":"shell","text":"text","toml":"toml","yaml":"yaml","yml":"yaml","zsh":"shell"},"storage_key":"blowhorn-docs-attribution","utm_params":["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]}</script>
     <script src="/js/docs-attribution.min.1be585bb90d12fd1bc9a08fea053d087e031b32eced81aeba9f8f18390a7c3ad.js" integrity="sha256-G&#43;WFu5DRL9G8mgj&#43;oFPQh&#43;Axsy7O2Brrqfjxg5Cnw60=" crossorigin="anonymous" defer></script>
