@@ -18,6 +18,20 @@
 - [blowhorn-axi](https://blowhorn.ai/ai/blowhorn-axi/index.md): blowhorn-axi lets AI agents use Blowhorn. Compact answers built for agents, rehearsal before every action and clear next steps when something goes wrong. Runs on your computer with Node 18 or later.
 - [Blowhorn MCP server](https://blowhorn.ai/ai/mcp/index.md): The Blowhorn MCP server lets your AI assistant inspect your posts, schedule, queue, and connections over Streamable HTTP, and queue a draft for your approval. Nine tools, standard OAuth 2.1, zero setup on your computer.
 
+## The Field Manual
+- [The Field Manual](https://blowhorn.ai/field-manual/index.md): What LinkedIn, X, Reddit and other social feeds reward and penalize, in plain language, with a source for every claim. Hard-won lessons from Major Blowhorn so you can claim victory.
+
+
+- [Platform action matrix](https://blowhorn.ai/field-manual/action-matrix/index.md): Every action Blowhorn takes on each platform, and whether that platform's own rules make it safe, a matter of care, or risky.
+- [LinkedIn](https://blowhorn.ai/field-manual/linkedin/index.md): What LinkedIn's feed rewards (time spent reading, real conversation, relevance to your field) and what it cuts (pods, automated comments, bait, recycled posts), from LinkedIn's own engineering and policy pages.
+- [X](https://blowhorn.ai/field-manual/x/index.md): What X's For You feed rewards (replies, conversations, time spent, shares) and what sinks a post (mutes, blocks, reports, duplicates, coordinated accounts), straight from the ranking code X published.
+- [Reddit](https://blowhorn.ai/field-manual/reddit/index.md): What Reddit rewards (being a real member of a community, early votes, fresh posts) and what gets you removed or banned (spam, self-promotion overload, repeated comments, vote manipulation), from Reddit's own rules and code.
+- [Hacker News](https://blowhorn.ai/field-manual/hacker-news/index.md): What Hacker News asks of posters (curiosity first, your own words, no solicited votes) and why it's the least forgiving front, from its own guidelines.
+- [Bluesky](https://blowhorn.ai/field-manual/bluesky/index.md): How Bluesky's feeds work (your Following feed, Discover, and custom feeds anyone can build) and the one rule that matters most, no manipulated signals.
+- [YouTube](https://blowhorn.ai/field-manual/youtube/index.md): What YouTube's recommendations reward (satisfaction, not just watch time) and what it prohibits (fake engagement, repetitive comments, automated access), in YouTube's own words.
+- [Other feeds](https://blowhorn.ai/field-manual/other-feeds/index.md): What the other big feeds say they reward and reduce, in their own words. General education only. Blowhorn doesn't post to these platforms.
+- [Tune the CLI and blowhorn-axi for the feeds](https://blowhorn.ai/field-manual/tuning/index.md): Prescriptive settings for the Blowhorn CLI and blowhorn-axi that map each platform rule in this manual to a flag or default. For operators and the agents they run.
+
 ## Support
 - [Support](https://blowhorn.ai/support/index.md): Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference and the videos.
 
@@ -64,20 +78,6 @@
 - [Blowhorn vs Podawaa](https://blowhorn.ai/compare/podawaa/index.md): Podawaa is a LinkedIn engagement exchange: members like and comment on each other's posts, with AI comments and paid private options. Blowhorn sells no engagement and focuses on real people who know you.
 - [Blowhorn vs native scheduling](https://blowhorn.ai/compare/native-scheduling/index.md): LinkedIn and X let you schedule posts for free, one platform and one profile at a time. Blowhorn puts every platform and every profile you run in one queue, and lets your profiles amplify each post.
 - [Blowhorn vs Sendible](https://blowhorn.ai/compare/sendible/index.md): Sendible is a polished cloud scheduler for agencies and marketing teams, with unlimited users, white-label client dashboards and reporting. Blowhorn is for real-person amplification on the platforms where developers talk.
-
-## The Field Manual
-- [The Field Manual](https://blowhorn.ai/field-manual/index.md): What LinkedIn, X, Reddit and other social feeds reward and penalize, in plain language, with a source for every claim. Hard-won lessons from Major Blowhorn so you can claim victory.
-
-
-- [Platform action matrix](https://blowhorn.ai/field-manual/action-matrix/index.md): Every action Blowhorn takes on each platform, and whether that platform's own rules make it safe, a matter of care, or risky.
-- [LinkedIn](https://blowhorn.ai/field-manual/linkedin/index.md): What LinkedIn's feed rewards (time spent reading, real conversation, relevance to your field) and what it cuts (pods, automated comments, bait, recycled posts), from LinkedIn's own engineering and policy pages.
-- [X](https://blowhorn.ai/field-manual/x/index.md): What X's For You feed rewards (replies, conversations, time spent, shares) and what sinks a post (mutes, blocks, reports, duplicates, coordinated accounts), straight from the ranking code X published.
-- [Reddit](https://blowhorn.ai/field-manual/reddit/index.md): What Reddit rewards (being a real member of a community, early votes, fresh posts) and what gets you removed or banned (spam, self-promotion overload, repeated comments, vote manipulation), from Reddit's own rules and code.
-- [Hacker News](https://blowhorn.ai/field-manual/hacker-news/index.md): What Hacker News asks of posters (curiosity first, your own words, no solicited votes) and why it's the least forgiving front, from its own guidelines.
-- [Bluesky](https://blowhorn.ai/field-manual/bluesky/index.md): How Bluesky's feeds work (your Following feed, Discover, and custom feeds anyone can build) and the one rule that matters most, no manipulated signals.
-- [YouTube](https://blowhorn.ai/field-manual/youtube/index.md): What YouTube's recommendations reward (satisfaction, not just watch time) and what it prohibits (fake engagement, repetitive comments, automated access), in YouTube's own words.
-- [Other feeds](https://blowhorn.ai/field-manual/other-feeds/index.md): What the other big feeds say they reward and reduce, in their own words. General education only. Blowhorn doesn't post to these platforms.
-- [Tune the CLI and blowhorn-axi for the feeds](https://blowhorn.ai/field-manual/tuning/index.md): Prescriptive settings for the Blowhorn CLI and blowhorn-axi that map each platform rule in this manual to a flag or default. For operators and the agents they run.
 
 ## Trust Center
 - [Trust Center](https://blowhorn.ai/legal/index.md): How Blowhorn handles your data, sessions and accounts, in plain language, and every policy that covers the Blowhorn website, the Blowhorn app for macOS and the Blowhorn Chrome extension.

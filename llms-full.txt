@@ -79,323 +79,6 @@ description: The Blowhorn MCP server lets your AI assistant inspect your posts, 
 
 
 --------------------------------------------------------------------------------
-title: "Support"
-url: https://blowhorn.ai/support/index.md
-description: Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference and the videos.
---------------------------------------------------------------------------------
-Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference and the videos.
-
---------------------------------------------------------------------------------
-title: "Thanks"
-url: https://blowhorn.ai/support/thanks/index.md
-description: Your support message reached the Blowhorn team.
---------------------------------------------------------------------------------
-
-Thanks for getting in touch. If you left an email and asked for a response,
-the team can follow up there. Anonymous messages cannot receive a reply.
-
-If you reported a problem, the
-[troubleshooting index](/docs/how-to/troubleshoot/troubleshooting/) and
-[Messages and exit codes](/docs/reference/messages/) may help while the team
-looks into it.
-
-
---------------------------------------------------------------------------------
-title: "How Blowhorn compares"
-url: https://blowhorn.ai/compare/index.md
-description: Blowhorn next to cloud schedulers, LinkedIn growth tools, employee advocacy suites and local multi-profile browsers. What each does well, and what only Blowhorn does.
---------------------------------------------------------------------------------
-Blowhorn next to cloud schedulers, LinkedIn growth tools, employee advocacy suites and local multi-profile browsers. What each does well, and what only Blowhorn does.
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Buffer"
-url: https://blowhorn.ai/compare/buffer/index.md
-date: "2026-11-20"
-description: Blowhorn isn't a bot. It's you. Buffer is the friendliest way to keep a steady, approved calendar on many platforms, with every computer switched off. Blowhorn is for the moment you need many real voices on the platforms developers use.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Hootsuite"
-url: https://blowhorn.ai/compare/hootsuite/index.md
-date: "2026-11-20"
-description: Blowhorn isn't a bot. It's you. Hootsuite is a full social operations suite for larger teams: inbox, listening, approvals, ads. Blowhorn is a lighter, sharper tool for technical voices who need real people amplifying on developer platforms.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Sprout Social"
-url: https://blowhorn.ai/compare/sprout-social/index.md
-date: "2026-11-20"
-description: Blowhorn isn't a bot. It's you. Sprout Social is superb at reporting, inbox and listening for brand teams. Blowhorn is for getting real people to amplify you.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Later"
-url: https://blowhorn.ai/compare/later/index.md
-date: "2026-11-20"
-description: Blowhorn isn't a bot. It's you. Later is the better tool for visual, Instagram-first brands. Blowhorn is for technical launches that need replies from real people.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Publer"
-url: https://blowhorn.ai/compare/publer/index.md
-date: "2026-11-20"
-description: Blowhorn isn't a bot. It's you. Publer wins on budget scheduling, recycling and bulk posting across 13 platforms. Blowhorn is for real-person amplification on developer platforms.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs SocialBee"
-url: https://blowhorn.ai/compare/socialbee/index.md
-date: "2026-11-20"
-description: SocialBee is a tidy category-based scheduler for small businesses and agencies. Blowhorn is for technical teams who need real people amplifying on developer platforms.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Metricool"
-url: https://blowhorn.ai/compare/metricool/index.md
-date: "2026-11-20"
-description: Blowhorn isn't a bot. It's you. Metricool wins on analytics, competitor tracking and ads reporting for brands and agencies. Blowhorn is amplification-first, through real people on developer platforms.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Typefully"
-url: https://blowhorn.ai/compare/typefully/index.md
-date: "2026-11-20"
-description: Typefully is the best writing experience for threads and posts on X, LinkedIn, Threads, Bluesky and Mastodon. Blowhorn takes over once it's written: real people amplifying it across many platforms.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Postiz"
-url: https://blowhorn.ai/compare/postiz/index.md
-date: "2026-11-20"
-description: Postiz is the strongest agent-ready scheduler out there, with 30+ platforms, a hosted MCP and a self-host option. Blowhorn's difference is who presses Post: your own browser, on your own computers, plus Hacker News, GitHub and LinkedIn outreach.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs ContentStudio"
-url: https://blowhorn.ai/compare/contentstudio/index.md
-date: "2026-11-20"
-description: ContentStudio is an AI-positioned cloud scheduler with a discovery engine and a developer API surface. Blowhorn is made for text-first technical audiences and real-person amplification.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Taplio"
-url: https://blowhorn.ai/compare/taplio/index.md
-date: "2026-11-20"
-description: Taplio is an all-in-one LinkedIn growth kit: AI writing, inspiration, scheduling and lead tools. Blowhorn isn't a bot. It's you: multi-platform, with amplification from real people instead of auto-engagement.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Expandi"
-url: https://blowhorn.ai/compare/expandi/index.md
-date: "2026-11-20"
-description: Blowhorn isn't a bot. It's you. Expandi is a serious outbound machine: LinkedIn and email sequences, branching Smart Sequences, InMails and personalization at volume, run from its cloud. If that volume is the job, pick Expandi. Blowhorn is for careful outreach and real-person amplification, from your own browser.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs PhantomBuster"
-url: https://blowhorn.ai/compare/phantombuster/index.md
-date: "2026-11-20"
-description: PhantomBuster is a powerful data and outreach automation platform across 15+ sites. Blowhorn is narrower on purpose: careful actions and real-person amplification, from your own browser.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Waalaxy"
-url: https://blowhorn.ai/compare/waalaxy/index.md
-date: "2026-11-20"
-description: Waalaxy makes LinkedIn and email prospecting approachable for small teams, fully in the cloud. Blowhorn keeps actions in your own browser and adds publishing and amplification across many platforms.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Dripify"
-url: https://blowhorn.ai/compare/dripify/index.md
-date: "2026-11-20"
-description: Blowhorn isn't a bot. It's you. Dripify is a capable LinkedIn and email drip campaign tool for sales teams, run from its cloud. If simple, always-on drip sequences are the job, pick Dripify. Blowhorn is for careful outreach and real-person amplification, from your own browser.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs AuthoredUp"
-url: https://blowhorn.ai/compare/authoredup/index.md
-date: "2026-11-20"
-description: AuthoredUp is a lovely LinkedIn writing and analytics companion that stays in your browser. Blowhorn shares that your-own-browser belief: it isn't a bot, it's you, and it adds more platforms, a fleet of computers and real-person amplification.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Linked Helper"
-url: https://blowhorn.ai/compare/linked-helper/index.md
-date: "2026-11-20"
-description: Linked Helper is a long-running desktop LinkedIn tool, priced per LinkedIn account, with deep campaigns and a built-in CRM. Blowhorn isn't a bot. It's you: careful outreach and real-person amplification across many platforms, from a fleet of your computers.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Dux-Soup"
-url: https://blowhorn.ai/compare/dux-soup/index.md
-date: "2026-11-20"
-description: Dux-Soup, now sold as STACKED, is a long-running LinkedIn outreach tool with drip campaigns and CRM sync. Blowhorn isn't a bot. It's you: careful outreach and real-person amplification across many platforms.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Sociabble"
-url: https://blowhorn.ai/compare/sociabble/index.md
-date: "2026-11-20"
-description: Sociabble, now the Poppulo Experience Platform, combines advocacy with intranet and internal comms for large companies. Blowhorn is a small, fast way for technical teams to amplify launches.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs EveryoneSocial"
-url: https://blowhorn.ai/compare/everyonesocial/index.md
-date: "2026-11-20"
-description: EveryoneSocial is a leading employee advocacy platform for large organizations. Blowhorn brings the same 'people beat logos' idea to teams amplifying launches on the platforms developers read.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs DSMN8"
-url: https://blowhorn.ai/compare/dsmn8/index.md
-date: "2026-11-20"
-description: Blowhorn isn't a bot. It's you. DSMN8 is an employee advocacy and executive influence platform for mid-market and enterprise. Blowhorn is a lighter way for small technical teams to amplify through real people.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Haiilo"
-url: https://blowhorn.ai/compare/haiilo/index.md
-date: "2026-11-20"
-description: Blowhorn isn't a bot. It's you. Haiilo is an employee experience platform with advocacy as one module, built for larger, distributed organizations. Blowhorn is for small technical teams who want real people amplifying on developer platforms.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs mokumokuren"
-url: https://blowhorn.ai/compare/mokumokuren/index.md
-date: "2026-11-20"
-description: mokumokuren is a thoughtful local tool where you send the final post yourself, across X, Bluesky, Threads, mixi2 and Substack. Blowhorn shares the 'your computer, your sessions' belief and adds LinkedIn, Reddit, Hacker News, GitHub, Slack, scheduling and a fleet.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Social Browser"
-url: https://blowhorn.ai/compare/social-browser/index.md
-date: "2026-10-26"
-description: Social Browser is a multi-profile browser with an automation studio and MCP control. Blowhorn is a social tool: queue, schedule, amplify and outreach, in your real browser.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Multilogin"
-url: https://blowhorn.ai/compare/multilogin/index.md
-date: "2026-10-26"
-description: Multilogin is a professional antidetect browser for multi-accounting, ad ops and automation. Blowhorn is a different thing: real people posting as themselves.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs GoLogin"
-url: https://blowhorn.ai/compare/gologin/index.md
-date: "2026-10-26"
-description: GoLogin is a popular antidetect browser with an API and MCP. Blowhorn is a social tool that acts as you, in your real browser.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs AdsPower"
-url: https://blowhorn.ai/compare/adspower/index.md
-date: "2026-10-26"
-description: AdsPower is an antidetect browser with RPA tools for ad and e-commerce teams. Blowhorn is a social tool for real people speaking as themselves.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Blotato"
-url: https://blowhorn.ai/compare/blotato/index.md
-date: "2026-11-20"
-description: Blotato is an AI content engine with a hosted MCP that publishes to 9 platforms through official APIs. Blowhorn is for real-person amplification on developer platforms, driven by your agent through a CLI.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Claude in Chrome"
-url: https://blowhorn.ai/compare/claude-in-chrome/index.md
-date: "2026-11-20"
-description: Claude in Chrome is a general browser agent that can do almost anything you can, in your own logins. Blowhorn is a dedicated social tool with a queue, a schedule, amplification and scripted, rehearsable actions, and Claude Code can drive it.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Perplexity Comet"
-url: https://blowhorn.ai/compare/perplexity-comet/index.md
-date: "2026-11-20"
-description: Comet is a free AI browser with an assistant that can act on pages for you. Blowhorn is a dedicated social tool, scripted and scheduled, that works from your own browser across many profiles and computers.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Thunderclap"
-url: https://blowhorn.ai/compare/thunderclap/index.md
-date: "2026-11-20"
-description: Thunderclap (thunderclap.it, 2012 to 2018) proved that a crowd lifting one message works. It closed on 15 Sep 2018. Blowhorn carries the idea forward with real people acting as themselves, at a human pace.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Thunderclap.com"
-url: https://blowhorn.ai/compare/thunderclap-com/index.md
-date: "2026-11-20"
-description: Thunderclap.com sells followers, likes, views and comments, one-off or by subscription. Blowhorn sells none of that. We focus on real people, real replies and real discussion.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Lempod"
-url: https://blowhorn.ai/compare/lempod/index.md
-date: "2026-11-20"
-description: Lempod runs LinkedIn engagement pods where members automatically like and comment on each other's posts, with AI-generated comment options. Blowhorn takes a different path: people who know you, in your own words.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Podawaa"
-url: https://blowhorn.ai/compare/podawaa/index.md
-date: "2026-11-20"
-description: Podawaa is a LinkedIn engagement exchange: members like and comment on each other's posts, with AI comments and paid private options. Blowhorn sells no engagement and focuses on real people who know you.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs native scheduling"
-url: https://blowhorn.ai/compare/native-scheduling/index.md
-date: "2026-11-20"
-description: LinkedIn and X let you schedule posts for free, one platform and one profile at a time. Blowhorn puts every platform and every profile you run in one queue, and lets your profiles amplify each post.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-title: "Blowhorn vs Sendible"
-url: https://blowhorn.ai/compare/sendible/index.md
-date: "2026-11-20"
-description: Sendible is a polished cloud scheduler for agencies and marketing teams, with unlimited users, white-label client dashboards and reporting. Blowhorn is for real-person amplification on the platforms where developers talk.
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
 title: "The Field Manual"
 url: https://blowhorn.ai/field-manual/index.md
 description: What LinkedIn, X, Reddit and other social feeds reward and penalize, in plain language, with a source for every claim. Hard-won lessons from Major Blowhorn so you can claim victory.
@@ -434,6 +117,16 @@ Blowhorn was built around these lessons. It types at human speed with random pau
 None of that makes a behavior allowed. The rules govern what an account does, not which software clicks. Running in your own browser keeps your passwords on your computer; it doesn't make a pod a good idea. The [action matrix](/field-manual/action-matrix/) shows which Blowhorn actions are safe, which need care and which are risky on each platform.
 
 Curious what sites can see about your browser? Run the free check at [Blowhorn Tells](https://tells.blowhorn.ai/). It shows what a page can read, not what a platform will decide.
+
+### Why there is no overlay on the page
+
+Some tools draw on the platform's page while they work. Muse puts a dark overlay over the page with a "Click to take control" prompt. Claude in Chrome draws a glowing border, a "Claude is working here" pill with a Stop button, and a fake cursor.
+
+Blowhorn does not. Anything injected into a platform's page is detectable, and that makes it a tell. A `MutationObserver` can see the DOM change. `elementFromPoint` can hit the overlay instead of the real element. A `chrome-extension://` URL can show up in the page. LinkedIn actively probes for extensions. [Blowhorn Tells](https://tells.blowhorn.ai/) documents these tells. That is why Blowhorn never puts status, Stop, take-control, or a keep-or-stop prompt in the page DOM.
+
+Those controls live in Blowhorn's side panel instead. The side panel opens only while you are looking at it, because a docked panel narrows the page's `innerWidth`, which Tells counts as a partial tell. You can also take over by dragging a tab out of Blowhorn's tab group. The tab group itself is not a tell.
+
+Chrome's debugger is attached just before the first click or keystroke and released right after the last one, once per run, with no attach and detach cycles in between. The debugger bar shrinks the page's `innerHeight`, and flickering it on and off is worse. Blowhorn never uses the `--silent-debugger-extension-api` flag to hide that bar.
 
 Blowhorn posts to LinkedIn, X, Reddit, Hacker News, Bluesky, Slack, GitHub, YouTube and more, on your computer ([Platforms](/docs/reference/platforms/), [System requirements](/docs/reference/requirements/)). The page on Facebook, Instagram, TikTok, Threads and Mastodon is general education only: Blowhorn doesn't post to them.
 
@@ -891,6 +584,323 @@ blowhorn config set defaults.pace slow      # human typing, longer random pauses
 4. Treat a drop in reach after an amplify as a warning. Pause that platform and tell the human.
 
 Risk Profile presets set these dials together ([You're in control](/docs/explanation/youre-in-control/), [Configuration](/docs/reference/configuration/#risk-profile-presets)).
+
+
+--------------------------------------------------------------------------------
+title: "Support"
+url: https://blowhorn.ai/support/index.md
+description: Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference and the videos.
+--------------------------------------------------------------------------------
+Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference and the videos.
+
+--------------------------------------------------------------------------------
+title: "Thanks"
+url: https://blowhorn.ai/support/thanks/index.md
+description: Your support message reached the Blowhorn team.
+--------------------------------------------------------------------------------
+
+Thanks for getting in touch. If you left an email and asked for a response,
+the team can follow up there. Anonymous messages cannot receive a reply.
+
+If you reported a problem, the
+[troubleshooting index](/docs/how-to/troubleshoot/troubleshooting/) and
+[Messages and exit codes](/docs/reference/messages/) may help while the team
+looks into it.
+
+
+--------------------------------------------------------------------------------
+title: "How Blowhorn compares"
+url: https://blowhorn.ai/compare/index.md
+description: Blowhorn next to cloud schedulers, LinkedIn growth tools, employee advocacy suites and local multi-profile browsers. What each does well, and what only Blowhorn does.
+--------------------------------------------------------------------------------
+Blowhorn next to cloud schedulers, LinkedIn growth tools, employee advocacy suites and local multi-profile browsers. What each does well, and what only Blowhorn does.
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Buffer"
+url: https://blowhorn.ai/compare/buffer/index.md
+date: "2026-11-20"
+description: Blowhorn isn't a bot. It's you. Buffer is the friendliest way to keep a steady, approved calendar on many platforms, with every computer switched off. Blowhorn is for the moment you need many real voices on the platforms developers use.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Hootsuite"
+url: https://blowhorn.ai/compare/hootsuite/index.md
+date: "2026-11-20"
+description: Blowhorn isn't a bot. It's you. Hootsuite is a full social operations suite for larger teams: inbox, listening, approvals, ads. Blowhorn is a lighter, sharper tool for technical voices who need real people amplifying on developer platforms.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Sprout Social"
+url: https://blowhorn.ai/compare/sprout-social/index.md
+date: "2026-11-20"
+description: Blowhorn isn't a bot. It's you. Sprout Social is superb at reporting, inbox and listening for brand teams. Blowhorn is for getting real people to amplify you.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Later"
+url: https://blowhorn.ai/compare/later/index.md
+date: "2026-11-20"
+description: Blowhorn isn't a bot. It's you. Later is the better tool for visual, Instagram-first brands. Blowhorn is for technical launches that need replies from real people.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Publer"
+url: https://blowhorn.ai/compare/publer/index.md
+date: "2026-11-20"
+description: Blowhorn isn't a bot. It's you. Publer wins on budget scheduling, recycling and bulk posting across 13 platforms. Blowhorn is for real-person amplification on developer platforms.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs SocialBee"
+url: https://blowhorn.ai/compare/socialbee/index.md
+date: "2026-11-20"
+description: SocialBee is a tidy category-based scheduler for small businesses and agencies. Blowhorn is for technical teams who need real people amplifying on developer platforms.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Metricool"
+url: https://blowhorn.ai/compare/metricool/index.md
+date: "2026-11-20"
+description: Blowhorn isn't a bot. It's you. Metricool wins on analytics, competitor tracking and ads reporting for brands and agencies. Blowhorn is amplification-first, through real people on developer platforms.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Typefully"
+url: https://blowhorn.ai/compare/typefully/index.md
+date: "2026-11-20"
+description: Typefully is the best writing experience for threads and posts on X, LinkedIn, Threads, Bluesky and Mastodon. Blowhorn takes over once it's written: real people amplifying it across many platforms.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Postiz"
+url: https://blowhorn.ai/compare/postiz/index.md
+date: "2026-11-20"
+description: Postiz is the strongest agent-ready scheduler out there, with 30+ platforms, a hosted MCP and a self-host option. Blowhorn's difference is who presses Post: your own browser, on your own computers, plus Hacker News, GitHub and LinkedIn outreach.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs ContentStudio"
+url: https://blowhorn.ai/compare/contentstudio/index.md
+date: "2026-11-20"
+description: ContentStudio is an AI-positioned cloud scheduler with a discovery engine and a developer API surface. Blowhorn is made for text-first technical audiences and real-person amplification.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Taplio"
+url: https://blowhorn.ai/compare/taplio/index.md
+date: "2026-11-20"
+description: Taplio is an all-in-one LinkedIn growth kit: AI writing, inspiration, scheduling and lead tools. Blowhorn isn't a bot. It's you: multi-platform, with amplification from real people instead of auto-engagement.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Expandi"
+url: https://blowhorn.ai/compare/expandi/index.md
+date: "2026-11-20"
+description: Blowhorn isn't a bot. It's you. Expandi is a serious outbound machine: LinkedIn and email sequences, branching Smart Sequences, InMails and personalization at volume, run from its cloud. If that volume is the job, pick Expandi. Blowhorn is for careful outreach and real-person amplification, from your own browser.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs PhantomBuster"
+url: https://blowhorn.ai/compare/phantombuster/index.md
+date: "2026-11-20"
+description: PhantomBuster is a powerful data and outreach automation platform across 15+ sites. Blowhorn is narrower on purpose: careful actions and real-person amplification, from your own browser.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Waalaxy"
+url: https://blowhorn.ai/compare/waalaxy/index.md
+date: "2026-11-20"
+description: Waalaxy makes LinkedIn and email prospecting approachable for small teams, fully in the cloud. Blowhorn keeps actions in your own browser and adds publishing and amplification across many platforms.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Dripify"
+url: https://blowhorn.ai/compare/dripify/index.md
+date: "2026-11-20"
+description: Blowhorn isn't a bot. It's you. Dripify is a capable LinkedIn and email drip campaign tool for sales teams, run from its cloud. If simple, always-on drip sequences are the job, pick Dripify. Blowhorn is for careful outreach and real-person amplification, from your own browser.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs AuthoredUp"
+url: https://blowhorn.ai/compare/authoredup/index.md
+date: "2026-11-20"
+description: AuthoredUp is a lovely LinkedIn writing and analytics companion that stays in your browser. Blowhorn shares that your-own-browser belief: it isn't a bot, it's you, and it adds more platforms, a fleet of computers and real-person amplification.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Linked Helper"
+url: https://blowhorn.ai/compare/linked-helper/index.md
+date: "2026-11-20"
+description: Linked Helper is a long-running desktop LinkedIn tool, priced per LinkedIn account, with deep campaigns and a built-in CRM. Blowhorn isn't a bot. It's you: careful outreach and real-person amplification across many platforms, from a fleet of your computers.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Dux-Soup"
+url: https://blowhorn.ai/compare/dux-soup/index.md
+date: "2026-11-20"
+description: Dux-Soup, now sold as STACKED, is a long-running LinkedIn outreach tool with drip campaigns and CRM sync. Blowhorn isn't a bot. It's you: careful outreach and real-person amplification across many platforms.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Sociabble"
+url: https://blowhorn.ai/compare/sociabble/index.md
+date: "2026-11-20"
+description: Sociabble, now the Poppulo Experience Platform, combines advocacy with intranet and internal comms for large companies. Blowhorn is a small, fast way for technical teams to amplify launches.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs EveryoneSocial"
+url: https://blowhorn.ai/compare/everyonesocial/index.md
+date: "2026-11-20"
+description: EveryoneSocial is a leading employee advocacy platform for large organizations. Blowhorn brings the same 'people beat logos' idea to teams amplifying launches on the platforms developers read.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs DSMN8"
+url: https://blowhorn.ai/compare/dsmn8/index.md
+date: "2026-11-20"
+description: Blowhorn isn't a bot. It's you. DSMN8 is an employee advocacy and executive influence platform for mid-market and enterprise. Blowhorn is a lighter way for small technical teams to amplify through real people.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Haiilo"
+url: https://blowhorn.ai/compare/haiilo/index.md
+date: "2026-11-20"
+description: Blowhorn isn't a bot. It's you. Haiilo is an employee experience platform with advocacy as one module, built for larger, distributed organizations. Blowhorn is for small technical teams who want real people amplifying on developer platforms.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs mokumokuren"
+url: https://blowhorn.ai/compare/mokumokuren/index.md
+date: "2026-11-20"
+description: mokumokuren is a thoughtful local tool where you send the final post yourself, across X, Bluesky, Threads, mixi2 and Substack. Blowhorn shares the 'your computer, your sessions' belief and adds LinkedIn, Reddit, Hacker News, GitHub, Slack, scheduling and a fleet.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Social Browser"
+url: https://blowhorn.ai/compare/social-browser/index.md
+date: "2026-10-26"
+description: Social Browser is a multi-profile browser with an automation studio and MCP control. Blowhorn is a social tool: queue, schedule, amplify and outreach, in your real browser.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Multilogin"
+url: https://blowhorn.ai/compare/multilogin/index.md
+date: "2026-10-26"
+description: Multilogin is a professional antidetect browser for multi-accounting, ad ops and automation. Blowhorn is a different thing: real people posting as themselves.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs GoLogin"
+url: https://blowhorn.ai/compare/gologin/index.md
+date: "2026-10-26"
+description: GoLogin is a popular antidetect browser with an API and MCP. Blowhorn is a social tool that acts as you, in your real browser.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs AdsPower"
+url: https://blowhorn.ai/compare/adspower/index.md
+date: "2026-10-26"
+description: AdsPower is an antidetect browser with RPA tools for ad and e-commerce teams. Blowhorn is a social tool for real people speaking as themselves.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Blotato"
+url: https://blowhorn.ai/compare/blotato/index.md
+date: "2026-11-20"
+description: Blotato is an AI content engine with a hosted MCP that publishes to 9 platforms through official APIs. Blowhorn is for real-person amplification on developer platforms, driven by your agent through a CLI.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Claude in Chrome"
+url: https://blowhorn.ai/compare/claude-in-chrome/index.md
+date: "2026-11-20"
+description: Claude in Chrome is a general browser agent that can do almost anything you can, in your own logins. Blowhorn is a dedicated social tool with a queue, a schedule, amplification and scripted, rehearsable actions, and Claude Code can drive it.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Perplexity Comet"
+url: https://blowhorn.ai/compare/perplexity-comet/index.md
+date: "2026-11-20"
+description: Comet is a free AI browser with an assistant that can act on pages for you. Blowhorn is a dedicated social tool, scripted and scheduled, that works from your own browser across many profiles and computers.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Thunderclap"
+url: https://blowhorn.ai/compare/thunderclap/index.md
+date: "2026-11-20"
+description: Thunderclap (thunderclap.it, 2012 to 2018) proved that a crowd lifting one message works. It closed on 15 Sep 2018. Blowhorn carries the idea forward with real people acting as themselves, at a human pace.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Thunderclap.com"
+url: https://blowhorn.ai/compare/thunderclap-com/index.md
+date: "2026-11-20"
+description: Thunderclap.com sells followers, likes, views and comments, one-off or by subscription. Blowhorn sells none of that. We focus on real people, real replies and real discussion.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Lempod"
+url: https://blowhorn.ai/compare/lempod/index.md
+date: "2026-11-20"
+description: Lempod runs LinkedIn engagement pods where members automatically like and comment on each other's posts, with AI-generated comment options. Blowhorn takes a different path: people who know you, in your own words.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Podawaa"
+url: https://blowhorn.ai/compare/podawaa/index.md
+date: "2026-11-20"
+description: Podawaa is a LinkedIn engagement exchange: members like and comment on each other's posts, with AI comments and paid private options. Blowhorn sells no engagement and focuses on real people who know you.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs native scheduling"
+url: https://blowhorn.ai/compare/native-scheduling/index.md
+date: "2026-11-20"
+description: LinkedIn and X let you schedule posts for free, one platform and one profile at a time. Blowhorn puts every platform and every profile you run in one queue, and lets your profiles amplify each post.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Blowhorn vs Sendible"
+url: https://blowhorn.ai/compare/sendible/index.md
+date: "2026-11-20"
+description: Sendible is a polished cloud scheduler for agencies and marketing teams, with unlimited users, white-label client dashboards and reporting. Blowhorn is for real-person amplification on the platforms where developers talk.
+--------------------------------------------------------------------------------
 
 
 --------------------------------------------------------------------------------
