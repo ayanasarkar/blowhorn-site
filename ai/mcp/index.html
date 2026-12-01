@@ -229,7 +229,7 @@
             <h2 id="how-title" class="h2">How it works</h2>
           </div>
           <ol class="agent-steps grid grid-3">
-            <li class="card card-field"><span class="agent-step-n">1</span><h3 class="h3">Get your endpoint</h3><p>Blowhorn&#39;s hosted MCP server runs at https://mcp.blowhorn.ai/mcp over Streamable HTTP.</p></li>
+            <li class="card card-field"><span class="agent-step-n">1</span><h3 class="h3">Get your endpoint</h3><p>Blowhorn&#39;s hosted MCP server runs at https://mcp.blowhorn.ai over Streamable HTTP.</p></li>
             <li class="card card-plain"><span class="agent-step-n">2</span><h3 class="h3">Connect your assistant</h3><p>One command or a JSON config block points your MCP client at the server. Sign in with OAuth 2.1 or a Bearer token.</p></li>
             <li class="card card-stamp"><span class="agent-step-n">3</span><h3 class="h3">Say what you want</h3><p>Your assistant inspects your scheduled posts, queue, events, and platform sessions, and can queue a draft for your approval. It cannot approve or publish on its own.</p></li>
           </ol>
@@ -237,7 +237,7 @@
         <section class="agent-section agent-wire" aria-labelledby="setup-title">
           <div class="section-head">
             <h2 id="setup-title" class="h2">Plug it into your assistant</h2>
-            <p class="muted">Point your MCP client at Blowhorn&#39;s hosted server at https://mcp.blowhorn.ai/mcp. Streamable HTTP with OAuth 2.1 or Bearer token fallback. For Claude Code, one command connects it. Cursor, VS Code, and Claude Desktop configure in JSON.</p>
+            <p class="muted">Point your MCP client at Blowhorn&#39;s hosted server at https://mcp.blowhorn.ai. Streamable HTTP with OAuth 2.1 or Bearer token fallback. For Claude Code, one command connects it. Cursor, VS Code, and Claude Desktop configure in JSON.</p>
           </div>
           <div class="tabs" data-tabs data-tabs-group="mcp-client" data-tabs-id="mcp-config">
   <div class="tabs-list">
@@ -260,9 +260,9 @@
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>claude mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>claude mcp add --transport http blowhorn https://mcp.blowhorn.ai</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure><p class="caption muted">Run in your terminal. If sign-in does not complete, pass the Bearer token header: <code>claude mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp --header "Authorization: Bearer &lt;token&gt;"</code>. Check connection with <code>claude mcp list</code>.</p>
+</figure><p class="caption muted">Run in your terminal. If sign-in does not complete, pass the Bearer token header: <code>claude mcp add --transport http blowhorn https://mcp.blowhorn.ai --header "Authorization: Bearer &lt;token&gt;"</code>. Check connection with <code>claude mcp list</code>.</p>
   </div>
   <div class="tabs-panel" id="mcp-config-cursor" data-tab-panel="cursor" data-tab-index="1">
     <figure class="term" data-lang="json">
@@ -278,12 +278,12 @@
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&#34;mcpServers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai/mcp&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure><p class="caption muted">In Cursor, open <b>Settings &gt; MCP</b> and add the server with URL <code>https://mcp.blowhorn.ai/mcp</code>, or write to <code>.cursor/mcp.json</code>. If sign-in does not complete, add <code>"headers": { "Authorization": "Bearer &lt;token&gt;" }</code> under <code>blowhorn</code>.</p>
+</figure><p class="caption muted">In Cursor, open <b>Settings &gt; MCP</b> and add the server with URL <code>https://mcp.blowhorn.ai</code>, or write to <code>.cursor/mcp.json</code>. If sign-in does not complete, add <code>"headers": { "Authorization": "Bearer &lt;token&gt;" }</code> under <code>blowhorn</code>.</p>
   </div>
   <div class="tabs-panel" id="mcp-config-vscode" data-tab-panel="vscode" data-tab-index="2">
     <figure class="term" data-lang="json">
@@ -300,7 +300,7 @@
 </span></span><span class="line"><span class="cl">  <span class="nt">&#34;servers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;http&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai/mcp&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
@@ -322,7 +322,7 @@
 </span></span><span class="line"><span class="cl">  <span class="nt">&#34;mcpServers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;http&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai/mcp&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
@@ -344,7 +344,7 @@
 </span></span><span class="line"><span class="cl">  <span class="nt">&#34;mcpServers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;http&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai/mcp&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
@@ -366,7 +366,7 @@
 </span></span><span class="line"><span class="cl">  <span class="nt">&#34;context_servers&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;http&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai/mcp&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
@@ -384,7 +384,7 @@
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>gemini mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>gemini mcp add --transport http blowhorn https://mcp.blowhorn.ai</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure><p class="caption muted">Run in your terminal. If sign-in does not complete, pass the Bearer header: <code>--header "Authorization: Bearer &lt;token&gt;"</code>.</p>
   </div>
@@ -431,7 +431,7 @@
     </button>
   </figcaption>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl"># claude mcp list
-</span></span><span class="line"><span class="cl">blowhorn: https://mcp.blowhorn.ai/mcp (HTTP) - Connected
+</span></span><span class="line"><span class="cl">blowhorn: https://mcp.blowhorn.ai (HTTP) - Connected
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"># the nine tools served by the hosted MCP server
 </span></span><span class="line"><span class="cl">listContentItems       read only, inspects queued and draft content
@@ -469,8 +469,8 @@
             <h2 id="faq-title" class="h2">Frequently Asked Questions</h2>
           </div>
           <div class="agent-faq">
-            <details class="card card-field"><summary class="ui">Does it run in the cloud?</summary><p>Yes. The hosted server runs at <a href="https://mcp.blowhorn.ai/mcp">https://mcp.blowhorn.ai/mcp</a> over Streamable HTTP with OAuth 2.1. See <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over MCP</a>.</p></details>
-            <details class="card card-plain"><summary class="ui">Can I npx it?</summary><p>Coming soon. Today, connect directly to the hosted server URL at <a href="https://mcp.blowhorn.ai/mcp">https://mcp.blowhorn.ai/mcp</a>.</p></details>
+            <details class="card card-field"><summary class="ui">Does it run in the cloud?</summary><p>Yes. The hosted server runs at <a href="https://mcp.blowhorn.ai">https://mcp.blowhorn.ai</a> over Streamable HTTP with OAuth 2.1. Setups saved with <a href="https://mcp.blowhorn.ai/mcp">https://mcp.blowhorn.ai/mcp</a> keep working. See <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over MCP</a>.</p></details>
+            <details class="card card-plain"><summary class="ui">Can I npx it?</summary><p>Coming soon. Today, connect directly to the hosted server URL at <a href="https://mcp.blowhorn.ai">https://mcp.blowhorn.ai</a>.</p></details>
             <details class="card card-field"><summary class="ui">Can the agent approve or publish on its own?</summary><p>No. The write tools need the content:write scope and queue a draft for your approval. An insert lands unapproved, and only a person approves it in the app. The hosted server cannot post, publish, or approve on its own. <a href="/docs/explanation/mcp-and-safety/">How the MCP server keeps you in control</a> has the whole picture.</p></details>
             <details class="card card-plain"><summary class="ui">Where is the MCP server source?</summary><p>The public <a href="https://github.com/blowhorn-ai/blowhorn-mcp">blowhorn-mcp repo</a> on GitHub holds the launcher, the Claude Code and Cursor plugin manifests, the Gemini CLI extension, the agent skill and the listing files.</p></details>
             <details class="card card-field"><summary class="ui">Is it listed in MCP catalogs?</summary><p>Coming soon.</p></details>

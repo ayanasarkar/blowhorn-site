@@ -4,14 +4,14 @@
 
 ## How it works
 
-1. Get your endpoint: Blowhorn's hosted MCP server runs at https://mcp.blowhorn.ai/mcp over Streamable HTTP.
+1. Get your endpoint: Blowhorn's hosted MCP server runs at https://mcp.blowhorn.ai over Streamable HTTP.
 2. Connect your assistant: One command or a JSON config block points your MCP client at the server. Sign in with OAuth 2.1 or a Bearer token.
 3. Say what you want: Your assistant inspects your scheduled posts, queue, events, and platform sessions, and can queue a draft for your approval. It cannot approve or publish on its own.
 
 `terminal`
 
 ```bash
-claude mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp
+claude mcp add --transport http blowhorn https://mcp.blowhorn.ai
 ```
 
 `.cursor/mcp.json`
@@ -20,7 +20,7 @@ claude mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp
 {
   "mcpServers": {
     "blowhorn": {
-      "url": "https://mcp.blowhorn.ai/mcp"
+      "url": "https://mcp.blowhorn.ai"
     }
   }
 }
@@ -37,7 +37,7 @@ claude mcp add --transport http blowhorn https://mcp.blowhorn.ai/mcp
 
 ```text
 # claude mcp list
-blowhorn: https://mcp.blowhorn.ai/mcp (HTTP) - Connected
+blowhorn: https://mcp.blowhorn.ai (HTTP) - Connected
 
 # the nine tools served by the hosted MCP server
 listContentItems       read only, inspects queued and draft content
@@ -136,9 +136,9 @@ Your own signed-in browser, through the Blowhorn extension, once you turn on You
 
 ## Frequently Asked Questions {#questions}
 
-**Does it run in the cloud?** Yes. The hosted server runs at https://mcp.blowhorn.ai/mcp over Streamable HTTP with OAuth 2.1. See [Connect an AI assistant over MCP](/docs/how-to/set-up/connect-mcp-client/).
+**Does it run in the cloud?** Yes. The hosted server runs at https://mcp.blowhorn.ai over Streamable HTTP with OAuth 2.1. Setups saved with https://mcp.blowhorn.ai/mcp keep working. See [Connect an AI assistant over MCP](/docs/how-to/set-up/connect-mcp-client/).
 
-**Can I npx it?** Coming soon. Today, connect directly to the hosted server URL at https://mcp.blowhorn.ai/mcp.
+**Can I npx it?** Coming soon. Today, connect directly to the hosted server URL at https://mcp.blowhorn.ai.
 
 **Can the agent approve or publish on its own?** No. The write tools need the content:write scope and queue a draft for your approval. An insert lands unapproved, and only a person approves it in the app. The hosted server cannot post, publish, or approve on its own. [How the MCP server keeps you in control](/docs/explanation/mcp-and-safety/) has the whole picture.
 

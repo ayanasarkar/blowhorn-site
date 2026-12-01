@@ -4,7 +4,7 @@
 
 ## How it works
 
-1. Add a custom connector: In Grok Bot, add a custom connector with the URL https://mcp.blowhorn.ai/mcp
+1. Add a custom connector: In Grok Bot, add a custom connector with the URL https://mcp.blowhorn.ai
 2. Sign in: Sign in with your Blowhorn account when prompted.
 3. Ask Grok Bot: Ask Grok Bot something like "What's scheduled for this week?"
 
