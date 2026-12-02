@@ -1,9 +1,5 @@
 name: Diag Chrome open
 
-# Throwaway diagnostic branch, never merged: does Google Chrome start and write
-# Local State on a fresh hosted macOS runner when opened the way blowhorn
-# chrome open does it?
-
 on:
   push:
     branches: [diag/chrome-open]
@@ -14,39 +10,34 @@ permissions:
 jobs:
   diag:
     runs-on: macos-26
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
-      - name: Session facts
-        run: |
-          echo "markers:"; env | grep -E '^(CI|GITHUB_ACTIONS|CONTINUOUS_INTEGRATION|SSH_CONNECTION|SSH_TTY)=' | sed 's/=.*/=set/' || true
-          id -un; echo "console owner: $(stat -f '%Su' /dev/console)"
-          echo 'show State:/Users/ConsoleUser' | scutil | head -8
-          ls -d "/Applications/Google Chrome.app" && defaults read "/Applications/Google Chrome.app/Contents/Info" CFBundleShortVersionString
-          sw_vers -productVersion; uname -m
-      - name: Open Chrome the way chrome open does
+      - name: Trials
         run: |
           trial() {
-            name="$1"; shift
+            name="$1"; wait_s="$2"; shift; shift
             D="$(mktemp -d)/chrome"; mkdir -p "$D"
-            echo "=== $name  dir=$D"
-            ( open -g -W -na "Google Chrome" --args --user-data-dir="$D" --use-mock-keychain --password-store=basic --profile-directory=Default "$@" > "/tmp/open-$name.out" 2>&1; echo "open exit $?" >> "/tmp/open-$name.out" ) &
+            echo "=== $name  (wait ${wait_s}s)  args: $*"
+            ( open -g -W -na "Google Chrome" --args --user-data-dir="$D" --use-mock-keychain --password-store=basic "$@" > "/tmp/open-$name.out" 2>&1 ) &
             found=""
-            for i in $(seq 1 30); do
+            n=$((wait_s/2))
+            for i in $(seq 1 $n); do
               sleep 2
               if [ -e "$D/Local State" ]; then found="$((i*2))s"; break; fi
             done
-            echo "Local State: ${found:-NOT WRITTEN in 60s}"
-            ls -la "$D" | head -20
-            echo "chrome procs on this tree:"; pgrep -fl "user-data-dir=$D" | cut -c1-160 | head -5 || true
-            echo "open output:"; cat "/tmp/open-$name.out"
+            echo "RESULT $name: Local State ${found:-NOT WRITTEN in ${wait_s}s}"
+            ls -la "$D" | head -8
+            pid=$(pgrep -f "Google Chrome.app/Contents/MacOS/Google Chrome --user-data-dir=$D" | head -1 || true)
+            if [ -n "$pid" ] && [ -z "$found" ]; then
+              echo "chrome pid $pid:"; ps -o pid,state,etime,%cpu,rss -p "$pid"
+              sample "$pid" 3 -file "/tmp/sample-$name.txt" >/dev/null 2>&1 || true
+              echo "--- sample (main thread, top frames)"; grep -m1 -A14 "Thread_.*main\|CrBrowserMain" "/tmp/sample-$name.txt" | cut -c1-160 | head -24 || true
+              echo "--- other threads"; grep -c "Thread_" "/tmp/sample-$name.txt" || true
+              lsof -p "$pid" 2>/dev/null | grep -i "chrome\|tmp\|var/folders" | cut -c1-200 | head -8 || true
+            fi
             for p in $(pgrep -f "user-data-dir=$D" || true); do kill "$p" 2>/dev/null || true; done
             sleep 3
           }
-          trial plain
-          trial nofirstrun --no-first-run --no-default-browser-check
-          trial plain2
-      - name: Crash reports and recent Chrome log lines
-        if: always()
-        run: |
-          ls -la ~/Library/Logs/DiagnosticReports 2>/dev/null | tail -5 || true
-          log show --last 10m --predicate 'process == "Google Chrome" OR process == "open" OR subsystem == "com.apple.launchservices"' --style compact 2>/dev/null | tail -40 | cut -c1-240 || true
+          trial helper-form 60 --no-first-run --no-default-browser-check --disable-sync --mute-audio --profile-directory=Default --new-window about:blank
+          trial flags-no-url 60 --no-first-run --no-default-browser-check --disable-sync --mute-audio --profile-directory=Default
+          trial plain-long 150 --profile-directory=Default
