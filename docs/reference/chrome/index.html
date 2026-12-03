@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8292c7646397213f869420419d0113a1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.2da3408123235699e78ad1d56ced0782.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -1779,7 +1779,10 @@ The timestamp is metadata, never a cookie value: GitHub's expiry
 comes from <code>user_session</code>, not from <code>dotcom_user</code>.</li>
 </ul>
 <p>No history, no LevelDB, no other profile file. A database Chrome has
-locked or that does not parse reads as &quot;not found&quot;, never as an error.</p>
+locked or that does not parse reads as &quot;not found&quot;, never as an error;
+a locked one is waited on for one second at most. Profiles are read a
+few at a time, so a computer with many Chrome profiles does not wait
+on each in turn.</p>
 <p>The text form prints one activity per profile: its identity, its mapping, and
 one line per platform (<code>username</code>, <code>signed in</code>, or <code>-</code>). With <code>--json</code>
 each profile also carries <code>resolution</code> - how its Google email resolves
@@ -1824,8 +1827,12 @@ deleted or unmapped;</li>
 <p><code>--json</code> lists what was recorded in <code>accounts</code> (<code>profile</code>, <code>platform</code>,
 <code>outcome</code> - <code>created</code>, <code>reconnected</code>, <code>disconnected</code>, <code>unchanged</code> or
 <code>none</code> - and the <code>account</code>), and names each refusal in <code>account_errors</code>.
-<code>--local</code> and <code>--dry-run</code> record nothing. The desktop app's Discover
-runs this survey, which is how Home's Connect an account step and every
+<code>--local</code> and <code>--dry-run</code> record nothing. Without <code>--local</code>, <code>--json</code>
+also lists your organization's Blowhorn profile names (<code>profile_names</code>)
+and its members (<code>members</code>: <code>id</code>, <code>name</code>, <code>email</code>), the same lists
+<code>blowhorn profile list</code> and <code>blowhorn org members</code> give. The desktop
+app's setup shows a <code>--dry-run</code> survey first, then runs this one to
+record the sign-ins. The desktop app's Discover runs this survey, which is how Home's Connect an account step and every
 other computer learn the account is connected. <code>blowhorn profile status --check-sessions</code> records its LinkedIn, X and Reddit verdicts the same
 way.</p>
 <h2 id="blowhorn-chrome-confirm"><code>blowhorn chrome confirm</code></h2><figure class="term term-prompt" data-lang="bash">
