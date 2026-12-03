@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b239cd50e9290be7ae9e8bc4f0ea66a6.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.e0e4d78248fc9674e240be666102ec6b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -730,6 +730,11 @@ settings, and what each platform can do.</li>
 <li>Account, profile, schedule and content reads, as the native engine answers
 them. These are built and tested elsewhere and not yet tried against a real
 account on Windows.</li>
+<li>Seeing your Google Chrome and its profiles, and connecting a Blowhorn profile
+to one: <code>blowhorn chrome status</code>, <code>blowhorn chrome profiles</code>,
+<code>blowhorn chrome map</code> (which opens the connect page in that Chrome profile) and
+<code>blowhorn chrome unmap</code>. These are tested on a throwaway Chrome, not yet on
+your own signed-in Chrome.</li>
 <li>Making a support package with <code>blowhorn diagnostics bundle</code>, to send when you
 ask for help. It is built and tested elsewhere and not yet tried on a real
 Windows computer.</li>
@@ -744,8 +749,9 @@ row for any other command is left for another computer to run, and
 <code>blowhorn schedule why</code> says so. Nobody has yet watched it start at a real
 sign-in.</li>
 <li>The Chrome extension doing anything with the app. The app registers the
-connection for your user when it starts, and Chrome starts it, but pairing it
-with the app and acting on a page have not been tried on Windows yet.</li>
+connection for your user when it starts, Chrome starts it, and
+<code>blowhorn chrome map</code> opens the connect page, but finishing the pairing and
+acting on a page have not been tried on Windows yet.</li>
 <li>The tray icon, notifications and every screen after sign-in: nobody has yet
 checked them on a real Windows computer. Tell us what you see.</li>
 <li>Windows Store packaging and a publisher-signed installer.</li>
@@ -773,7 +779,7 @@ leaves your data folder alone.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 3, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

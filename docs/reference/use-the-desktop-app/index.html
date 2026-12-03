@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b239cd50e9290be7ae9e8bc4f0ea66a6.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.e0e4d78248fc9674e240be666102ec6b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -914,8 +914,10 @@ held back, where your sign-ins live, and what Blowhorn will never do.</li>
 </ul>
 <p>See <a href="/docs/how-to/settings/choose-your-rules-of-engagement/">Choose your rules of engagement</a>
 and <a href="/docs/reference/configuration/#which-choice-wins">Which choice wins</a>.</p>
-<h2 id="settings">Settings</h2><p>Open Settings from the account menu, or press ⌘,. Changes save as you make
-them. There is no Save button.</p>
+<h2 id="settings">Settings</h2><p>Open Settings from the account menu, the menu-bar popover's gear, or press
+⌘,. It opens as a window over the screen you are on, with its sections listed
+down the left. Changes save as you make them, so there is no Save button. Close
+it with the X or Esc and you are back where you were.</p>
 <ul>
 <li><strong>General:</strong> appearance, notifications, Major Blowhorn, sounds and usage
 sharing. See <a href="/docs/how-to/settings/appearance/">Change how the app looks</a>.</li>
@@ -936,20 +938,20 @@ clears it. You can map Chrome profiles and register the background service
 right from this screen.</p>
 <p>If you are setting up for the first time, the app opens guided setup instead.
 See <a href="/docs/how-to/set-up/first-muster-setup/">Set up Blowhorn at first muster</a>.</p>
-<h2 id="debug-area-and-support">Debug area and support</h2><p>Choose <strong>Debug</strong> in the account menu to open the Debug area. It holds tells
-checks, saved support packages, logs and the doctor's checks. See
-<a href="/docs/how-to/troubleshoot/diagnostics/">Run a diagnostics check with Tells</a>.</p>
-<p>Its <strong>Support</strong> card sends the team a diagnostics package without a terminal.
-<strong>Send diagnostics to support</strong> walks four steps:</p>
+<h2 id="debug-area-and-support">Debug area and support</h2><p>Something wrong? Send the team a diagnostics package from the app. No terminal needed.</p>
 <ol>
-<li><strong>Build the package</strong> on this computer. Nothing is uploaded yet.</li>
-<li><strong>Review the exact contents.</strong></li>
-<li><strong>Write the one feedback point</strong>, and choose whether the team may reply.</li>
-<li><strong>Send the case.</strong></li>
+<li>Open the account menu, choose <strong>Debug</strong>, and find the <strong>Support</strong> card.</li>
+<li>Click <strong>Send diagnostics to support</strong>. The dialog walks four steps:
+<ol>
+<li>Build the package on this computer. Nothing is uploaded.</li>
+<li>Review every included file.</li>
+<li>Say what happened. Choose &quot;No, send anonymously&quot; or &quot;Yes, respond to me&quot; (asks for your email, name optional).</li>
+<li>Check the frozen request and the archive checksum, then Send.</li>
 </ol>
-<p>When it is sent, the dialog shows your case reference. If a send fails, <strong>Try
-again</strong> resumes the same case. See
-<a href="/docs/reference/support-packages/">Reviewed support packages</a>.</p>
+</li>
+</ol>
+<p>Sending opens a support ticket with the team, and the dialog shows your case reference. Keep it if you write in. Replies go only to people who chose &quot;Yes, respond to me&quot;, and we do not promise a response time. Anonymous cases are read but get no reply. A failed send keeps its state, so Try again resumes the same case without a duplicate. If support turns the case down, Try again cannot help, so the dialog offers Start over: a new package and a new case, keeping what you wrote.</p>
+<p>What the package holds, and the matching CLI flow: <a href="/docs/reference/support-packages/">Reviewed support packages</a>.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/set-up/first-muster-setup/">Set up Blowhorn at first muster</a> - guided setup.</li>
 <li><a href="/docs/how-to/set-up/map-chrome-profiles/">Map Blowhorn profiles to Chrome profiles</a> - the Setup panel behind the mapping.</li>
@@ -966,7 +968,7 @@ again</strong> resumes the same case. See
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 3, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/use-the-desktop-app.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

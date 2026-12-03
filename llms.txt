@@ -161,7 +161,7 @@
 - [Post to Reddit and Bluesky](https://blowhorn.ai/docs/how-to/publish/post-to-reddit-and-bluesky/index.md): Queue Reddit posts and Bluesky posts, threads, and reposts.
 - [blowhorn config](https://blowhorn.ai/docs/reference/cli/config/index.md): blowhorn config: get, path, set, show.
 - [blowhorn content](https://blowhorn.ai/docs/reference/cli/content/index.md): blowhorn content: approve, delete, get, list, posts, upsert.
-- [blowhorn desktop](https://blowhorn.ai/docs/reference/cli/desktop/index.md): blowhorn desktop: activity-kinds, build, install, start, status.
+- [blowhorn desktop](https://blowhorn.ai/docs/reference/cli/desktop/index.md): blowhorn desktop: activity-kinds, build, install, start, status, update-channel.
 - [blowhorn diagnostics](https://blowhorn.ai/docs/reference/cli/diagnostics/index.md): blowhorn diagnostics: bundle, bundle-preview, case-prepare, case-send.
 - [blowhorn find](https://blowhorn.ai/docs/reference/cli/find/index.md): Search Bluesky and GitHub for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters.
 - [Post to Hacker News](https://blowhorn.ai/docs/how-to/publish/post-to-hacker-news/index.md): Submit links and text posts, comment, and stay within the daily cap.

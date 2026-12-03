@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b239cd50e9290be7ae9e8bc4f0ea66a6.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.e0e4d78248fc9674e240be666102ec6b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -789,15 +789,19 @@ no key cannot create a case; it keeps the local package. No customer GitHub cred
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>This is the explicit upload/submission action. It creates a Cloud support case and sends the exact
-approved archive over HTTPS. Cloud creates the adjoining private GitHub issue and verifies remote
-package persistence before returning <code>submitted</code>. The destination is server-owned and configured
-by the operator, never selected by an untrusted report or arbitrary URL. The CLI does not promise
-that a local file id is a successful upload receipt.</p>
+approved archive over HTTPS. The upload succeeds once Cloud answers with the case id, the approved
+checksum and a <code>packageReference</code>, which means the package is stored. Its <code>state</code> is then <code>pending</code>
+while the team's private issue for the case is still being filed, which is usual right after a
+send, or <code>submitted</code> once that issue exists. Both are a delivered case, and the CLI prints the one
+Cloud gave. The destination is server-owned and configured by the operator, never selected by an
+untrusted report or arbitrary URL. The CLI does not promise that a local file id is a successful
+upload receipt.</p>
 <p>A failure leaves the package and private retry state intact. Retry the same command and state file;
 do not run case-prepare again to create a duplicate. A changed feedback request or archive needs a
-new review. Creation and upload have separate idempotency handling. Pending intake is not claimed
-as submitted. A checksum mismatch, bad receipt, redirect or rejected request never counts as success.</p>
-<p>After verified submission, <code>packageReference</code>, case id and SHA256 can be shared with support.
+new review. Creation and upload have separate idempotency handling. A case is never reported as
+<code>submitted</code> before Cloud says so. A checksum mismatch, a receipt without a package reference, a
+redirect or a rejected request never counts as success.</p>
+<p>After a verified upload, <code>packageReference</code>, case id and SHA256 can be shared with support.
 The management token cannot read message bodies or reply identity and is never placed in a URL.
 Future customer case visibility requires its own authenticated Cloud UI; a receipt does not grant
 access to the private repository or the support-team case detail route.</p>
@@ -816,7 +820,7 @@ package and retry the same case; do not claim success or create a duplicate case
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 30, 2026
+  Last modified December 3, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/support-packages.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
