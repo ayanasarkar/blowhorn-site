@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.da618333c6cb502731654e03783e562a.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8292c7646397213f869420419d0113a1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -561,6 +561,8 @@
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
     <a href="/docs/reference/error-codes/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codes"><span class="">Error codes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplatform-sessions-li">
+    <a href="/docs/reference/platform-sessions/" title="Platform sessions and Chrome mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-packages-li">
     <a href="/docs/reference/support-packages/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport-packages"><span class="">Reviewed support packages</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesample-activities-li">
@@ -856,6 +858,22 @@ the Blowhorn profile's name (case and punctuation ignored). Two matches are
 named as ambiguous and nothing is proposed; no match is <code>none</code>; a profile
 that already has a mapping keeps it and says so. The command applies
 nothing. Copy the <code>blowhorn chrome map</code> line for each row you agree with.</p>
+<p>When you have mapped profiles on another computer, the proposal is followed
+by what that computer reported, read-only:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">signed in on your other computers (read-only; nothing is applied):
+</span></span><span class="line"><span class="cl">  ada  x  @ada_x  signed in  on studio (connected)
+</span></span><span class="line"><span class="cl">to map one on this computer once you have checked it is the same person:
+</span></span><span class="line"><span class="cl">  blowhorn chrome map &#39;ada&#39; &#39;Profile 2&#39;</span></span></code></pre></div></div>
+</figure>
+<p>The <code>chrome map</code> line names a Chrome profile on this computer that has the same
+name as the one on the other computer. Check it is the same person's Chrome
+profile before you run it: nothing is mapped until you do.</p>
 <h2 id="map-a-profile">Map a profile</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -900,6 +918,12 @@ on that profile. See <a href="/docs/reference/chrome/#pairing">Pairing</a>.</p>
 <p>Quote a directory name that contains a space. Add <code>--dry-run</code> to run the
 checks and record nothing (and open no pairing page); add <code>--json</code> for the
 recorded activity and the pairing result as JSON.</p>
+<p>The mapping is also sent to your Blowhorn account, so a sign-in on this
+computer gets it back if the mapping file is lost, and your other computers
+can see it. When your account cannot be reached, the mapping is still made,
+one <code>Blowhorn:</code> line says it was not sent, and the next change or sign-in
+sends it. See
+<a href="/docs/reference/platform-sessions/">Platform sessions and Chrome mappings in your account</a>.</p>
 <p>A profile can have more than one Chrome profile on a computer, for example
 Work and Personal signed in to different accounts. Mapping another directory
 adds it; <code>--replace</code> makes the new one the profile's only mapping. Mapping a
@@ -1011,7 +1035,13 @@ Nothing falls back to another profile or to a Blowhorn-owned folder.</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Only your account's row goes. Nothing under Chrome's directory is touched, and
-the Chrome profile keeps its sessions.</p>
+the Chrome profile keeps its sessions. Your Blowhorn account learns of the
+removal too, so a later sign-in does not bring the mapping back.</p>
+<h2 id="get-your-mappings-back-on-this-computer">Get your mappings back on this computer</h2><p>Sign in again (<code>blowhorn auth login</code>). When the mapping file on this computer
+is gone, the sign-in rebuilds this computer's own mappings from your Blowhorn
+account and prints one <code>Blowhorn:</code> line saying how many. A mapping whose Chrome
+profile is gone or renamed on this computer is named and not rebuilt; map it
+again. Mappings from your other computers are never copied here.</p>
 <h2 id="the-chrome-extension-in-that-profile">The Chrome extension in that profile</h2><p>A mapping does not install the Chrome extension. Chrome keeps an extension
 per Chrome profile, and the Blowhorn extension drives only the profile it
 is installed in, so install it in every Chrome profile you post from.
@@ -1034,7 +1064,7 @@ lets a profile post nowhere.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 3, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/map-chrome-profiles.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1077,6 +1107,7 @@ lets a profile post nowhere.</li>
     <li><a href="#map-a-profile">Map a profile</a></li>
     <li><a href="#check-the-mappings">Check the mappings</a></li>
     <li><a href="#remove-a-mapping">Remove a mapping</a></li>
+    <li><a href="#get-your-mappings-back-on-this-computer">Get your mappings back on this computer</a></li>
     <li><a href="#the-chrome-extension-in-that-profile">The Chrome extension in that profile</a></li>
     <li><a href="#when-your-account-cannot-be-reached">When your account cannot be reached</a></li>
     <li><a href="#related">Related</a></li>

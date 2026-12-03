@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.da618333c6cb502731654e03783e562a.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8292c7646397213f869420419d0113a1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -561,6 +561,8 @@
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
     <a href="/docs/reference/error-codes/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codes"><span class="">Error codes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplatform-sessions-li">
+    <a href="/docs/reference/platform-sessions/" title="Platform sessions and Chrome mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-packages-li">
     <a href="/docs/reference/support-packages/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport-packages"><span class="">Reviewed support packages</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesample-activities-li">
@@ -764,7 +766,15 @@ than show another profile's mapping. It
 reads no other extension's files and nothing else in the profile, and
 writes nothing there.</p>
 <h2 id="the-mapping">The mapping</h2><p>Each Blowhorn profile maps to one real Chrome profile on this computer,
-keyed by hostname. The mapping does not follow you to another computer.</p>
+keyed by hostname. The mapping is never applied on another computer, since
+Chrome's directory names differ from one computer to the next.</p>
+<p>Each change to the mappings (<code>chrome map</code>, <code>chrome unmap</code>, a real <code>chrome confirm</code>) is also sent to your Blowhorn account, with the platforms each
+mapped Chrome profile is signed in to, and read back when you sign in: a
+computer whose mapping file is gone gets its own mappings again, and the newer
+of the file and your account's copy wins. Your other computers list what this
+one reported, read-only, in <code>blowhorn chrome suggest</code>. No cookie, token, path
+or Chrome profile email is sent. See
+<a href="/docs/reference/platform-sessions/">Platform sessions and Chrome mappings in your account</a>.</p>
 <p>Mappings are kept separately for each Blowhorn account signed in on this
 computer, and within an account for each organization it belongs to, in a
 folder of that account's own that only you can open. Another account
@@ -2012,7 +2022,7 @@ can run side by side. See <a href="/docs/explanation/youre-in-control/">You're i
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 3, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

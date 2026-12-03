@@ -245,6 +245,7 @@
 - [The Chrome extension, at a glance](https://blowhorn.ai/docs/reference/use-the-chrome-extension/index.md): What the Blowhorn side panel is for, how its layout is arranged, and links to install, permissions, and troubleshooting.
 - [Error codes](https://blowhorn.ai/docs/reference/error-codes/index.md): Every Blowhorn error code: what happened, the probable causes, and what to do, for people and for tools.
 - [Hacker News](https://blowhorn.ai/docs/reference/platforms/hacker-news/index.md): What Blowhorn can do on Hacker News, and how each action behaves there.
+- [Platform sessions and Chrome mappings in your account](https://blowhorn.ai/docs/reference/platform-sessions/index.md): What each computer reports to your Blowhorn account about its Chrome mappings and sign-ins, when, what is never sent, and how a sign-in reads it back.
 - [Slack](https://blowhorn.ai/docs/reference/platforms/slack/index.md): What Blowhorn can do on Slack, and how each action behaves there.
 - [Bluesky](https://blowhorn.ai/docs/reference/platforms/bluesky/index.md): What Blowhorn can do on Bluesky, and how each action behaves there.
 - [GitHub](https://blowhorn.ai/docs/reference/platforms/github/index.md): What Blowhorn can do on GitHub, and how each action behaves there.

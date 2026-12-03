@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.da618333c6cb502731654e03783e562a.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8292c7646397213f869420419d0113a1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -561,6 +561,8 @@
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
     <a href="/docs/reference/error-codes/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codes"><span class="">Error codes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplatform-sessions-li">
+    <a href="/docs/reference/platform-sessions/" title="Platform sessions and Chrome mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-packages-li">
     <a href="/docs/reference/support-packages/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport-packages"><span class="">Reviewed support packages</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesample-activities-li">
@@ -746,17 +748,23 @@ reads <strong>Blowhorn needs a Google Chrome profile of its own</strong>: choose
 <strong>Create Blowhorn's Chrome profile</strong>, and Google Chrome is asked to open a new window
 in a profile of Blowhorn's own (Chrome should make the profile the
 first time, and open the same one after). Your main profile is left
-untouched. Sign in there once to LinkedIn, X and the rest. The list
-gives way to one screen until an account is signed in on Blowhorn's
-profile: in Blowhorn's Google Chrome window, sign in to the accounts
-Blowhorn posts from. Chrome lists the profile as soon as it creates
-it, and the screen stays while nobody is signed in. <strong>Open the window
-again</strong> reopens that window. If that window does not open, Blowhorn says
-why in the lower-right corner and the screen keeps its one message.
-The app looks again about every 15 seconds, and when you come back to
-its window, and shows the troops list once an account is signed in
-there. There is no <strong>Continue</strong> and
-no <strong>Check again</strong> on that screen. You can add the rest later, any time.
+untouched. Sign in there once to LinkedIn, X and the rest. Until an
+account is signed in on Blowhorn's profile, a message above the list
+says: in Blowhorn's Google Chrome window, sign in to the accounts
+Blowhorn posts from. The list stays under it. <strong>Open the window
+again</strong> reopens the last sign-in page Blowhorn opened, or the window
+itself. If that window does not open, Blowhorn says why beside the
+button. The app looks again about every 15 seconds, and when you come
+back to its window, and the message goes once an account is signed in
+there. You can add the rest later, any time.
+A platform with no account signed in has <strong>Set
+up</strong>. Its <strong>Open in Chrome</strong> opens that Chrome profile on the platform's
+sign-in page, before you confirm too, and saves nothing. Sign in there,
+then come back: the app notices the sign-in by itself (it looks when you
+return to its window and about every 15 seconds), or choose <strong>Discover</strong>.
+If none of the profiles you turned on is signed in to an account yet, a
+note beside <strong>Confirm</strong> says so. You can still confirm and add accounts
+later from Profiles.
 Rather add a profile yourself? The steps are under <strong>What's a Google
 Chrome profile?</strong> on that screen. On <strong>Confirm</strong>, Blowhorn creates the profiles you marked in use,
 saves the handles (and a GitHub token or Bluesky app password once
@@ -866,7 +874,7 @@ including when your progress couldn't be saved.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 3, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/first-muster-setup.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
