@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.2da3408123235699e78ad1d56ced0782.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.363a131ee75f4b333eb70c4739eb5f63.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -675,9 +675,12 @@
   <h1 class="h1">Reviewed support packages</h1>
 <p class="body-lg docs-lead">Collect a private support package on this computer, review it, and send it as a case.</p>
 <p>Support diagnostics are opt-in. Collect and preview locally before sending anything.
-The commands ship with the desktop 2.16.x releases. The same collector backs the desktop app's
-Support card in the Debug area, which walks the same steps on screen; see <a href="/docs/reference/use-the-desktop-app/#debug-area-and-support">Use the desktop
-app</a>.</p>
+The commands ship with the 3.0 desktop app and its bundled <code>blowhorn</code> command. The same collector
+backs the desktop app's Support card in the Debug area, which walks the same steps on screen; see
+<a href="/docs/reference/use-the-desktop-app/#debug-area-and-support">Use the desktop app</a>. The app's <strong>Contact support</strong>
+buttons (on a failed store read, a stopped service or a fleet read error) open that same card, so
+every way of writing to support goes through the review and shows its thanks only once the case
+has gone out.</p>
 <h2 id="collect-and-inspect">Collect and inspect</h2><p>Choose the single scoped log directory for the account or computer involved. Do not use another
 person's account directory. The output directory must not exist.</p>
 <p><code>--log-dir</code> takes the log root (the folder the desktop passes) or one scoped folder. The bundle reads
@@ -774,8 +777,16 @@ There is no automatic AI decomposition that silently changes your report.</p>
 the returned feedback and record its <code>requestSha256</code>. The private state file holds the case id,
 creation proof and later upload token. Never paste, attach or commit that file.</p>
 <h2 id="send-only-after-approval">Send only after approval</h2><p>The Cloud support-case API and archive adapter must be deployed and configured before this step
-can succeed. A packaged client supplies its provisioned diagnostics client key. A source CLI with
-no key cannot create a case; it keeps the local package. No customer GitHub credential is required.</p>
+can succeed. <code>case-send</code> needs the diagnostics client key, and finds it itself: first
+<code>BLOWHORN_DIAGNOSTICS_KEY</code> when you set it, then the <code>diagnostics-key.json</code> file the release
+build puts beside the app's <code>engine</code> folder (inside the app, next to the bundled <code>blowhorn</code>
+command), so the <code>blowhorn</code> command that ships inside the macOS app sends with nothing to
+configure. A source checkout and a build with neither cannot create a case: <code>case-send</code> stops with
+<code>no-client-key</code>, which no retry fixes, and the local package stays where it is. This build of the
+Windows preview ships no key file yet, so a terminal there cannot send; write to
+<a href="mailto:support@blowhorn.ai">support@blowhorn.ai</a> or use the web form at
+<a href="https://blowhorn.ai/support/">blowhorn.ai/support</a>, and attach nothing you have not read. No
+customer GitHub credential is required.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -822,7 +833,7 @@ package and retry the same case; do not claim success or create a duplicate case
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 3, 2026
+  Last modified December 4, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/support-packages.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

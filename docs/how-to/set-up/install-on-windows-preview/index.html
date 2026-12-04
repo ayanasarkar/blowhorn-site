@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.2da3408123235699e78ad1d56ced0782.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.363a131ee75f4b333eb70c4739eb5f63.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -737,9 +737,12 @@ to one: <code>blowhorn chrome status</code>, <code>blowhorn chrome profiles</cod
 <code>blowhorn chrome map</code> (which opens the connect page in that Chrome profile) and
 <code>blowhorn chrome unmap</code>. These are tested on a throwaway Chrome, not yet on
 your own signed-in Chrome.</li>
-<li>Making a support package with <code>blowhorn diagnostics bundle</code>, to send when you
+<li>Making a support package with <code>blowhorn diagnostics bundle</code>, to keep when you
 ask for help. It is built and tested elsewhere and not yet tried on a real
-Windows computer.</li>
+Windows computer. This build ships no support key, so <code>blowhorn diagnostics case-send</code> cannot send it from Windows yet: it stops with <code>no-client-key</code>.
+Write to support at
+<a href="mailto:support@blowhorn.ai">support@blowhorn.ai</a> or through the form at
+<a href="https://blowhorn.ai/support/">blowhorn.ai/support</a> instead.</li>
 </ul>
 <h2 id="what-does-not-work-yet">What does not work yet</h2><ul>
 <li>Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
@@ -781,7 +784,7 @@ leaves your data folder alone.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 3, 2026
+  Last modified December 4, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

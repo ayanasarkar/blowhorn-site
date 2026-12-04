@@ -2826,9 +2826,13 @@ the release notes. You do not need to import it to install.
   `blowhorn chrome map` (which opens the connect page in that Chrome profile) and
   `blowhorn chrome unmap`. These are tested on a throwaway Chrome, not yet on
   your own signed-in Chrome.
-- Making a support package with `blowhorn diagnostics bundle`, to send when you
+- Making a support package with `blowhorn diagnostics bundle`, to keep when you
   ask for help. It is built and tested elsewhere and not yet tried on a real
-  Windows computer.
+  Windows computer. This build ships no support key, so `blowhorn diagnostics
+  case-send` cannot send it from Windows yet: it stops with `no-client-key`.
+  Write to support at
+  [support@blowhorn.ai](mailto:support@blowhorn.ai) or through the form at
+  [blowhorn.ai/support](https://blowhorn.ai/support/) instead.
 
 ## What does not work yet
 
@@ -17837,8 +17841,8 @@ A tells package stays on this computer. To hand the team evidence, build a
 support package instead: the desktop app's Debug area has a Support card
 that walks you through it (see [Use the desktop
 app](/docs/reference/use-the-desktop-app/#debug-area-and-support)), and
-`blowhorn diagnostics bundle` does the same from a terminal. You review
-the exact archive before anything is sent. See [Reviewed support
+`blowhorn diagnostics bundle` and `case-send` do the same from a terminal.
+You review the exact archive before anything is sent. See [Reviewed support
 packages](/docs/reference/support-packages/).
 
 ## Read the logs
@@ -18392,16 +18396,16 @@ What each public command needs, and which engine answers it:
 | `auth switch-organization` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
 | `chrome active-tab` | - | - | - | - | yes | - | rust | no | ro | - | yes |
 | `chrome attach-chrome` | - | - | yes | - | yes | - | rust | no | destructive | - | yes |
-| `chrome confirm` | - | - | - | yes | yes | - | rust | no | destructive | - | yes |
-| `chrome create-profile` | - | - | - | - | - | - | rust | no | write | - | yes |
+| `chrome confirm` | - | - | yes | yes | yes | - | rust | no | destructive | - | yes |
+| `chrome create-profile` | - | - | yes | - | - | - | rust | no | write | - | yes |
 | `chrome discover` | - | - | - | yes | yes | - | rust | no | destructive | - | yes |
 | `chrome extension-enable` | - | - | yes | - | - | - | rust | no | write | - | yes |
 | `chrome extension-install` | - | - | yes | - | yes | - | rust | yes | destructive | - | yes |
 | `chrome extension-mode` | - | - | - | - | yes | - | rust | no | destructive | - | yes |
 | `chrome extension-status` | - | - | - | - | yes | - | rust | no | ro | - | yes |
-| `chrome map` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
-| `chrome open` | - | - | - | - | - | - | rust | no | write | - | yes |
-| `chrome open-profile` | - | - | - | - | - | - | rust | no | write | - | yes |
+| `chrome map` | - | - | yes | - | - | - | rust | yes | destructive | - | yes |
+| `chrome open` | - | - | yes | - | - | - | rust | no | write | - | yes |
+| `chrome open-profile` | - | - | yes | - | - | - | rust | no | write | - | yes |
 | `chrome profiles` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `chrome remember` | - | - | - | - | - | - | rust | no | write | - | yes |
 | `chrome spaces-setup` | - | - | yes | - | - | - | rust | no | write | - | yes |
@@ -20143,7 +20147,9 @@ evidence from your computer, send a reviewed support package instead: the
 desktop app's Debug area has a Support card that walks you through
 building, reviewing and sending one (see [Use the desktop
 app](/docs/reference/use-the-desktop-app/#debug-area-and-support)), and `blowhorn
-diagnostics bundle` does the same from a terminal. Either way you review
+diagnostics bundle` with `case-prepare` and `case-send` does the same from a
+terminal in the macOS app's bundled command. The **Contact support** buttons
+the app shows when something fails open that same card. Either way you review
 every byte before anything leaves this computer, and a sent case gets a
 reference you can quote when you write in. See [Reviewed support
 packages](/docs/reference/support-packages/) for the whole flow and what the package
@@ -22998,9 +23004,12 @@ description: Collect a private support package on this computer, review it, and 
 --------------------------------------------------------------------------------
 
 Support diagnostics are opt-in. Collect and preview locally before sending anything.
-The commands ship with the desktop 2.16.x releases. The same collector backs the desktop app's
-Support card in the Debug area, which walks the same steps on screen; see [Use the desktop
-app](/docs/reference/use-the-desktop-app/#debug-area-and-support).
+The commands ship with the 3.0 desktop app and its bundled `blowhorn` command. The same collector
+backs the desktop app's Support card in the Debug area, which walks the same steps on screen; see
+[Use the desktop app](/docs/reference/use-the-desktop-app/#debug-area-and-support). The app's **Contact support**
+buttons (on a failed store read, a stopped service or a fleet read error) open that same card, so
+every way of writing to support goes through the review and shows its thanks only once the case
+has gone out.
 
 ## Collect and inspect
 
@@ -23089,8 +23098,16 @@ creation proof and later upload token. Never paste, attach or commit that file.
 ## Send only after approval
 
 The Cloud support-case API and archive adapter must be deployed and configured before this step
-can succeed. A packaged client supplies its provisioned diagnostics client key. A source CLI with
-no key cannot create a case; it keeps the local package. No customer GitHub credential is required.
+can succeed. `case-send` needs the diagnostics client key, and finds it itself: first
+`BLOWHORN_DIAGNOSTICS_KEY` when you set it, then the `diagnostics-key.json` file the release
+build puts beside the app's `engine` folder (inside the app, next to the bundled `blowhorn`
+command), so the `blowhorn` command that ships inside the macOS app sends with nothing to
+configure. A source checkout and a build with neither cannot create a case: `case-send` stops with
+`no-client-key`, which no retry fixes, and the local package stays where it is. This build of the
+Windows preview ships no key file yet, so a terminal there cannot send; write to
+[support@blowhorn.ai](mailto:support@blowhorn.ai) or use the web form at
+[blowhorn.ai/support](https://blowhorn.ai/support/), and attach nothing you have not read. No
+customer GitHub credential is required.
 
 ```sh
 blowhorn diagnostics case-send --state-file ./support-review/case.json \
