@@ -128,7 +128,7 @@ def rust_steps() -> list[Step]:
     """
     return [
         Step("playwright import boundary", ("make", "engine-playwright-imports"), timeout_s=900),
-        Step("test suite", ("make", "cli-rust-tests", "CONTRACT_ENGINES=rust"), timeout_s=3300, counts="cargo"),
+        Step("test suite", ("make", "cli-rust-tests", "CONTRACT_ENGINES=rust", "CARGO=" + os.path.abspath(".github/scripts/product-ci/cargo-nff.sh")), timeout_s=3300, counts="cargo"),
     ]
 
 
