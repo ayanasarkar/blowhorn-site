@@ -25551,6 +25551,125 @@ description: Download Blowhorn for Mac, add the Blowhorn extension to Google Chr
 Download Blowhorn for Mac, add the Blowhorn extension to Google Chrome, and set up the Blowhorn command. One macOS disk image for Apple silicon and Intel.
 
 --------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/index.md
+description: Opens the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+Opens the Blowhorn desktop app.
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/debug/support/index.md
+description: Opens the Debug area's Support card in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/debug/support/send/index.md
+description: Opens the Send diagnostics dialog in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/new/index.md
+description: Opens New order in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/setup/chrome/index.md
+description: Opens Setup, at the Chrome panel in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/analytics/index.md
+description: Opens Performance in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/content/index.md
+description: Opens Activity in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/debug/index.md
+description: Opens the Debug area in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/diagnostics/index.md
+description: Opens the Debug area in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/home/index.md
+description: Opens Home in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/jobs/index.md
+description: Opens Activity in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/profiles/index.md
+description: Opens Profiles in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/runs/index.md
+description: Opens Activity in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/safety/index.md
+description: Opens Posture in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/service/index.md
+description: Opens This computer in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/settings/index.md
+description: Opens Settings in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+title: "Open Blowhorn"
+url: https://blowhorn.ai/open/view/setup/index.md
+description: Opens Setup in the Blowhorn desktop app.
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
 title: "Resources"
 url: https://blowhorn.ai/resources/index.md
 description: Videos, articles and reference for getting more out of Blowhorn - product intelligence, tips and the stories behind the features.

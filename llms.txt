@@ -298,6 +298,27 @@
 - [blowhorn-engine-1025](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1025/index.md): The run-history ledger could not be read. Error blowhorn-engine-1025 (ErrRunHistoryUnreadable): causes and remediations.
 - [blowhorn-engine-1026](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1026/index.md): Run history is longer than the window Blowhorn reads, so the oldest runs were not read. Error blowhorn-engine-1026 (ErrRunHistoryTruncated): causes and remediations.
 
+## Open Blowhorn
+- [Open Blowhorn](https://blowhorn.ai/open/index.md): Opens the Blowhorn desktop app.
+
+
+- [Open Blowhorn](https://blowhorn.ai/open/debug/support/index.md): Opens the Debug area's Support card in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/debug/support/send/index.md): Opens the Send diagnostics dialog in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/new/index.md): Opens New order in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/setup/chrome/index.md): Opens Setup, at the Chrome panel in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/analytics/index.md): Opens Performance in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/content/index.md): Opens Activity in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/debug/index.md): Opens the Debug area in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/diagnostics/index.md): Opens the Debug area in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/home/index.md): Opens Home in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/jobs/index.md): Opens Activity in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/profiles/index.md): Opens Profiles in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/runs/index.md): Opens Activity in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/safety/index.md): Opens Posture in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/service/index.md): Opens This computer in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/settings/index.md): Opens Settings in the Blowhorn desktop app.
+- [Open Blowhorn](https://blowhorn.ai/open/view/setup/index.md): Opens Setup in the Blowhorn desktop app.
+
 ## Resources
 - [Resources](https://blowhorn.ai/resources/index.md): Videos, articles and reference for getting more out of Blowhorn - product intelligence, tips and the stories behind the features.
 
