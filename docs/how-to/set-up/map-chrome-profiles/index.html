@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a5db39c78bd9aebc212f7d3963aae38f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6b10d5fd127aa2c7ec9db4a8a6ac8048.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -285,6 +285,8 @@
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="td-sidebar-nav-active-item">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
+    <a href="/docs/how-to/set-up/turn-on-bluesky/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upturn-on-bluesky"><span class="">Turn on Bluesky</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
     <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-mcp-client-li">
@@ -562,7 +564,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
     <a href="/docs/reference/error-codes/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codes"><span class="">Error codes</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplatform-sessions-li">
-    <a href="/docs/reference/platform-sessions/" title="Platform sessions and Chrome mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
+    <a href="/docs/reference/platform-sessions/" title="Platform sessions in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-profile-mappings-li">
+    <a href="/docs/reference/chrome-profile-mappings/" title="Chrome profile mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome-profile-mappings"><span class="">Chrome profile mappings</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-packages-li">
     <a href="/docs/reference/support-packages/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport-packages"><span class="">Reviewed support packages</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesample-activities-li">
@@ -767,6 +771,12 @@ account, choose <strong>Use @handle</strong> to keep the account it signs in as,
 try another one. Confirm waits until every account you turned on is
 checked; if Bluesky or GitHub can't be reached, choose <strong>Check again</strong>
 later, or turn that account off and add it from Profiles afterwards.
+If you are signed in to bsky.app in that Chrome profile with the account's
+own password, turning Bluesky on in Profiles makes the app password for you,
+with no pasting. Any other case opens the panel with one line saying why. In setup, a pasted app password is not checked for direct message access (the
+Check here only confirms Bluesky accepts it). Profiles does check it, and
+refuses one made without &quot;Allow access to your direct messages&quot; turned on;
+Bluesky's page calls it that when you add one.
 <strong>Cancel</strong> closes the row without changing a token or app password already
 saved. In Profiles, the same Check runs before a token or app password is
 saved, and one the profile already has for the same account counts with
@@ -920,10 +930,11 @@ checks and record nothing (and open no pairing page); add <code>--json</code> fo
 recorded activity and the pairing result as JSON.</p>
 <p>The mapping is also sent to your Blowhorn account, so a sign-in on this
 computer gets it back if the mapping file is lost, and your other computers
-can see it. When your account cannot be reached, the mapping is still made,
-one <code>Blowhorn:</code> line says it was not sent, and the next change or sign-in
-sends it. See
-<a href="/docs/reference/platform-sessions/">Platform sessions and Chrome mappings in your account</a>.</p>
+can see it. Only the Chrome profiles you map are sent, with or without a
+sign-in in them. When your account cannot be reached, the mapping is still
+made, one <code>Blowhorn:</code> line says it was not sent, and the next change or
+sign-in sends it. See
+<a href="/docs/reference/chrome-profile-mappings/">Chrome profile mappings in your account</a>.</p>
 <p>A profile can have more than one Chrome profile on a computer, for example
 Work and Personal signed in to different accounts. Mapping another directory
 adds it; <code>--replace</code> makes the new one the profile's only mapping. Mapping a
@@ -1064,7 +1075,7 @@ lets a profile post nowhere.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 3, 2026
+  Last modified December 4, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/map-chrome-profiles.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

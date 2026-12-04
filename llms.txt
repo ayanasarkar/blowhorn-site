@@ -143,6 +143,7 @@
 - [Install the Chrome extension](https://blowhorn.ai/docs/how-to/set-up/install-the-chrome-extension/index.md): Add the Blowhorn extension in the Blowhorn app or from the Chrome Web Store, or load it unpacked in one profile.
 - [Map Blowhorn profiles to Chrome profiles](https://blowhorn.ai/docs/how-to/set-up/map-chrome-profiles/index.md): Say which real Chrome profile each Blowhorn profile belongs to on this computer.
 - [Sign a profile in to each platform](https://blowhorn.ai/docs/how-to/set-up/platform-accounts/index.md): Browser sign-ins, tokens, and app passwords each profile needs before it can post.
+- [Turn on Bluesky](https://blowhorn.ai/docs/how-to/set-up/turn-on-bluesky/index.md): Switch a profile's Bluesky on from the Google Chrome sign-in you already have, with nothing to copy or paste.
 - [Connect Google Drive](https://blowhorn.ai/docs/how-to/set-up/connect-google-drive/index.md): Connect a Google Drive account to your Blowhorn account, from the app or the command line, and rename or disconnect it.
 - [Connect an AI assistant over MCP](https://blowhorn.ai/docs/how-to/set-up/connect-mcp-client/index.md): Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at https://mcp.blowhorn.ai.
 - [Post content](https://blowhorn.ai/docs/how-to/publish/post-content/index.md): Preview and publish queued posts across profiles and platforms.
@@ -245,9 +246,10 @@
 - [The Chrome extension, at a glance](https://blowhorn.ai/docs/reference/use-the-chrome-extension/index.md): What the Blowhorn side panel is for, how its layout is arranged, and links to install, permissions, and troubleshooting.
 - [Error codes](https://blowhorn.ai/docs/reference/error-codes/index.md): Every Blowhorn error code: what happened, the probable causes, and what to do, for people and for tools.
 - [Hacker News](https://blowhorn.ai/docs/reference/platforms/hacker-news/index.md): What Blowhorn can do on Hacker News, and how each action behaves there.
-- [Platform sessions and Chrome mappings in your account](https://blowhorn.ai/docs/reference/platform-sessions/index.md): What each computer reports to your Blowhorn account about its Chrome mappings and sign-ins, when, what is never sent, and how a sign-in reads it back.
+- [Platform sessions in your account](https://blowhorn.ai/docs/reference/platform-sessions/index.md): What each computer reports to your Blowhorn account about the sign-ins its mapped Google Chrome profiles hold, when, and what is never sent.
 - [Slack](https://blowhorn.ai/docs/reference/platforms/slack/index.md): What Blowhorn can do on Slack, and how each action behaves there.
 - [Bluesky](https://blowhorn.ai/docs/reference/platforms/bluesky/index.md): What Blowhorn can do on Bluesky, and how each action behaves there.
+- [Chrome profile mappings in your account](https://blowhorn.ai/docs/reference/chrome-profile-mappings/index.md): What each computer tells your Blowhorn account about the Google Chrome profiles you mapped, when, what is never sent, how a sign-in reads it back, and what your other computers see.
 - [GitHub](https://blowhorn.ai/docs/reference/platforms/github/index.md): What Blowhorn can do on GitHub, and how each action behaves there.
 - [Reviewed support packages](https://blowhorn.ai/docs/reference/support-packages/index.md): Collect a private support package on this computer, review it, and send it as a case.
 - [Sample activities](https://blowhorn.ai/docs/reference/sample-activities/index.md): The sample activities Blowhorn can seed your schedule with: what each does, when it runs, and what it needs.

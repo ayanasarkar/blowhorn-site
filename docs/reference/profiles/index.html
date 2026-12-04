@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a5db39c78bd9aebc212f7d3963aae38f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6b10d5fd127aa2c7ec9db4a8a6ac8048.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -285,6 +285,8 @@
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
+    <a href="/docs/how-to/set-up/turn-on-bluesky/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upturn-on-bluesky"><span class="">Turn on Bluesky</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
     <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-mcp-client-li">
@@ -562,7 +564,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
     <a href="/docs/reference/error-codes/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codes"><span class="">Error codes</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplatform-sessions-li">
-    <a href="/docs/reference/platform-sessions/" title="Platform sessions and Chrome mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
+    <a href="/docs/reference/platform-sessions/" title="Platform sessions in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-profile-mappings-li">
+    <a href="/docs/reference/chrome-profile-mappings/" title="Chrome profile mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome-profile-mappings"><span class="">Chrome profile mappings</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-packages-li">
     <a href="/docs/reference/support-packages/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport-packages"><span class="">Reviewed support packages</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesample-activities-li">
@@ -847,7 +851,10 @@ computer holds a credential, and a key left in a profile's old local
 file is never read. <code>blowhorn profile auth --platform slack</code> captures a
 workspace session through the run's browser driver and lands it in your
 account; no Slack app install is needed. <code>blowhorn profile auth --platform bluesky</code> logs in with a handle and app password and stores them only when
-Bluesky accepts them. <code>blowhorn profile auth --platform youtube</code> runs the
+Bluesky accepts them and the password can read direct messages (one
+read-only check). <code>blowhorn profile auth --platform bluesky --profile &lt;name&gt; --from-chrome</code> makes that app password for you instead, from the
+bsky.app sign-in in the profile's mapped Chrome profile (see below).
+<code>blowhorn profile auth --platform youtube</code> runs the
 YouTube Data API consent in your default browser and stores the refresh token it
 returns, with your own OAuth client, and <code>--revoke</code> takes it back: revoked at
 Google, that profile's YouTube figures deleted and the token cleared
@@ -866,6 +873,44 @@ grants nothing.</p>
 <p>A profile you name that holds no credential for anything in scope stops
 the run with the reason naming it. <code>--profile all</code> skips such profiles
 quietly.</p>
+<h3 id="bluesky-from-your-chrome-sign-in---from-chrome">Bluesky from your Chrome sign-in (<code>--from-chrome</code>)</h3><p>Step by step: <a href="/docs/how-to/set-up/turn-on-bluesky/">Turn on Bluesky</a>. It needs no
+switch: a live run works as it stands (checked live on a test account,
+2026-12-04), and <code>--dry-run</code> checks everything and sends nothing.</p>
+<p><code>blowhorn profile auth --platform bluesky --profile &lt;name&gt; --from-chrome</code>
+makes the profile's Bluesky app password from the bsky.app sign-in in its
+mapped Chrome profile, so you never copy or paste one. It works for one
+named profile, and only when every check below passes; each failed check
+stops the run before anything is sent, with its own next step:</p>
+<ul>
+<li>the profile has a Chrome profile mapped on this computer;</li>
+<li>bsky.app is signed in there with your account's own password (a sign-in
+made with an app password cannot make another one);</li>
+<li>that sign-in has not ended (if it has, sign in to bsky.app again);</li>
+<li>it is the profile's Bluesky account: the stored <code>BLUESKY_HANDLE</code>, or the
+account recorded for the profile when no handle is stored;</li>
+<li>its access is still fresh. If not, open bsky.app once and run it again.</li>
+</ul>
+<p>Then Blowhorn lists the account's app passwords, makes one named
+<code>Blowhorn &lt;profile&gt;</code> (or <code>Blowhorn &lt;profile&gt; 2</code> and so on when that name is
+taken) with direct message access (it can read and send direct messages, not only post), signs in with it, reads your direct
+messages once to check they are reachable, and stores the handle and the
+new password in the profile's Bluesky credential. If the sign-in or that
+check fails, or your account does not save it, the new app password is
+deleted again and nothing is stored. Blowhorn never refreshes or ends your
+bsky.app sign-in, so you stay signed in there. Turning Bluesky off later does not
+delete the app password on Bluesky: remove it in bsky.app under Settings, Privacy and
+security, App passwords.</p>
+<p>If Blowhorn cannot tell which server holds your account, or cannot reach it, once those checks have
+passed, the outcome is <code>refused</code> (the row says <code>failed (refused)</code>), not <code>not_eligible</code>: nothing is
+sent with your sign-in, and the reason says to open bsky.app once and turn Bluesky on again, or paste
+an app password instead. <code>not_eligible</code> is only for the checks above.</p>
+<p><code>--dry-run</code> makes the same checks and sends nothing. With <code>--json</code>, standard
+output is one JSON document and nothing else: <code>ok</code>, <code>dry_run</code>, <code>rows</code> and
+<code>failed</code> as for every <code>profile auth</code>, plus <code>outcome</code> (<code>created</code>, <code>refused</code>, <code>created_not_read</code>,
+<code>not_eligible</code>, or <code>would_create</code> for a dry run), <code>handle</code>, and, when there
+is one, the app password's <code>name</code> and the <code>reason</code> nothing was kept. The
+password itself is never printed. A reason is always Blowhorn's own
+sentence; what Bluesky's server wrote goes only to the <code>--debug</code> log.</p>
 <h2 id="the-chrome-column">The Chrome column</h2><p>The Chrome column says which real Chrome profile a Blowhorn profile acts
 in on this computer. It is kept on this computer for your macOS user and
 the Blowhorn account and organization you are signed in to, keyed by the
@@ -887,7 +932,7 @@ what it may do.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 4, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/profiles.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -925,7 +970,11 @@ what it may do.</p>
     <li><a href="#identity-and-name">Identity and name</a></li>
     <li><a href="#creating-a-profile">Creating a profile</a></li>
     <li><a href="#reading-credentials-and-deleting">Reading, credentials and deleting</a></li>
-    <li><a href="#credential-loading">Credential Loading</a></li>
+    <li><a href="#credential-loading">Credential Loading</a>
+      <ul>
+        <li><a href="#bluesky-from-your-chrome-sign-in---from-chrome">Bluesky from your Chrome sign-in (<code>--from-chrome</code>)</a></li>
+      </ul>
+    </li>
     <li><a href="#the-chrome-column">The Chrome column</a></li>
     <li><a href="#related">Related</a></li>
   </ul>

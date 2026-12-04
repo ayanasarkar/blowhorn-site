@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a5db39c78bd9aebc212f7d3963aae38f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6b10d5fd127aa2c7ec9db4a8a6ac8048.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -285,6 +285,8 @@
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
+    <a href="/docs/how-to/set-up/turn-on-bluesky/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upturn-on-bluesky"><span class="">Turn on Bluesky</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
     <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-mcp-client-li">
@@ -562,7 +564,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
     <a href="/docs/reference/error-codes/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codes"><span class="">Error codes</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplatform-sessions-li">
-    <a href="/docs/reference/platform-sessions/" title="Platform sessions and Chrome mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
+    <a href="/docs/reference/platform-sessions/" title="Platform sessions in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-profile-mappings-li">
+    <a href="/docs/reference/chrome-profile-mappings/" title="Chrome profile mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome-profile-mappings"><span class="">Chrome profile mappings</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-packages-li">
     <a href="/docs/reference/support-packages/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport-packages"><span class="">Reviewed support packages</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesample-activities-li">
@@ -697,8 +701,11 @@ bundled browser.</p>
 both, the <code>cdp</code> attach driver is macOS only. The desktop app needs macOS 13 or
 newer.</p>
 <h2 id="what-it-reads-and-what-it-never-reads">What it reads, and what it never reads</h2><p><code>blowhorn chrome</code> reads two files under Chrome's data directory,
-<code>Local State</code> and <code>DevToolsActivePort</code>, and nothing else: never
-cookies, saved passwords, storage, or the keychain. It writes nothing
+<code>Local State</code> and <code>DevToolsActivePort</code>, and nothing else, with one
+exception: <code>blowhorn chrome discover</code> also reads bsky.app's stored
+sign-in (its <code>BSKY_STORAGE</code> entry) in memory, to report who is signed in
+(see <a href="#blowhorn-chrome-discover">its section</a>). It never reads cookies,
+saved passwords, any other storage, or the keychain. It writes nothing
 there and opens no browser, DevTools, or network connection. Whether
 Chrome is running is one bounded process lookup, scoped to that data
 directory: a Chrome on another tree (the attach-chrome Chrome, say) does
@@ -768,13 +775,16 @@ writes nothing there.</p>
 <h2 id="the-mapping">The mapping</h2><p>Each Blowhorn profile maps to one real Chrome profile on this computer,
 keyed by hostname. The mapping is never applied on another computer, since
 Chrome's directory names differ from one computer to the next.</p>
-<p>Each change to the mappings (<code>chrome map</code>, <code>chrome unmap</code>, a real <code>chrome confirm</code>) is also sent to your Blowhorn account, with the platforms each
-mapped Chrome profile is signed in to, and read back when you sign in: a
-computer whose mapping file is gone gets its own mappings again, and the newer
-of the file and your account's copy wins. Your other computers list what this
-one reported, read-only, in <code>blowhorn chrome suggest</code>. No cookie, token, path
-or Chrome profile email is sent. See
-<a href="/docs/reference/platform-sessions/">Platform sessions and Chrome mappings in your account</a>.</p>
+<p>Each change to the mappings (<code>chrome map</code>, <code>chrome unmap</code>, a real <code>chrome confirm</code>) sends this computer's whole list of mappings to your Blowhorn
+account: only the mappings you made, never a Chrome profile Blowhorn found
+but you did not map, and an empty list once you unmap the last one. The
+sign-ins each mapped Chrome profile holds follow it. A sign-in reads the list
+back: a computer whose mapping file is gone gets its own mappings again, and
+the newer of the file and your account's list wins. Your other computers list
+this one's mappings and sign-ins, read-only, in <code>blowhorn chrome suggest</code>. No
+cookie, token, path or Chrome profile email is sent. See
+<a href="/docs/reference/chrome-profile-mappings/">Chrome profile mappings in your account</a> and
+<a href="/docs/reference/platform-sessions/">Platform sessions in your account</a>.</p>
 <p>Mappings are kept separately for each Blowhorn account signed in on this
 computer, and within an account for each organization it belongs to, in a
 folder of that account's own that only you can open. Another account
@@ -1774,13 +1784,31 @@ News's session cookie is not read at all.</li>
 <code>expires_utc</code> <strong>timestamp</strong> of the session cookie, reported per
 platform as <code>session_expires_at</code> (ISO-8601 UTC, <code>null</code> when the
 cookie is a session cookie with no expiry, or when the platform has
-no session cookie in the allowlist - Bluesky and Hacker News).
+no session cookie in the allowlist - Hacker News, and Bluesky, whose
+expiry comes from its stored sign-in below).
 The timestamp is metadata, never a cookie value: GitHub's expiry
 comes from <code>user_session</code>, not from <code>dotcom_user</code>.</li>
+<li>Each profile's <code>Local Storage</code>: one entry only, the <code>BSKY_STORAGE</code>
+value bsky.app keeps there, because bsky.app keeps its sign-in in
+the browser's storage rather than in a cookie. From it discovery keeps
+the account bsky.app is signed in as (Bluesky's <code>username</code>), whether
+that sign-in is good (<code>signed_in</code>), when it ends
+(<code>session_expires_at</code>; a sign-in past that time counts as signed out,
+as bsky.app shows it), whether it was made with the account's own
+password or with an app password (<code>session_kind</code>), and the handles of
+any other Bluesky accounts signed in there (<code>other_handles</code>). The
+sign-in's tokens are in that entry: discovery reads them only as far
+as their expiry and scope, never prints, logs, stores or returns
+them, and puts no token in <code>--json</code>. The storage files are copied
+into memory and read there: Chrome's lock on them is never taken and
+nothing in the folder is written.</li>
 </ul>
-<p>No history, no LevelDB, no other profile file. A database Chrome has
-locked or that does not parse reads as &quot;not found&quot;, never as an error;
-a locked one is waited on for one second at most. Profiles are read a
+<p>No history, no other storage entry, no other profile file. A database
+Chrome has locked or that does not parse reads as &quot;not found&quot;, never as
+an error. A locked SQLite database is waited on for one second at
+most. The Local Storage files are never locked and never waited on:
+they are copied into memory, and if the storage changes while it is
+copied it is read once more, then reads as &quot;not found&quot;. Profiles are read a
 few at a time, so a computer with many Chrome profiles does not wait
 on each in turn.</p>
 <p>The text form prints one activity per profile: its identity, its mapping, and
@@ -1797,7 +1825,40 @@ Chrome profile, GitHub carries <code>token_saved</code> and Bluesky carries
 <code>app_password_saved</code>: whether that Blowhorn profile already stores what
 a run needs there (a token; a handle with its app password) for the
 account Chrome shows, the same handle or login in any case. Neither
-secret is ever included. The document's <code>mappings</code> lists every mapping on this computer, each with
+secret is ever included. Bluesky's cell always carries <code>session_kind</code>
+and <code>other_handles</code>:</p>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><code>session_kind</code></th>
+      <th scope="col">Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>full</code></td>
+      <td>bsky.app is signed in with the account's own password.</td>
+    </tr>
+    <tr>
+      <td><code>app_password</code></td>
+      <td>bsky.app is signed in with an app password.</td>
+    </tr>
+    <tr>
+      <td><code>unknown</code></td>
+      <td>bsky.app's stored sign-in could not be read, or its account is deactivated, suspended or taken down; <code>signed_in</code> is then <code>false</code>.</td>
+    </tr>
+    <tr>
+      <td><code>null</code></td>
+      <td>No Bluesky account is signed in to bsky.app in this Chrome profile, or its sign-in has expired; <code>signed_in</code> is then <code>false</code>, and for an expired sign-in <code>session_expires_at</code> says when it ended.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p><code>other_handles</code> lists the other Bluesky accounts bsky.app holds signed
+in there, besides the one in <code>username</code>; it is reported only, and
+nothing is done with them. The document's <code>mappings</code> lists every mapping on this computer, each with
 its <code>profile</code>, <code>directory</code>, <code>platforms</code>, <code>identity</code> and <code>detail</code> (the
 sentence a run through it would be refused with, or <code>null</code>), including
 one whose Chrome profile is gone (<code>identity</code> <code>missing</code>): <code>profiles</code>
@@ -2029,7 +2090,7 @@ can run side by side. See <a href="/docs/explanation/youre-in-control/">You're i
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 3, 2026
+  Last modified December 4, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

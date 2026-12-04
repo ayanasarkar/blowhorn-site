@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a5db39c78bd9aebc212f7d3963aae38f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6b10d5fd127aa2c7ec9db4a8a6ac8048.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -285,6 +285,8 @@
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
+    <a href="/docs/how-to/set-up/turn-on-bluesky/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upturn-on-bluesky"><span class="">Turn on Bluesky</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-google-drive-li">
     <a href="/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upconnect-mcp-client-li">
@@ -562,7 +564,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
     <a href="/docs/reference/error-codes/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codes"><span class="">Error codes</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplatform-sessions-li">
-    <a href="/docs/reference/platform-sessions/" title="Platform sessions and Chrome mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
+    <a href="/docs/reference/platform-sessions/" title="Platform sessions in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-profile-mappings-li">
+    <a href="/docs/reference/chrome-profile-mappings/" title="Chrome profile mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome-profile-mappings"><span class="">Chrome profile mappings</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-packages-li">
     <a href="/docs/reference/support-packages/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport-packages"><span class="">Reviewed support packages</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesample-activities-li">
@@ -683,7 +687,13 @@ and your browser sessions.
 Browser sessions, meaning the cookies your browser keeps for LinkedIn, X,
 Reddit and Hacker News, live in your Chrome profiles, where you made
 them; Blowhorn reads them there and copies none of them elsewhere, with
-one exception: a Slack workspace session you capture is kept in your account, below. Every
+one exception: a Slack workspace session you capture is kept in your account, below.
+bsky.app keeps its sign-in in Chrome's storage instead of a cookie. When
+Blowhorn looks for your accounts in a Chrome profile, it reads that one
+stored sign-in in memory and keeps only who is signed in, whether the
+sign-in is good, when it ends, and whether it was made with your own
+password or an app password. The sign-in's tokens are never written,
+logged, shown, or sent to your account. Every
 password, token and app password a run signs in with is a credential in
 your account, never a file on your computer. Every action
 Blowhorn takes runs on one of your computers; Blowhorn never signs in or
@@ -700,7 +710,11 @@ the same queue, and the computers coordinate through it, so the same post
 isn't sent from two of them, and your analytics cover every computer. Your account holds platform credentials too: GitHub tokens, Hacker News
 passwords, and Slack tokens and captured sessions. For profiles set up
 before October 2026, it also holds the LinkedIn, X, Reddit and Bluesky
-passwords copied in when those profiles moved to your account. It records
+passwords copied in when those profiles moved to your account. A Bluesky app password
+that Blowhorn makes for you can read and send direct messages as well as post; it is kept
+only in the profile's Bluesky credential, and turning Bluesky off does not delete it on
+Bluesky (delete it in bsky.app, Settings, Privacy and security, App passwords). To make it,
+Blowhorn reads your bsky.app sign-in in memory for a moment and never keeps it. It records
 which Google Chrome profile each Blowhorn profile uses on each computer: the computer's
 name, the Chrome profile's folder and display name, and the Google
 account signed in to that Chrome profile. A computer that isn't signed in to your account runs nothing.</p>
@@ -789,7 +803,7 @@ every computer you use Blowhorn on follows it. To change it, see
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 25, 2026
+  Last modified December 4, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/explanation/your-data.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
