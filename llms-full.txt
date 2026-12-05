@@ -66,7 +66,7 @@ Blowhorn is built so AI agents can run your marketing as safely as you can. Ever
 title: "blowhorn-axi"
 url: https://blowhorn.ai/ai/blowhorn-axi/index.md
 date: "2026-10-13"
-description: blowhorn-axi lets AI agents use Blowhorn. Compact answers built for agents, rehearsal before every action and clear next steps when something goes wrong. Runs on your computer with Node 18 or later.
+description: blowhorn-axi lets AI agents use Blowhorn. Compact answers built for agents, rehearsal before every action and clear next steps when something goes wrong. Runs on your computer with Node 20 or later.
 --------------------------------------------------------------------------------
 
 
@@ -25913,9 +25913,9 @@ The risk gate reads run history newest first inside a bounded window. This histo
 --------------------------------------------------------------------------------
 title: "Download"
 url: https://blowhorn.ai/download/index.md
-description: Download Blowhorn for Mac, add the Blowhorn extension to Google Chrome, and set up the Blowhorn command. One macOS disk image for Apple silicon and Intel.
+description: Download Blowhorn for Mac, add its Google Chrome extension, and set up the Blowhorn CLI and blowhorn-axi. One macOS disk image for Apple silicon and Intel.
 --------------------------------------------------------------------------------
-Download Blowhorn for Mac, add the Blowhorn extension to Google Chrome, and set up the Blowhorn command. One macOS disk image for Apple silicon and Intel.
+Download Blowhorn for Mac, add its Google Chrome extension, and set up the Blowhorn CLI and blowhorn-axi. One macOS disk image for Apple silicon and Intel.
 
 --------------------------------------------------------------------------------
 title: "Open Blowhorn"
