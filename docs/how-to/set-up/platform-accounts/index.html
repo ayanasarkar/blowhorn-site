@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6b10d5fd127aa2c7ec9db4a8a6ac8048.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.754ba44c68f3f76f768046e129ace73f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -686,25 +686,32 @@ channel's address and, for analytics and the Data API, your own OAuth consent.</
 <p>Do the mapping first
 (<a href="/docs/how-to/set-up/map-chrome-profiles/">Map Blowhorn profiles to Chrome profiles</a>):
 every browser sign-in below opens in the profile's mapped Chrome.</p>
-<h2 id="blowhorn-checks-who-is-signed-in-before-it-acts">Blowhorn checks who is signed in before it acts</h2><p>Before a profile's activity does anything on LinkedIn, X, Reddit, GitHub or
-Bluesky, Blowhorn checks that the account signed in (or the token or app
+<h2 id="blowhorn-checks-who-is-signed-in-before-it-acts">Blowhorn checks who is signed in before it acts</h2><p>Before a profile's activity does anything on LinkedIn, X, Reddit, Hacker News,
+GitHub or Bluesky, Blowhorn checks that the account signed in (or the token or app
 password) is the account your Blowhorn profile records for that platform. If
 it is someone else, Blowhorn stops and sends nothing. The run's result says
 which account is signed in and which account the profile records. Once
 Blowhorn has stored the platform's own user id for that account (in the
 connection's metadata, beside the account page), a renamed handle still
-counts as the same account.</p>
-<p>It also stops when it cannot tell who is signed in (nobody is signed in, or
-the page names no single account), and when the profile records no account
-for the platform yet. To fix each:</p>
+counts as the same account.
+A Hacker News account page is <code>https://news.ycombinator.com/user?id=&lt;name&gt;</code>:
+the account is the <code>id</code>.</p>
+<p>When nobody is signed in on LinkedIn, X, Reddit or Hacker News, Blowhorn
+signs in first, the way that platform's activities always have (with the
+login the profile stores, or by waiting for you when the run is not
+headless), and then makes the same check on whoever is signed in. It never
+acts before that check passes.</p>
+<p>It also stops when it cannot tell who is signed in (the sign-in did not
+take, a challenge is in the way, or the page names no single account), and
+when the profile records no account for the platform yet. To fix each:</p>
 <ul>
 <li><strong>A different account is signed in.</strong> Sign that Chrome profile in as the
 account your Blowhorn profile records. If the profile should now act as the
 new account, unmap the old one with
 <code>blowhorn profile accounts &lt;profile&gt; --unmap &lt;id&gt;</code>, sign in as the new
 account, and run <code>blowhorn profile status --check-sessions</code>, which records it.</li>
-<li><strong>Nobody is signed in.</strong> Sign in by hand in the profile's mapped Chrome
-profile (below), then run the activity again.</li>
+<li><strong>Nobody was signed in, and the sign-in did not take.</strong> Sign in by hand in
+the profile's mapped Chrome profile (below), then run the activity again.</li>
 <li><strong>No account is recorded.</strong> Run <code>blowhorn profile status --check-sessions</code>
 while signed in, which records the account name where none is stored. It
 never replaces an account that is already recorded. The first successful
@@ -1178,7 +1185,7 @@ permission.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 4, 2026
+  Last modified December 5, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/platform-accounts.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

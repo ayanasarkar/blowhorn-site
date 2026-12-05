@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6b10d5fd127aa2c7ec9db4a8a6ac8048.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.754ba44c68f3f76f768046e129ace73f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -1771,7 +1771,12 @@ It reads only this allowlist, and nothing else in Chrome's directory:</p>
 <ul>
 <li><code>Local State</code> and each profile's <code>Preferences</code>: the profile's
 directory, display name and Google account identity fields (<code>name</code>,
-<code>user_name</code>, <code>gaia_name</code>) - no other <code>account_info</code> field.</li>
+<code>user_name</code>, <code>gaia_name</code>) - no other <code>account_info</code> field. From
+<code>Local State</code> alone it also reads which avatar Chrome shows
+(<code>use_gaia_picture</code>, <code>is_using_default_avatar</code>,
+<code>gaia_picture_file_name</code>) and the address Chrome downloaded the
+Google account photo from (<code>last_downloaded_gaia_picture_url_with_size</code>);
+it never opens the photo file itself.</li>
 <li>Each profile's <code>Login Data</code> (read-only): the saved-login <strong>username</strong>
 for an allowlist of hosts only - LinkedIn, X, Reddit, Hacker News,
 GitHub, Bluesky and Slack. Never the password column, never form data.</li>
@@ -1820,7 +1825,12 @@ only), <code>several</code> (with the candidates), <code>none</code> (with the r
 sentence) or <code>no-email</code> - plus <code>proposed_slug</code> and <code>slug_state</code> (<code>free</code>,
 <code>own</code>, <code>taken</code>, <code>invalid</code>) for the profile a confirm would create,
 and <code>mapped_to</code> and <code>mapped_platforms</code>, the profile the Chrome profile
-is mapped to and the platforms that mapping is chosen for. On a mapped
+is mapped to and the platforms that mapping is chosen for. When Chrome
+shows the Google account photo as the profile's avatar, the profile
+carries <code>avatar_url</code>, that photo's <code>https</code> address on
+<code>googleusercontent.com</code> (any other address is dropped); a profile that
+shows one of Chrome's own pictures, or has no photo, has no
+<code>avatar_url</code>, and the desktop shows its initial instead. On a mapped
 Chrome profile, GitHub carries <code>token_saved</code> and Bluesky carries
 <code>app_password_saved</code>: whether that Blowhorn profile already stores what
 a run needs there (a token; a handle with its app password) for the
@@ -2090,7 +2100,7 @@ can run side by side. See <a href="/docs/explanation/youre-in-control/">You're i
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 4, 2026
+  Last modified December 5, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
