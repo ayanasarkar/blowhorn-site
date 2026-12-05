@@ -79,6 +79,28 @@ description: The Blowhorn MCP server lets your AI assistant inspect your posts, 
 
 
 --------------------------------------------------------------------------------
+title: "Support"
+url: https://blowhorn.ai/support/index.md
+description: Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference, the tutorials and the videos.
+--------------------------------------------------------------------------------
+Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference, the tutorials and the videos.
+
+--------------------------------------------------------------------------------
+title: "Thanks"
+url: https://blowhorn.ai/support/thanks/index.md
+description: Your support message reached the Blowhorn team.
+--------------------------------------------------------------------------------
+
+Thanks for getting in touch. If you left an email and asked for a response,
+the team can follow up there. Anonymous messages cannot receive a reply.
+
+If you reported a problem, the
+[troubleshooting index](/docs/how-to/troubleshoot/troubleshooting/) and
+[Messages and exit codes](/docs/reference/messages/) may help while the team
+looks into it.
+
+
+--------------------------------------------------------------------------------
 title: "The Field Manual"
 url: https://blowhorn.ai/field-manual/index.md
 description: What LinkedIn, X, Reddit and other social feeds reward and penalize, in plain language, with a source for every claim. Hard-won lessons from Major Blowhorn so you can claim victory.
@@ -584,28 +606,6 @@ blowhorn config set defaults.pace slow      # human typing, longer random pauses
 4. Treat a drop in reach after an amplify as a warning. Pause that platform and tell the human.
 
 Risk Profile presets set these dials together ([You're in control](/docs/explanation/youre-in-control/), [Configuration](/docs/reference/configuration/#risk-profile-presets)).
-
-
---------------------------------------------------------------------------------
-title: "Support"
-url: https://blowhorn.ai/support/index.md
-description: Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference and the videos.
---------------------------------------------------------------------------------
-Contact the Blowhorn team, or start with the docs, the troubleshooting guides, the error message reference and the videos.
-
---------------------------------------------------------------------------------
-title: "Thanks"
-url: https://blowhorn.ai/support/thanks/index.md
-description: Your support message reached the Blowhorn team.
---------------------------------------------------------------------------------
-
-Thanks for getting in touch. If you left an email and asked for a response,
-the team can follow up there. Anonymous messages cannot receive a reply.
-
-If you reported a problem, the
-[troubleshooting index](/docs/how-to/troubleshoot/troubleshooting/) and
-[Messages and exit codes](/docs/reference/messages/) may help while the team
-looks into it.
 
 
 --------------------------------------------------------------------------------

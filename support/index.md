@@ -25,3 +25,4 @@ Simple feedback without a package goes through https://blowhorn.ai/support/; the
 - **[Troubleshooting](/docs/how-to/troubleshoot/troubleshooting/)** - Something broken? Start here, symptom first, and follow the guide that matches.
 - **[Messages and exit codes](/docs/reference/messages/)** - Look up a sentence a run printed and see what to do about it.
 - **[Videos](/resources/videos/)** - Short films and walkthroughs on what Blowhorn does and how to get the most from it.
+- **[Tutorials](/docs/tutorials/)** - Short lessons that walk you through Blowhorn end to end.
