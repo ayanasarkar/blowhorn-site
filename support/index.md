@@ -2,8 +2,6 @@
 
 > Questions, ideas and feedback are welcome. Send a quick note anonymously, or leave your email for a response.
 
-## Send us a message
-
 Use the HTML form to send feedback anonymously, or choose a response and leave your email. Name is optional. You can also email **support@blowhorn.ai**. Include
 the exit code and the first words of the error; leave out credentials,
 session files and anything from your Google Chrome profile directories. A
