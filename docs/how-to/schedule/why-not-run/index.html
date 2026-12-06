@@ -40,7 +40,7 @@
     <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.fe6b2440c5276c69fa4cf6b109b248932e6d463ffba0c893b1c3b3d4223eeae7.css" as="style" integrity="sha256-/mskQMUnbGn6TPaxCbJIky5tRj/7oMiTscOz1CI&#43;6uc=" crossorigin="anonymous">
 <link href="/scss/main.min.fe6b2440c5276c69fa4cf6b109b248932e6d463ffba0c893b1c3b3d4223eeae7.css" rel="stylesheet" integrity="sha256-/mskQMUnbGn6TPaxCbJIky5tRj/7oMiTscOz1CI&#43;6uc=" crossorigin="anonymous">
 
-<link rel="stylesheet" href="/css/site.min.6b7688fadfa5242c5e91009ebd5e1cd98ae067cc1e3eddc3d4c2becce42436ae.css">
+<link rel="stylesheet" href="/css/site.min.e09018c49ebc906852adc1359b845c66677513c0fbe6620b5bbb1fd0251d8171.css">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -678,7 +678,26 @@
   <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/docs/">Docs</a></li><li class="breadcrumb-item"><a href="/docs/how-to/">How-to guides</a></li><li class="breadcrumb-item"><a href="/docs/how-to/schedule/">Schedule</a></li>
   </ol>
 </nav><div class="prose docs-page">
+  <div class="docs-page-header">
   <h1 class="h1">Find out why a job did not run</h1>
+  <div class="docs-page-actions">
+    <button
+      type="button"
+      class="docs-copy-md"
+      data-copy-markdown
+      data-md-title="Find out why a job did not run"
+      data-md-url="https://blowhorn.ai/docs/how-to/schedule/why-not-run/"
+      data-llms-url="https://blowhorn.ai/llms.txt"
+      aria-label="Copy this page as Markdown"
+    >
+      <svg class="docs-copy-md-icon docs-copy-md-icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      <svg class="docs-copy-md-icon docs-copy-md-icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <span data-copy-markdown-label>Copy as Markdown</span>
+    </button>
+    <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
+    <script type="application/json" data-copy-markdown-source>"\n\nOne command names the reason an activity has or has not run on this computer, in the\norder the scheduler itself decides it, and ends in one plain sentence:\n\n```bash\nblowhorn schedule why 7\n```\n\n```text\nactivity 7 · post · your-profile · linkedin\n\n  enabled        yes\n  valid          yes\n  paused         no - activity not held, studio not paused, all-machines not paused\n  due            yes - next_run_at 2026-08-31 06:00:00, 14 min ago\n  claimed        yes - laptop:9912 since 2026-08-31 06:02:10, lease expires 2026-08-31 06:32:10\n  this machine   studio · store reachable · last pass 2026-08-31 06:14:02 (2 min ago)\n  last run       2026-08-30 06:03:11 on laptop · ok · 12 attempted, 12 confirmed\n\nstudio did not run activity 7 because laptop:9912 claimed it at 2026-08-31 06:02:10 and still holds the lease (expires 2026-08-31 06:32:10).\n```\n\nRead it top to bottom: enabled, valid, paused (naming the scope and how to lift\nit), due, claimed, this computer, last run. The closing sentence is the answer;\nquote it in a bug report with `--json` for the same answer scripts can read.\n\n## What the common answers mean\n\n- **Paused.** The scope is named: the activity, this computer, or all computers. Lift\n  it with `blowhorn schedule resume`, with `--all` or `--activity 7` to match.\n- **Claimed by another computer.** A claim is a lease, not a lock: the holder\n  renews it while the job runs, and a dead computer stops\n  renewing, so its activities return to the pool when the lease lapses. `schedule\n  list` names every holder in its Locked By column; your own claims read\n  `(this machine)`. Another macOS user's claims on the same Mac do not: they\n  share the computer's name, not your install.\n- **Not due.** `Next Run At` has not passed yet. The service wakes for it when it\n  comes; `schedule status` says whether the service is still passing over the\n  schedule on this computer.\n- **Gave up.** The last run used the activity's final retry, so it is `failed`\n  with no next time. For a repeating activity the whole series has stopped -\n  deliberately: repeated failures usually mean a broken sign-in or a platform\n  checkpoint, and retrying on the recurrence risks the account. Give the\n  activity a new time to restart it (the series, if it repeats) with a fresh\n  set of retries.\n- **Invalid.** `blowhorn schedule validate` names what the activity breaks.\n- **Out of date.** `schedule status` names the cause `app_outdated`: the\n  server's minimum app version is newer than this build, so the pass\n  claims nothing and every activity stays due. Update Blowhorn\n  ([Update Blowhorn](/docs/how-to/manage/update-blowhorn/)) and the next pass\n  claims again; nothing is lost, because due activities are not\n  consumed by a pass that refuses to claim.\n\nThe command is read-only: it claims nothing, runs nothing and changes nothing,\nso it is safe against an activity that is mid-flight.\n\n## Related\n\n- [Schedule a job](/docs/how-to/schedule/schedule-a-job/) - create activities and run passes by hand\n- [Pause and resume posting](/docs/how-to/schedule/pause/) - lift the scope that holds the activity\n- [Review what ran](/docs/how-to/measure/review-runs/) - the ledger behind \"last run\"\n- [Troubleshooting](/docs/how-to/troubleshoot/troubleshooting/) - start from a symptom instead\n"</script>
+  </div>
+</div>
 <p class="body-lg docs-lead">Ask Blowhorn why one scheduled activity ran or not, in one read-only command.</p>
 <p>One command names the reason an activity has or has not run on this computer, in the
 order the scheduler itself decides it, and ends in one plain sentence:</p>
@@ -873,7 +892,7 @@ so it is safe against an activity that is mid-flight.</p>
     </section>
 
 
-<script src="/js/docs.min.bc1bdf320e5ba846f3f90a3536d0bcfca1918fef64149a409c26d0c28ca65fb6.js" integrity="sha256-vBvfMg5bqEbz&#43;Qo1NtC8/KGRj&#43;9kFJpAnCbQwoymX7Y=" crossorigin="anonymous" defer></script>
+<script src="/js/docs.min.0d8b5fb3ff10875eb6c278c53768159d30e0034e1fe48f2af4ea44f44078fbd2.js" integrity="sha256-DYtfs/8Qh162wnjFN2gVnTDgA04f5I8q9OpE9EB4&#43;9I=" crossorigin="anonymous" defer></script>
 
 
     <script type="application/json" id="docs-events">{"$schema":"../schemas/docs_events.schema.json","attribution_params":["first_source","first_medium","first_campaign","first_content","first_term","first_referrer_host","landing_guide","landing_page"],"clients":{"chatgpt":"ChatGPT","claude-code":"Claude Code","claude-desktop":"Claude Desktop","cline":"Cline","cursor":"Cursor","gemini-cli":"Gemini CLI","goose":"Goose","openai-codex-cli":"OpenAI Codex CLI","vs-code":"VS Code with GitHub Copilot","vs-code-with-github-copilot":"VS Code with GitHub Copilot","windsurf-devin-desktop":"Windsurf (Devin Desktop)","zed":"Zed"},"consent_event":"blowhorn:consent","consent_key":"blowhorn-consent","default_client":"general","events":{"docs_guide_view":{"description":"A tracked guide was viewed after consent: once per page load.","params":["page_path","guide","client"]},"docs_outbound_click":{"description":"A link to npm, an MCP registry or a Blowhorn download was followed.","params":["page_path","client","link_kind","link_url"]},"docs_snippet_copy":{"description":"The copy button on a code card was pressed. Never carries the copied text.","params":["page_path","client","snippet_kind","snippet_title"]}},"internal_hosts":["blowhorn.ai","www.blowhorn.ai"],"outbound":[{"hosts":["npmjs.com","www.npmjs.com","registry.npmjs.org"],"kind":"npm"},{"hosts":["registry.modelcontextprotocol.io"],"kind":"registry"},{"hosts":["github.com"],"kind":"registry","paths":["^/mcp(/|$)"]},{"hosts":["github.com"],"kind":"download","paths":["^/blowhorn-ai/[^/]+/releases(/|$)"]},{"hosts":["blowhorn.ai","www.blowhorn.ai"],"kind":"download","paths":["^/download/"]}],"pages":["/docs/how-to/set-up/connect-mcp-client/","/docs/reference/mcp-server/","/docs/reference/python-client/","/docs/tutorials/first-mcp-connection/","/docs/explanation/mcp-and-safety/","/ai/mcp/"],"snippet_kinds":{"bash":"shell","console":"shell","json":"json","sh":"shell","shell":"shell","text":"text","toml":"toml","yaml":"yaml","yml":"yaml","zsh":"shell"},"storage_key":"blowhorn-docs-attribution","utm_params":["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]}</script>

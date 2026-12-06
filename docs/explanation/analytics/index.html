@@ -40,7 +40,7 @@
     <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.fe6b2440c5276c69fa4cf6b109b248932e6d463ffba0c893b1c3b3d4223eeae7.css" as="style" integrity="sha256-/mskQMUnbGn6TPaxCbJIky5tRj/7oMiTscOz1CI&#43;6uc=" crossorigin="anonymous">
 <link href="/scss/main.min.fe6b2440c5276c69fa4cf6b109b248932e6d463ffba0c893b1c3b3d4223eeae7.css" rel="stylesheet" integrity="sha256-/mskQMUnbGn6TPaxCbJIky5tRj/7oMiTscOz1CI&#43;6uc=" crossorigin="anonymous">
 
-<link rel="stylesheet" href="/css/site.min.6b7688fadfa5242c5e91009ebd5e1cd98ae067cc1e3eddc3d4c2becce42436ae.css">
+<link rel="stylesheet" href="/css/site.min.e09018c49ebc906852adc1359b845c66677513c0fbe6620b5bbb1fd0251d8171.css">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -678,7 +678,26 @@
   <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/docs/">Docs</a></li><li class="breadcrumb-item"><a href="/docs/explanation/">Explanation</a></li>
   </ol>
 </nav><div class="prose docs-page">
+  <div class="docs-page-header">
   <h1 class="h1">What the analytics numbers mean</h1>
+  <div class="docs-page-actions">
+    <button
+      type="button"
+      class="docs-copy-md"
+      data-copy-markdown
+      data-md-title="What the analytics numbers mean"
+      data-md-url="https://blowhorn.ai/docs/explanation/analytics/"
+      data-llms-url="https://blowhorn.ai/llms.txt"
+      aria-label="Copy this page as Markdown"
+    >
+      <svg class="docs-copy-md-icon docs-copy-md-icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      <svg class="docs-copy-md-icon docs-copy-md-icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <span data-copy-markdown-label>Copy as Markdown</span>
+    </button>
+    <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
+    <script type="application/json" data-copy-markdown-source>"\nAnalytics counts what the platforms showed, not what Blowhorn hoped.\nEvery number is either measured, read off the platform during\ncollection, or trended, appended to the profile's history so growth\nreads across runs. Nothing is estimated and no reach is promised.\n\nLinkedIn tiles count the page: total followers, new followers over 30\ndays, impressions, and reactions, each read from the page's own\nanalytics export during collection. LinkedIn collects for one profile\nat a time; a run asked for all profiles says so and collects none for\nLinkedIn. X and Bluesky append one follower and following trend activity\neach per run instead of tiles: two counts and a timestamp, growing the\nCSV history the report reads.\n\n`blowhorn analytics` collects into `data/analytics/` in the engine's folder\n(`~/Library/Application Support/Blowhorn/home` for the app, or a contributor's\ncheckout) and records the readings beside the exports, so a later\ncollection reads as change, not as a fresh claim. The exports also land\nin the store on import - the daily series as well as the summary\nreadings - and `blowhorn report` builds `analytics_report.html` from\nthose stored rows. When the store has no LinkedIn page metrics, the report\nsays so and still writes the rest. Stale figures give a stale report, and\nit says which exports its figures came from. The analytics\nscreen states each number's freshness in its header for the same\nreason: a count without a date is decoration.\n\nA dry run prints the tile shapes with no values, proving the shape of\nthe read without touching a platform. Bluesky page-style tiles do not\nexist: Bluesky gives the trend activity, and asking the tiles for more\nwould be inventing numbers the platform never showed.\n\nAn activity's result keeps the same line. Its delivery is measured: the\nrecorded promotion stamp and link, and the run that ended just after the\nstamp, which names the computer and Chrome profile. Its reception is\nmeasured too, read from the \"All posts\" sheet of the page's content export\nand dated by that export. A post the export lists but no content activity links\nto is kept and marked unmatched rather than dropped. The comparison to the\npage median and the follower change around the activity are derived, and\nlabelled so: the follower change is the readings before and a week after,\nwhich shows correlation, not cause. Where nothing was collected, the result\nsays so and why, instead of showing a zero.\n\n## Related\n\n- [Collect and read your analytics](/docs/how-to/measure/analytics/) - collect now, read the report.\n- [The Blowhorn app, screen by screen](/docs/reference/use-the-desktop-app/) - the Performance screen.\n- [Platforms](/docs/reference/platforms/) - which platforms collect what.\n- [Preview and publish queued posts](/docs/how-to/publish/post-content/) - dry runs print shapes too.\n"</script>
+  </div>
+</div>
 <p class="body-lg docs-lead">Measured versus trended counts, what each tile counts, and how fresh the numbers are.</p>
 <p>Analytics counts what the platforms showed, not what Blowhorn hoped.
 Every number is either measured, read off the platform during
@@ -845,7 +864,7 @@ says so and why, instead of showing a zero.</p>
     </section>
 
 
-<script src="/js/docs.min.bc1bdf320e5ba846f3f90a3536d0bcfca1918fef64149a409c26d0c28ca65fb6.js" integrity="sha256-vBvfMg5bqEbz&#43;Qo1NtC8/KGRj&#43;9kFJpAnCbQwoymX7Y=" crossorigin="anonymous" defer></script>
+<script src="/js/docs.min.0d8b5fb3ff10875eb6c278c53768159d30e0034e1fe48f2af4ea44f44078fbd2.js" integrity="sha256-DYtfs/8Qh162wnjFN2gVnTDgA04f5I8q9OpE9EB4&#43;9I=" crossorigin="anonymous" defer></script>
 
 
     <script type="application/json" id="docs-events">{"$schema":"../schemas/docs_events.schema.json","attribution_params":["first_source","first_medium","first_campaign","first_content","first_term","first_referrer_host","landing_guide","landing_page"],"clients":{"chatgpt":"ChatGPT","claude-code":"Claude Code","claude-desktop":"Claude Desktop","cline":"Cline","cursor":"Cursor","gemini-cli":"Gemini CLI","goose":"Goose","openai-codex-cli":"OpenAI Codex CLI","vs-code":"VS Code with GitHub Copilot","vs-code-with-github-copilot":"VS Code with GitHub Copilot","windsurf-devin-desktop":"Windsurf (Devin Desktop)","zed":"Zed"},"consent_event":"blowhorn:consent","consent_key":"blowhorn-consent","default_client":"general","events":{"docs_guide_view":{"description":"A tracked guide was viewed after consent: once per page load.","params":["page_path","guide","client"]},"docs_outbound_click":{"description":"A link to npm, an MCP registry or a Blowhorn download was followed.","params":["page_path","client","link_kind","link_url"]},"docs_snippet_copy":{"description":"The copy button on a code card was pressed. Never carries the copied text.","params":["page_path","client","snippet_kind","snippet_title"]}},"internal_hosts":["blowhorn.ai","www.blowhorn.ai"],"outbound":[{"hosts":["npmjs.com","www.npmjs.com","registry.npmjs.org"],"kind":"npm"},{"hosts":["registry.modelcontextprotocol.io"],"kind":"registry"},{"hosts":["github.com"],"kind":"registry","paths":["^/mcp(/|$)"]},{"hosts":["github.com"],"kind":"download","paths":["^/blowhorn-ai/[^/]+/releases(/|$)"]},{"hosts":["blowhorn.ai","www.blowhorn.ai"],"kind":"download","paths":["^/download/"]}],"pages":["/docs/how-to/set-up/connect-mcp-client/","/docs/reference/mcp-server/","/docs/reference/python-client/","/docs/tutorials/first-mcp-connection/","/docs/explanation/mcp-and-safety/","/ai/mcp/"],"snippet_kinds":{"bash":"shell","console":"shell","json":"json","sh":"shell","shell":"shell","text":"text","toml":"toml","yaml":"yaml","yml":"yaml","zsh":"shell"},"storage_key":"blowhorn-docs-attribution","utm_params":["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]}</script>
