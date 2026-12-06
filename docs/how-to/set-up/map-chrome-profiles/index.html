@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d43f65fde89254c89434323544db3ce3.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.eaeb8b77b174d92f51f4e6e1ecbc6ccd.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -629,6 +629,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1025/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1025"><span class="">blowhorn-engine-1025</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1026-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -775,10 +777,12 @@ checked; if Bluesky or GitHub can't be reached, choose <strong>Check again</stro
 later, or turn that account off and add it from Profiles afterwards.
 If you are signed in to bsky.app in that Chrome profile with the account's
 own password, turning Bluesky on in Profiles makes the app password for you,
-with no pasting. Any other case opens the panel with one line saying why. In setup, a pasted app password is not checked for direct message access (the
-Check here only confirms Bluesky accepts it). Profiles does check it, and
-refuses one made without &quot;Allow access to your direct messages&quot; turned on;
-Bluesky's page calls it that when you add one.
+with no pasting. Any other case opens the panel with one line saying why. In
+setup and in Profiles, Check refuses an app password made without &quot;Allow
+access to your direct messages&quot; turned on, even though Bluesky accepts it;
+Bluesky's page calls it that when you add one. An app password you made
+before Blowhorn needed direct messages is often one of these: make a new one
+with the option on and paste that.
 <strong>Cancel</strong> closes the row without changing a token or app password already
 saved. In Profiles, the same Check runs before a token or app password is
 saved, and one the profile already has for the same account counts with
@@ -1077,7 +1081,7 @@ lets a profile post nowhere.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 5, 2026
+  Last modified December 6, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/map-chrome-profiles.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -299,6 +299,7 @@
 - [blowhorn-engine-1024](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1024/index.md): Which computers are paused could not be read. Error blowhorn-engine-1024 (ErrDutyReadFailed): causes and remediations.
 - [blowhorn-engine-1025](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1025/index.md): The run-history ledger could not be read. Error blowhorn-engine-1025 (ErrRunHistoryUnreadable): causes and remediations.
 - [blowhorn-engine-1026](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1026/index.md): Run history is longer than the window Blowhorn reads, so the oldest runs were not read. Error blowhorn-engine-1026 (ErrRunHistoryTruncated): causes and remediations.
+- [blowhorn-engine-1027](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1027/index.md): This Bluesky app password can't reach direct messages. Error blowhorn-engine-1027 (ErrCredentialNoDirectMessages): causes and remediations.
 
 ## Open Blowhorn
 - [Open Blowhorn](https://blowhorn.ai/open/index.md): Opens the Blowhorn desktop app.

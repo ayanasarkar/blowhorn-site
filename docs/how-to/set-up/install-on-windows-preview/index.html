@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d43f65fde89254c89434323544db3ce3.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.eaeb8b77b174d92f51f4e6e1ecbc6ccd.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -629,6 +629,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1025/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1025"><span class="">blowhorn-engine-1025</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1026-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -684,11 +686,13 @@ you want the full app today, use a Mac (<a href="/docs/how-to/set-up/install-the
 <h2 id="install">Install</h2><p>Requires 64-bit Windows 10 or 11 and Google Chrome 142 or newer.</p>
 <ol>
 <li>
-<p>Download the installer (<code>Blowhorn-&lt;version&gt;-x64-setup.exe</code>) and its
-<code>.sha256</code> file from the latest <strong>Blowhorn for Windows (preview)</strong> release
-on the
+<p>Download the installer (<code>Blowhorn-&lt;version&gt;-x64-setup.exe</code>) from the
+Windows card on the <a href="https://blowhorn.ai/download/">download page</a>, which
+also links its <code>.sha256</code> file. Both are on the latest Blowhorn release on
+the
 <a href="https://github.com/blowhorn-ai/blowhorn-site/releases">blowhorn-site releases</a>
-page.</p>
+page too, next to the Mac disk image. (Up to version 3.0.4, each installer
+was a separate <strong>Blowhorn for Windows (preview)</strong> release there.)</p>
 </li>
 <li>
 <p>To check the download first, in PowerShell, in the folder you saved them
@@ -719,38 +723,122 @@ your PC&quot;, because the preview is signed with our own preview certificate
 <p>Open <strong>Blowhorn</strong> from the Start menu.</p>
 </li>
 </ol>
+<p>The app is installed in <code>%LOCALAPPDATA%\Programs\blowhorn-desktop</code> (for
+example <code>C:\Users\me\AppData\Local\Programs\blowhorn-desktop</code>).</p>
 <p>The release also carries <code>Blowhorn-Preview.cer</code>, the public half of the
 preview certificate, if you want to compare its fingerprint with the one in
 the release notes. You do not need to import it to install.</p>
+<h2 id="run-the-blowhorn-command">Run the <code>blowhorn</code> command</h2><p>The installer does not put <code>blowhorn</code> on your <code>PATH</code> yet, so a terminal does
+not know the command by its name. The program is in the app's own folder:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe</span></span></code></pre></div></div>
+</figure>
+<p>Every <code>blowhorn ...</code> command on this page means that program. To run it by
+its short name in PowerShell, give it an alias first:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nb">Set-Alias</span> <span class="n">blowhorn</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="p">-</span><span class="n">-version</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>The alias lasts until you close that PowerShell window. To have it in every
+new window, add the <code>Set-Alias</code> line to your PowerShell profile (<code>notepad $PROFILE</code> opens it, and offers to create it if there is none).</p>
+<p>In Command Prompt, or without the alias, run it by its full path:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&#34;%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe&#34; --version</span></span></code></pre></div></div>
+</figure>
 <h2 id="what-works-in-the-preview">What works in the preview</h2><ul>
-<li>Installing and removing the app, silently or with the wizard, with no
-administrator rights.</li>
-<li>The app opening to its welcome screen with its account buttons, and the menu
-bar hidden until you press Alt. The tray icon is drawn white on a dark
-taskbar and black on a light one, so it can be seen.</li>
-<li>The app registering its Chrome connection and its start-at-sign-in task for
+<li>
+<p>Installing and removing the app, silently or with the wizard, with no
+administrator rights.</p>
+</li>
+<li>
+<p>The app opening to its setup, and the menu bar hidden until you press Alt.
+Setup checks Google Chrome before anything else: if Google Chrome is
+missing, older than 142 or has never been opened, the first screen asks for
+that (for example &quot;Open Google Chrome once so it can set itself up&quot;), and
+carries on by itself once it is done. If its button does not open Google
+Chrome, open it from the Start menu. The welcome screen and its sign-in
+button come after. The tray icon is drawn white on a dark
+taskbar and black on a light one, so it can be seen.</p>
+</li>
+<li>
+<p>The app registering its Chrome connection and its start-at-sign-in task for
 your user when it starts, with no extra step from you, and the uninstaller
-removing both.</li>
-<li>The engine's own commands, with no Python on your computer: its version, its
-settings, and what each platform can do.</li>
-<li>Account, profile, schedule and content reads, as the native engine answers
+removing both.</p>
+</li>
+<li>
+<p>The engine's own commands, with no Python on your computer: its version
+(<code>blowhorn --version</code>), its settings (<code>blowhorn config show</code>), and what each
+platform can do (<code>blowhorn platforms capabilities</code>).</p>
+</li>
+<li>
+<p><code>blowhorn --help</code> lists the commands this version answers on Windows, and
+<code>blowhorn &lt;command&gt; --help</code> explains each one. A command that is not in
+that list is not available on Windows yet.</p>
+</li>
+<li>
+<p>Account, profile, schedule and content reads, as the native engine answers
 them. These are built and tested elsewhere and not yet tried against a real
-account on Windows.</li>
-<li>Seeing your Google Chrome and its profiles, and connecting a Blowhorn profile
+account on Windows.</p>
+</li>
+<li>
+<p>Seeing your Google Chrome and its profiles, and connecting a Blowhorn profile
 to one: <code>blowhorn chrome status</code>, <code>blowhorn chrome profiles</code>,
 <code>blowhorn chrome map</code> (which opens the connect page in that Chrome profile) and
 <code>blowhorn chrome unmap</code>. These are tested on a throwaway Chrome, not yet on
-your own signed-in Chrome.</li>
-<li>Making a support package with <code>blowhorn diagnostics bundle</code>, to keep when you
-ask for help. It is built and tested elsewhere and not yet tried on a real
-Windows computer. This build ships no support key, so <code>blowhorn diagnostics case-send</code> cannot send it from Windows yet: it stops with <code>no-client-key</code>.
-Write to support at
+your own signed-in Chrome.</p>
+</li>
+<li>
+<p>Making a support package with <code>blowhorn diagnostics bundle</code>, to keep when you
+ask for help. It needs two folders: <code>--log-dir</code>, the logs to read, and
+<code>--output</code>, a new folder to create (it must not exist yet). In PowerShell,
+with the alias above:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="n">diagnostics</span> <span class="n">bundle</span> <span class="p">-</span><span class="n">-log-dir</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\Blowhorn\home\data\logs\machine&#34;</span> <span class="p">-</span><span class="n">-output</span> <span class="s2">&#34;</span><span class="nv">$env:USERPROFILE</span><span class="s2">\Desktop\blowhorn-support&#34;</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>It writes <code>support.tgz</code> into the new folder and uploads nothing. <code>machine</code>
+is the logs folder before anyone is signed in; once you are signed in, use
+the folder the app's Service tab names in its Logs row. Tried on one
+Windows 11 computer, before sign-in. <code>blowhorn diagnostics case-send</code> is not
+available on Windows yet, so the package cannot be sent from the command
+line. Write to support at
 <a href="mailto:support@blowhorn.ai">support@blowhorn.ai</a> or through the form at
-<a href="https://blowhorn.ai/support/">blowhorn.ai/support</a> instead.</li>
+<a href="https://blowhorn.ai/support/">blowhorn.ai/support</a> instead.</p>
+</li>
 </ul>
 <h2 id="what-does-not-work-yet">What does not work yet</h2><ul>
 <li>Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
-Windows engine does not answer says so plainly, and changes nothing.</li>
+Windows engine does not answer says so plainly, points you to
+<code>blowhorn --help</code> for the ones it does, and changes nothing.</li>
 <li>The background service that runs your schedule when you sign in to Windows:
 the app sets it up the first time it starts and it runs a pass, but the only
 scheduled command a Windows computer can run so far is <code>report</code>. A schedule
@@ -763,6 +851,8 @@ connection for your user when it starts, Chrome starts it, and
 acting on a page have not been tried on Windows yet.</li>
 <li>The tray icon, notifications and every screen after sign-in: nobody has yet
 checked them on a real Windows computer. Tell us what you see.</li>
+<li><code>blowhorn</code> as a command on your <code>PATH</code>: the installer adds nothing to it
+yet. See <a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a>.</li>
 <li>Windows Store packaging and a publisher-signed installer.</li>
 </ul>
 <h2 id="stop-the-background-service">Stop the background service</h2><figure class="term term-output" data-lang="text">
@@ -779,8 +869,9 @@ stopped when you sign in again.</strong> (On macOS a stop lasts until your next
 sign-in.) <code>blowhorn service status</code> then says it was stopped by you, which is
 not a failure. <code>blowhorn service start</code>, or opening Blowhorn again, turns it
 back on. <code>blowhorn service uninstall</code> removes the task altogether.</p>
-<h2 id="update-and-remove">Update and remove</h2><p>To update, run the newer preview's installer over the old one; your data stays
-in your Blowhorn account. To remove Blowhorn, open <strong>Settings, Apps,
+<h2 id="update-and-remove">Update and remove</h2><p>To update, download the newer installer from the
+<a href="https://blowhorn.ai/download/">download page</a> and run it over the old one;
+your data stays in your Blowhorn account. To remove Blowhorn, open <strong>Settings, Apps,
 Installed apps</strong>, choose <strong>Blowhorn</strong> and <strong>Uninstall</strong>. The uninstaller
 removes the app, its Chrome connection and its start-at-sign-in task, and
 leaves your data folder alone.</p>
@@ -788,7 +879,7 @@ leaves your data folder alone.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 4, 2026
+  Last modified December 6, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -823,6 +914,7 @@ leaves your data folder alone.</p>
     <nav id="TableOfContents" aria-label="On this page">
   <ul>
     <li><a href="#install">Install</a></li>
+    <li><a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a></li>
     <li><a href="#what-works-in-the-preview">What works in the preview</a></li>
     <li><a href="#what-does-not-work-yet">What does not work yet</a></li>
     <li><a href="#stop-the-background-service">Stop the background service</a></li>

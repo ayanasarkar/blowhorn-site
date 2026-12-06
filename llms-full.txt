@@ -2790,11 +2790,13 @@ you want the full app today, use a Mac ([Install the app](/docs/how-to/set-up/in
 
 Requires 64-bit Windows 10 or 11 and Google Chrome 142 or newer.
 
-1. Download the installer (`Blowhorn-<version>-x64-setup.exe`) and its
-   `.sha256` file from the latest **Blowhorn for Windows (preview)** release
-   on the
+1. Download the installer (`Blowhorn-<version>-x64-setup.exe`) from the
+   Windows card on the [download page](https://blowhorn.ai/download/), which
+   also links its `.sha256` file. Both are on the latest Blowhorn release on
+   the
    [blowhorn-site releases](https://github.com/blowhorn-ai/blowhorn-site/releases)
-   page.
+   page too, next to the Mac disk image. (Up to version 3.0.4, each installer
+   was a separate **Blowhorn for Windows (preview)** release there.)
 2. To check the download first, in PowerShell, in the folder you saved them
    to:
 
@@ -2810,22 +2812,61 @@ Requires 64-bit Windows 10 or 11 and Google Chrome 142 or newer.
    **More info**, then **Run anyway**.
 4. Open **Blowhorn** from the Start menu.
 
+The app is installed in `%LOCALAPPDATA%\Programs\blowhorn-desktop` (for
+example `C:\Users\me\AppData\Local\Programs\blowhorn-desktop`).
+
 The release also carries `Blowhorn-Preview.cer`, the public half of the
 preview certificate, if you want to compare its fingerprint with the one in
 the release notes. You do not need to import it to install.
+
+## Run the `blowhorn` command
+
+The installer does not put `blowhorn` on your `PATH` yet, so a terminal does
+not know the command by its name. The program is in the app's own folder:
+
+```
+%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe
+```
+
+Every `blowhorn ...` command on this page means that program. To run it by
+its short name in PowerShell, give it an alias first:
+
+```powershell
+Set-Alias blowhorn "$env:LOCALAPPDATA\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe"
+blowhorn --version
+```
+
+The alias lasts until you close that PowerShell window. To have it in every
+new window, add the `Set-Alias` line to your PowerShell profile (`notepad
+$PROFILE` opens it, and offers to create it if there is none).
+
+In Command Prompt, or without the alias, run it by its full path:
+
+```
+"%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe" --version
+```
 
 ## What works in the preview
 
 - Installing and removing the app, silently or with the wizard, with no
   administrator rights.
-- The app opening to its welcome screen with its account buttons, and the menu
-  bar hidden until you press Alt. The tray icon is drawn white on a dark
+- The app opening to its setup, and the menu bar hidden until you press Alt.
+  Setup checks Google Chrome before anything else: if Google Chrome is
+  missing, older than 142 or has never been opened, the first screen asks for
+  that (for example "Open Google Chrome once so it can set itself up"), and
+  carries on by itself once it is done. If its button does not open Google
+  Chrome, open it from the Start menu. The welcome screen and its sign-in
+  button come after. The tray icon is drawn white on a dark
   taskbar and black on a light one, so it can be seen.
 - The app registering its Chrome connection and its start-at-sign-in task for
   your user when it starts, with no extra step from you, and the uninstaller
   removing both.
-- The engine's own commands, with no Python on your computer: its version, its
-  settings, and what each platform can do.
+- The engine's own commands, with no Python on your computer: its version
+  (`blowhorn --version`), its settings (`blowhorn config show`), and what each
+  platform can do (`blowhorn platforms capabilities`).
+- `blowhorn --help` lists the commands this version answers on Windows, and
+  `blowhorn <command> --help` explains each one. A command that is not in
+  that list is not available on Windows yet.
 - Account, profile, schedule and content reads, as the native engine answers
   them. These are built and tested elsewhere and not yet tried against a real
   account on Windows.
@@ -2835,17 +2876,28 @@ the release notes. You do not need to import it to install.
   `blowhorn chrome unmap`. These are tested on a throwaway Chrome, not yet on
   your own signed-in Chrome.
 - Making a support package with `blowhorn diagnostics bundle`, to keep when you
-  ask for help. It is built and tested elsewhere and not yet tried on a real
-  Windows computer. This build ships no support key, so `blowhorn diagnostics
-  case-send` cannot send it from Windows yet: it stops with `no-client-key`.
-  Write to support at
+  ask for help. It needs two folders: `--log-dir`, the logs to read, and
+  `--output`, a new folder to create (it must not exist yet). In PowerShell,
+  with the alias above:
+
+  ```powershell
+  blowhorn diagnostics bundle --log-dir "$env:LOCALAPPDATA\Blowhorn\home\data\logs\machine" --output "$env:USERPROFILE\Desktop\blowhorn-support"
+  ```
+
+  It writes `support.tgz` into the new folder and uploads nothing. `machine`
+  is the logs folder before anyone is signed in; once you are signed in, use
+  the folder the app's Service tab names in its Logs row. Tried on one
+  Windows 11 computer, before sign-in. `blowhorn diagnostics case-send` is not
+  available on Windows yet, so the package cannot be sent from the command
+  line. Write to support at
   [support@blowhorn.ai](mailto:support@blowhorn.ai) or through the form at
   [blowhorn.ai/support](https://blowhorn.ai/support/) instead.
 
 ## What does not work yet
 
 - Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
-  Windows engine does not answer says so plainly, and changes nothing.
+  Windows engine does not answer says so plainly, points you to
+  `blowhorn --help` for the ones it does, and changes nothing.
 - The background service that runs your schedule when you sign in to Windows:
   the app sets it up the first time it starts and it runs a pass, but the only
   scheduled command a Windows computer can run so far is `report`. A schedule
@@ -2858,6 +2910,8 @@ the release notes. You do not need to import it to install.
   acting on a page have not been tried on Windows yet.
 - The tray icon, notifications and every screen after sign-in: nobody has yet
   checked them on a real Windows computer. Tell us what you see.
+- `blowhorn` as a command on your `PATH`: the installer adds nothing to it
+  yet. See [Run the `blowhorn` command](#run-the-blowhorn-command).
 - Windows Store packaging and a publisher-signed installer.
 
 ## Stop the background service
@@ -2875,8 +2929,9 @@ back on. `blowhorn service uninstall` removes the task altogether.
 
 ## Update and remove
 
-To update, run the newer preview's installer over the old one; your data stays
-in your Blowhorn account. To remove Blowhorn, open **Settings, Apps,
+To update, download the newer installer from the
+[download page](https://blowhorn.ai/download/) and run it over the old one;
+your data stays in your Blowhorn account. To remove Blowhorn, open **Settings, Apps,
 Installed apps**, choose **Blowhorn** and **Uninstall**. The uninstaller
 removes the app, its Chrome connection and its start-at-sign-in task, and
 leaves your data folder alone.
@@ -3868,10 +3923,12 @@ checked; if Bluesky or GitHub can't be reached, choose **Check again**
 later, or turn that account off and add it from Profiles afterwards.
 If you are signed in to bsky.app in that Chrome profile with the account's
 own password, turning Bluesky on in Profiles makes the app password for you,
-with no pasting. Any other case opens the panel with one line saying why. In setup, a pasted app password is not checked for direct message access (the
-Check here only confirms Bluesky accepts it). Profiles does check it, and
-refuses one made without "Allow access to your direct messages" turned on;
-Bluesky's page calls it that when you add one.
+with no pasting. Any other case opens the panel with one line saying why. In
+setup and in Profiles, Check refuses an app password made without "Allow
+access to your direct messages" turned on, even though Bluesky accepts it;
+Bluesky's page calls it that when you add one. An app password you made
+before Blowhorn needed direct messages is often one of these: make a new one
+with the option on and paste that.
 **Cancel** closes the row without changing a token or app password already
 saved. In Profiles, the same Check runs before a token or app password is
 saved, and one the profile already has for the same account counts with
@@ -4253,9 +4310,20 @@ In a terminal it asks for both (the stored handle is the default; a blank
 app password keeps the stored one). Supply them without a prompt with
 `--handle` and `--app-password-stdin`. Otherwise the stored pair is logged
 in with and nothing is written. Make the app password in your Bluesky
-account settings; your main password never goes here. To have Blowhorn make
-the app password from your bsky.app sign-in in Chrome instead, see
-[Turn on Bluesky](/docs/how-to/set-up/turn-on-bluesky/).
+account settings with "Allow access to your direct messages" turned on; your
+main password never goes here. Blowhorn sends direct messages as the account,
+so a password without that access is refused, though Bluesky accepts it. An
+app password made before Blowhorn needed direct messages often lacks it: make
+a new one. To have Blowhorn make the app password from your bsky.app sign-in
+in Chrome instead, see [Turn on Bluesky](/docs/how-to/set-up/turn-on-bluesky/).
+
+Check an app password without storing it with `profile verify`. It answers
+`rejected` with the code `ErrCredentialNoDirectMessages` for one that signs in
+but can't reach direct messages:
+
+```bash
+printf '%s\n' "$APP_PASSWORD" | blowhorn profile verify --platform bluesky --handle ada.bsky.social --app-password-stdin --json
+```
 
 ## GitHub
 
@@ -16715,7 +16783,10 @@ You can also sign in in the yellow tab without opening the panel, as before:
 Blowhorn notices when you are done.
 
 You can take over at any time, not only when Blowhorn asks, and give back the
-same way. While you have the tab, Blowhorn holds no debugger connection to it,
+same way. Dragging the Blowhorn tab out of the Blowhorn tab group, into another
+group or into a window of its own, is a take over too: the panel reads **You
+have control** and **Give back** hands the tab back. The tab stays where you
+put it, and Blowhorn carries on in it outside the group. While you have the tab, Blowhorn holds no debugger connection to it,
 so Chrome's debugging bar goes away within a few seconds.
 
 ## When you press Cancel on Chrome's debugging bar
@@ -18866,9 +18937,9 @@ open it. It has three tabs:
   row says why in one line. Any other case opens the app password panel, which
   starts with one line for its case: not signed in to bsky.app, signed in with
   an app password, a sign-in that needs bsky.app opened once, or signed in as a
-  different account than the profile's. In Profiles, an app password you paste must
-  have "Allow access to your direct messages" turned on, or the check refuses it
-  and says so. In setup, the check only confirms Bluesky accepts the password.
+  different account than the profile's. In setup and in Profiles, an app password
+  you paste must have "Allow access to your direct messages" turned on, or the
+  check refuses it and says so, even one you used before.
 - **About:** the name, description and who the profile is for, and **Delete**.
 
 Profiles shows the profiles of the organization you are signed in to. When it
@@ -22242,7 +22313,7 @@ scrape_configs:
 | Methods | `initialize`, `ping`, `tools/list` and `tools/call`. Notifications get no reply. Any other method, `resources/*` and `prompts/*` included, answers `-32601` (method not found). |
 | Batches | A JSON-RPC batch (an array) is refused with `-32600` (invalid request). |
 | Protocol versions | `2024-11-05`, `2025-03-26`, `2025-06-18` and `2025-11-25`. A client asking for one of these gets it; any other request gets `2025-11-25`. |
-| Server info | Name `blowhorn-mcp`; version is the Blowhorn release, or `0.0.0` when it cannot be read. |
+| Server info | Name `blowhorn-mcp`; version is the Blowhorn release. |
 | Annotations | Each tool's four hints come from its operation's `x-mcp` in the bundle (or, for a split tool, from its own variant), never from a list in the server. A tool whose `x-mcp` says `readOnly`: `readOnlyHint` and `idempotentHint` true, `destructiveHint` and `openWorldHint` false. Any other tool: `readOnlyHint` and `idempotentHint` false, `openWorldHint` true, and `destructiveHint` true only when `x-mcp` also says `destructive`; see [Destructive and additive tools](#destructive-and-additive-tools). A tool with `expose` false is no tool unless it is [opted in](#hidden-tools); one with no `x-mcp`, or one that does not match `McpOperation`, stops the server from starting. |
 | Results | A text content item with the command's output; a `--json` command's output is the JSON text. A session on `2025-06-18` or later also gets `outputSchema` on each JSON tool and `structuredContent` in its results; see [Structured output](#structured-output). |
 | Errors | A command that exits nonzero returns `isError` true with its exit code and its stderr (or stdout), redacted and cut to 4000 characters. A command that runs past the timeout returns `isError` true with a timed-out message only, no exit code or output. An unknown tool name also returns `isError` true, not a protocol error. |
@@ -22731,7 +22802,7 @@ Blowhorn's tab when Blowhorn needs you, when you take over, and when the run end
 - **1. The toolbar button.** Opens and closes the side panel. When Blowhorn needs you, the button shows **!**.
 - **2. The status line.** With nothing running, the heading reads **Standing by** and one line reads "Blowhorn's work shows here." During a run, one line shows a dot and the status: the current step, or **Working**, **Paused**, **Needs you**, **You have control**, **Stopped by you**, or **Done**. The elapsed time shows while Blowhorn is working, paused, or waiting on you.
 - **3. The run area.** The task, then the status line. **Details** opens the address and each step. It never shows what was typed. A **?** beside the status line says: "The debugging bar means Blowhorn is typing. It can show in other windows."
-- **4. The control bar.** Fixed to the bottom in every state, same three buttons: **Stop**, **Pause** or **Resume**, and **Take over** or **Give back**. While nothing is running **Stop** and **Pause** stay in place and are disabled, and the right-hand button reads **New activity**: it opens a New activity view for the current page on the same bar, with **Back** to return. When the page has exactly one activity (accept, withdraw, invite to the LinkedIn admin page you are on, or a single post), the view preselects it and shows only its fields, such as **Limit**, **Older than** and **Withdraw now** (unchecked, so a withdraw only previews). When the page has several, the title is **This post** for a post you can answer or rally, or **New activity** otherwise, and the view lists the choices. **Answer the line** and **Compose** include a message, a **Snippets** hook (Snippets are not in this version), and a compact **Media** well for images or video. Each platform has its own size and count limits, which the well's tooltip says without inventing numbers. When the page is Hacker News or a site Blowhorn has no orders for (including Facebook, which is not a platform), the title is **No orders here**, the current link is shown, and the run button reads **Share page**. A tip on that title lists the sites Blowhorn works on. The run button starts an ad hoc run now for Accept, Withdraw, Rally, Answer the line (LinkedIn, Reddit and Bluesky) and Invite, and it runs even when the duty toggle is Off; the toggle is a status, not a lock. The button reads **March**, or **Accept** for accept. A message is required before March is available for Answer the line; Rally, Accept, Withdraw and Invite can run with the fields already shown. Invite runs for the admin page you are on. **Compose**, **Share page** and a Slack **Answer the line** cannot start from the panel yet, so the button is disabled with a short tooltip, and so is March while files are in the **Media** well (media does not go with a start yet). When a start fails, the view stays open and its notice reads "Couldn't reach the Blowhorn app." (the app or its command line is missing) or "Didn't start. Try again." Starting means Blowhorn's app launched the run; it does not confirm the run began, so watch the status line. **Show me** sits under the status line only when Blowhorn offers to be taught a step. How to use them is in [Watch, pause or take over a run in Chrome](/docs/how-to/manage/watch-and-take-over-a-run/).
+- **4. The control bar.** Fixed to the bottom in every state, same three buttons: **Stop**, **Pause** or **Resume**, and **Take over** or **Give back**. While nothing is running **Stop** and **Pause** stay in place and are disabled, and the right-hand button reads **New activity**: it opens a New activity view for the current page on the same bar, with **Back** to return. When the page has exactly one activity (accept, withdraw, invite to the LinkedIn admin page you are on, or a single post), the view preselects it and shows only its fields, such as **Limit**, **Older than** and **Withdraw now** (unchecked, so a withdraw only previews). When the page has several, the title is **This post** for a post you can answer or rally, or **New activity** otherwise, and the view lists the choices. **Answer the line** and **Compose** include a message, a **Snippets** hook (Snippets are not in this version), and a compact **Media** well for images or video. Each platform has its own size and count limits, which the well's tooltip says without inventing numbers. When the page is Hacker News or a site Blowhorn has no orders for (including Facebook, which is not a platform), the title is **No orders here**, the current link is shown, and the run button reads **Share page**. A tip on that title lists the sites Blowhorn works on. The run button starts an ad hoc run now for Accept, Withdraw, Rally, Answer the line (LinkedIn, Reddit and Bluesky) and Invite, and it runs even when the duty toggle is Off; the toggle is a status, not a lock. The button reads **March**, or **Accept** for accept. A message is required before March is available for Answer the line; Rally, Accept, Withdraw and Invite can run with the fields already shown. Invite runs for the admin page you are on. **Compose**, **Share page** and a Slack **Answer the line** cannot start from the panel yet, so the button is disabled with a short tooltip, and so is March while files are in the **Media** well (media does not go with a start yet). When a start fails, the view stays open and its notice reads "Couldn't reach the Blowhorn app." (the app or its command line is missing) or "Didn't start. Try again." Starting means Blowhorn's app launched the run; it does not confirm the run began, so watch the status line. Dragging the Blowhorn tab out of its tab group is the same as **Take over**. **Show me** sits under the status line only when Blowhorn offers to be taught a step. How to use them is in [Watch, pause or take over a run in Chrome](/docs/how-to/manage/watch-and-take-over-a-run/).
 - **5. This Chrome profile.** Whether this Chrome profile is linked and ready. Here it reads "Blowhorn needs its app on your Mac," with a setup guide link and **Download the Blowhorn app**. When the app is connected, this section tells you whether the profile is ready, or asks you to map it.
 
 ## The toolbar button
@@ -22814,6 +22885,7 @@ Every failure Blowhorn handles carries a stable error code. Each code below link
 | [blowhorn-engine-1024](/docs/reference/error-codes/blowhorn-engine-1024/) | ErrDutyReadFailed | warning | Which computers are paused could not be read. |
 | [blowhorn-engine-1025](/docs/reference/error-codes/blowhorn-engine-1025/) | ErrRunHistoryUnreadable | warning | The run-history ledger could not be read. |
 | [blowhorn-engine-1026](/docs/reference/error-codes/blowhorn-engine-1026/) | ErrRunHistoryTruncated | informational | Run history is longer than the window Blowhorn reads, so the oldest runs were not read. |
+| [blowhorn-engine-1027](/docs/reference/error-codes/blowhorn-engine-1027/) | ErrCredentialNoDirectMessages | error | This Bluesky app password can't reach direct messages. |
 
 
 --------------------------------------------------------------------------------
@@ -25908,6 +25980,25 @@ The risk gate reads run history newest first inside a bounded window. This histo
 ### The account's run history is longer than the bounded window the risk gate reads.
 
 - Nothing to fix: the newest runs were read and scheduling goes on. Ask Blowhorn support if you need decisions based on older runs.
+
+
+--------------------------------------------------------------------------------
+title: "blowhorn-engine-1027"
+url: https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1027/index.md
+description: This Bluesky app password can't reach direct messages. Error blowhorn-engine-1027 (ErrCredentialNoDirectMessages): causes and remediations.
+--------------------------------------------------------------------------------
+
+<!-- Generated by cargo xtask error-codes from schemas/data/error-codes/engine.json. Do not edit; run `make schemas-error-codes`. -->
+
+This Bluesky app password can't reach direct messages. (**ErrCredentialNoDirectMessages**, severity: error)
+
+Blowhorn checked the Bluesky app password without storing it. Bluesky accepted it for the expected account but refused to read the account's direct messages with it, so it was made without direct message access. Blowhorn sends direct messages as the account, so it only uses an app password that can reach them.
+
+## Probable causes and remediations
+
+### The app password was made without "Allow access to your direct messages" turned on, as app passwords made before Blowhorn needed direct messages often were.
+
+- Make a new app password on bsky.app with "Allow access to your direct messages" turned on, then paste it and check again.
 
 
 --------------------------------------------------------------------------------

@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d43f65fde89254c89434323544db3ce3.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.eaeb8b77b174d92f51f4e6e1ecbc6ccd.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -629,6 +629,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1025/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1025"><span class="">blowhorn-engine-1025</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1026-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -840,9 +842,28 @@ Bluesky accepts it, so a refused credential is never saved.</p>
 app password keeps the stored one). Supply them without a prompt with
 <code>--handle</code> and <code>--app-password-stdin</code>. Otherwise the stored pair is logged
 in with and nothing is written. Make the app password in your Bluesky
-account settings; your main password never goes here. To have Blowhorn make
-the app password from your bsky.app sign-in in Chrome instead, see
-<a href="/docs/how-to/set-up/turn-on-bluesky/">Turn on Bluesky</a>.</p>
+account settings with &quot;Allow access to your direct messages&quot; turned on; your
+main password never goes here. Blowhorn sends direct messages as the account,
+so a password without that access is refused, though Bluesky accepts it. An
+app password made before Blowhorn needed direct messages often lacks it: make
+a new one. To have Blowhorn make the app password from your bsky.app sign-in
+in Chrome instead, see <a href="/docs/how-to/set-up/turn-on-bluesky/">Turn on Bluesky</a>.</p>
+<p>Check an app password without storing it with <code>profile verify</code>. It answers
+<code>rejected</code> with the code <code>ErrCredentialNoDirectMessages</code> for one that signs in
+but can't reach direct messages:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span><span class="nb">printf</span> <span class="s1">&#39;%s\n&#39;</span> <span class="s2">&#34;</span><span class="nv">$APP_PASSWORD</span><span class="s2">&#34;</span> <span class="p">|</span> blowhorn profile verify --platform bluesky --handle ada.bsky.social --app-password-stdin --json</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
 <h2 id="github">GitHub</h2><p>Store a personal access token as the profile's <code>GH_TOKEN</code>. It lands in the
 profile's GitHub credential in your account:</p>
 <figure class="term term-prompt" data-lang="bash">
@@ -1185,7 +1206,7 @@ permission.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 5, 2026
+  Last modified December 6, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/platform-accounts.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
