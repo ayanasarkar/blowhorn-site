@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ce0bc5f8be39440adc71e9b7c66604eb.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.908e978746bcdd24b11d09bd08537385.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
@@ -695,7 +695,7 @@
       <span data-copy-markdown-label>Copy as Markdown</span>
     </button>
     <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
-    <script type="application/json" data-copy-markdown-source>"\nInstall the early preview of Blowhorn for Windows. It is a test build for a\nfew people: the parts listed below work, and a good deal is not there yet. If\nyou want the full app today, use a Mac ([Install the app](/docs/how-to/set-up/install-the-app/)).\n\n## Install\n\nRequires 64-bit Windows 10 or 11 and Google Chrome 142 or newer.\n\n1. Download the installer (`Blowhorn-\u003cversion\u003e-x64-setup.exe`) from the\n   Windows card on the [download page](https://blowhorn.ai/download/), which\n   also links its `.sha256` file. Both are on the latest Blowhorn release on\n   the\n   [blowhorn-site releases](https://github.com/blowhorn-ai/blowhorn-site/releases)\n   page too, next to the Mac disk image. (Up to version 3.0.4, each installer\n   was a separate **Blowhorn for Windows (preview)** release there.)\n2. To check the download first, in PowerShell, in the folder you saved them\n   to:\n\n   ```powershell\n   Get-FileHash .\\Blowhorn-\u003cversion\u003e-x64-setup.exe -Algorithm SHA256\n   ```\n\n   The hash must match the one in the `.sha256` file.\n3. Run the installer. It installs for your user only and asks for no\n   administrator password. Windows SmartScreen shows \"Windows protected\n   your PC\", because the preview is signed with our own preview certificate\n   (`CN=Blowhorn Preview`), not yet with a publisher certificate. Choose\n   **More info**, then **Run anyway**.\n4. Open **Blowhorn** from the Start menu.\n\nThe app is installed in `%LOCALAPPDATA%\\Programs\\blowhorn-desktop` (for\nexample `C:\\Users\\me\\AppData\\Local\\Programs\\blowhorn-desktop`).\n\nThe release also carries `Blowhorn-Preview.cer`, the public half of the\npreview certificate, if you want to compare its fingerprint with the one in\nthe release notes. You do not need to import it to install.\n\n## Run the `blowhorn` command\n\nThe installer does not put `blowhorn` on your `PATH` yet, so a terminal does\nnot know the command by its name. The program is in the app's own folder:\n\n```\n%LOCALAPPDATA%\\Programs\\blowhorn-desktop\\resources\\engine\\bin\\blowhorn.exe\n```\n\nEvery `blowhorn ...` command on this page means that program. To run it by\nits short name in PowerShell, give it an alias first:\n\n```powershell\nSet-Alias blowhorn \"$env:LOCALAPPDATA\\Programs\\blowhorn-desktop\\resources\\engine\\bin\\blowhorn.exe\"\nblowhorn --version\n```\n\nThe alias lasts until you close that PowerShell window. To have it in every\nnew window, add the `Set-Alias` line to your PowerShell profile (`notepad\n$PROFILE` opens it, and offers to create it if there is none).\n\nIn Command Prompt, or without the alias, run it by its full path:\n\n```\n\"%LOCALAPPDATA%\\Programs\\blowhorn-desktop\\resources\\engine\\bin\\blowhorn.exe\" --version\n```\n\n## What works in the preview\n\n- Installing and removing the app, silently or with the wizard, with no\n  administrator rights.\n- The app opening to its setup, and the menu bar hidden until you press Alt.\n  Setup checks Google Chrome before anything else: if Google Chrome is\n  missing, older than 142 or has never been opened, the first screen asks for\n  that (for example \"Open Google Chrome once so it can set itself up\"), and\n  carries on by itself once it is done. If its button does not open Google\n  Chrome, open it from the Start menu. The welcome screen and its sign-in\n  button come after. The tray icon is drawn white on a dark\n  taskbar and black on a light one, so it can be seen.\n- The app registering its Chrome connection and its start-at-sign-in task for\n  your user when it starts, with no extra step from you, and the uninstaller\n  removing both.\n- The engine's own commands, with no Python on your computer: its version\n  (`blowhorn --version`), its settings (`blowhorn config show`), and what each\n  platform can do (`blowhorn platforms capabilities`).\n- `blowhorn --help` lists the commands this version answers on Windows, and\n  `blowhorn \u003ccommand\u003e --help` explains each one. A command that is not in\n  that list is not available on Windows yet.\n- Account, profile, schedule and content reads, as the native engine answers\n  them. These are built and tested elsewhere and not yet tried against a real\n  account on Windows.\n- Seeing your Google Chrome and its profiles, and connecting a Blowhorn profile\n  to one: `blowhorn chrome status`, `blowhorn chrome profiles`,\n  `blowhorn chrome map` (which opens the connect page in that Chrome profile) and\n  `blowhorn chrome unmap`. These are tested on a throwaway Chrome, not yet on\n  your own signed-in Chrome.\n- Making a support package with `blowhorn diagnostics bundle`, to keep when you\n  ask for help. It needs two folders: `--log-dir`, the logs to read, and\n  `--output`, a new folder to create (it must not exist yet). In PowerShell,\n  with the alias above:\n\n  ```powershell\n  blowhorn diagnostics bundle --log-dir \"$env:LOCALAPPDATA\\Blowhorn\\home\\data\\logs\\machine\" --output \"$env:USERPROFILE\\Desktop\\blowhorn-support\"\n  ```\n\n  It writes `support.tgz` into the new folder and uploads nothing. `machine`\n  is the logs folder before anyone is signed in; once you are signed in, use\n  the folder the app's Service tab names in its Logs row. Tried on one\n  Windows 11 computer, before sign-in. `blowhorn diagnostics case-send` is not\n  available on Windows yet, so the package cannot be sent from the command\n  line. Write to support at\n  [support@blowhorn.ai](mailto:support@blowhorn.ai) or through the form at\n  [blowhorn.ai/support](https://blowhorn.ai/support/) instead.\n\n## What does not work yet\n\n- Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the\n  Windows engine does not answer says so plainly, points you to\n  `blowhorn --help` for the ones it does, and changes nothing.\n- The background service that runs your schedule when you sign in to Windows:\n  the app sets it up the first time it starts and it runs a pass, but the only\n  scheduled command a Windows computer can run so far is `report`. A schedule\n  row for any other command is left for another computer to run, and\n  `blowhorn schedule why` says so. Nobody has yet watched it start at a real\n  sign-in.\n- The Chrome extension doing anything with the app. The app registers the\n  connection for your user when it starts, Chrome starts it, and\n  `blowhorn chrome map` opens the connect page, but finishing the pairing and\n  acting on a page have not been tried on Windows yet.\n- The tray icon, notifications and every screen after sign-in: nobody has yet\n  checked them on a real Windows computer. Tell us what you see.\n- `blowhorn` as a command on your `PATH`: the installer adds nothing to it\n  yet. See [Run the `blowhorn` command](#run-the-blowhorn-command).\n- Windows Store packaging and a publisher-signed installer.\n\n## Stop the background service\n\n```\nblowhorn service stop\n```\n\nstops the background service: it lets a pass in flight finish, then turns the\nservice's start-at-sign-in task off. **On Windows a stopped service stays\nstopped when you sign in again.** (On macOS a stop lasts until your next\nsign-in.) `blowhorn service status` then says it was stopped by you, which is\nnot a failure. `blowhorn service start`, or opening Blowhorn again, turns it\nback on. `blowhorn service uninstall` removes the task altogether.\n\n## Update and remove\n\nTo update, download the newer installer from the\n[download page](https://blowhorn.ai/download/) and run it over the old one;\nyour data stays in your Blowhorn account. To remove Blowhorn, open **Settings, Apps,\nInstalled apps**, choose **Blowhorn** and **Uninstall**. The uninstaller\nremoves the app, its Chrome connection and its start-at-sign-in task, and\nleaves your data folder alone.\n"</script>
+    <script type="application/json" data-copy-markdown-source>"\nInstall the early preview of Blowhorn for Windows. It is a test build for a\nfew people: the parts listed below work, and a good deal is not there yet. If\nyou want the full app today, use a Mac ([Install the app](/docs/how-to/set-up/install-the-app/)).\n\n## Install\n\nRequires 64-bit Windows 10 or 11 and Google Chrome 142 or newer.\n\n1. Download the installer (`Blowhorn-\u003cversion\u003e-x64-setup.exe`) from the\n   Windows card on the [download page](https://blowhorn.ai/download/), which\n   also links its `.sha256` file. Both are on the latest Blowhorn release on\n   the\n   [blowhorn-site releases](https://github.com/blowhorn-ai/blowhorn-site/releases)\n   page too, next to the Mac disk image. (Up to version 3.0.4, each installer\n   was a separate **Blowhorn for Windows (preview)** release there.)\n2. To check the download first, in PowerShell, in the folder you saved them\n   to:\n\n   ```powershell\n   Get-FileHash .\\Blowhorn-\u003cversion\u003e-x64-setup.exe -Algorithm SHA256\n   ```\n\n   The hash must match the one in the `.sha256` file.\n3. Run the installer. It installs for your user only and asks for no\n   administrator password. Windows SmartScreen shows \"Windows protected\n   your PC\", because the preview is signed with our own preview certificate\n   (`CN=Blowhorn Preview`), not yet with a publisher certificate. Choose\n   **More info**, then **Run anyway**.\n4. Open **Blowhorn** from the Start menu.\n\nThe app is installed in `%LOCALAPPDATA%\\Programs\\blowhorn-desktop` (for\nexample `C:\\Users\\me\\AppData\\Local\\Programs\\blowhorn-desktop`).\n\nThe release also carries `Blowhorn-Preview.cer`, the public half of the\npreview certificate, if you want to compare its fingerprint with the one in\nthe release notes. You do not need to import it to install.\n\n## Run the `blowhorn` command\n\nThe installer does not put `blowhorn` on your `PATH` yet, so a terminal does\nnot know the command by its name. The program is in the app's own folder:\n\n```\n%LOCALAPPDATA%\\Programs\\blowhorn-desktop\\resources\\engine\\bin\\blowhorn.exe\n```\n\nEvery `blowhorn ...` command on this page means that program. To run it by\nits short name in PowerShell, give it an alias first:\n\n```powershell\nSet-Alias blowhorn \"$env:LOCALAPPDATA\\Programs\\blowhorn-desktop\\resources\\engine\\bin\\blowhorn.exe\"\nblowhorn --version\n```\n\nThe alias lasts until you close that PowerShell window. To have it in every\nnew window, add the `Set-Alias` line to your PowerShell profile (`notepad\n$PROFILE` opens it, and offers to create it if there is none).\n\nIn Command Prompt, or without the alias, run it by its full path:\n\n```\n\"%LOCALAPPDATA%\\Programs\\blowhorn-desktop\\resources\\engine\\bin\\blowhorn.exe\" --version\n```\n\nThe command, the app and the background service share one folder for their\nsettings (`.blowhorn.yaml`), this computer's pause and their logs:\n`%LOCALAPPDATA%\\Blowhorn\\home` (for example\n`C:\\Users\\me\\AppData\\Local\\Blowhorn\\home`). A setting you change in the app\nis the one the command and the service read, and the other way round.\n\n## What works in the preview\n\n- Installing and removing the app, silently or with the wizard, with no\n  administrator rights.\n- The app opening to its setup, and the menu bar hidden until you press Alt.\n  Setup checks Google Chrome before anything else: if Google Chrome is\n  missing, older than 142 or has never been opened, the first screen asks for\n  that (for example \"Open Google Chrome once so it can set itself up\"), and\n  carries on by itself once it is done. If its button does not open Google\n  Chrome, the screen says so: open it from the Start menu, then come back to\n  Blowhorn. The welcome screen and its sign-in\n  button come after. The tray icon is drawn white on a dark\n  taskbar and black on a light one, so it can be seen.\n- The app registering its Chrome connection and its start-at-sign-in task for\n  your user when it starts, with no extra step from you, and the uninstaller\n  removing both.\n- The engine's own commands, with no Python on your computer: its version\n  (`blowhorn --version`), its settings (`blowhorn config show`), and what each\n  platform can do (`blowhorn platforms capabilities`).\n- `blowhorn --help` lists the commands this version answers on Windows, and\n  `blowhorn \u003ccommand\u003e --help` explains each one. A command that is not in\n  that list is not available on Windows yet.\n- Account, profile, schedule and content reads, as the native engine answers\n  them. These are built and tested elsewhere and not yet tried against a real\n  account on Windows.\n- Seeing your Google Chrome and its profiles, and connecting a Blowhorn profile\n  to one: `blowhorn chrome status`, `blowhorn chrome profiles`,\n  `blowhorn chrome map` (which opens the connect page in that Chrome profile) and\n  `blowhorn chrome unmap`. These are tested on a throwaway Chrome, not yet on\n  your own signed-in Chrome.\n- More of what the app's screens read and write, which earlier previews\n  refused with \"not available on Windows yet\": the suggested Chrome\n  connections (`blowhorn chrome suggest`), the extension mode\n  (`blowhorn chrome extension-mode`), the Chrome profiles you mark as not in use\n  (`blowhorn chrome remember`), what a dropped link is\n  (`blowhorn classify-url`), your Google Drive connections\n  (`blowhorn storage`), the Profiles screen's read (`blowhorn profile status`,\n  without `--check-sessions`), checking a Bluesky app password or GitHub token\n  (`blowhorn profile verify`), the starter schedule\n  (`blowhorn schedule bootstrap`), and the saved support packages and failure\n  reports (`blowhorn diagnostics opened`, `reports`, `report` and `spool`).\n  These were tried on one Windows 11 computer before sign-in; the ones that\n  read your account are not yet tried against a real account on Windows.\n- Making a support package with `blowhorn diagnostics bundle`, to keep when you\n  ask for help. It needs two folders: `--log-dir`, the logs to read, and\n  `--output`, a new folder to create (it must not exist yet). In PowerShell,\n  with the alias above:\n\n  ```powershell\n  blowhorn diagnostics bundle --log-dir \"$env:LOCALAPPDATA\\Blowhorn\\home\\data\\logs\\machine\" --output \"$env:USERPROFILE\\Desktop\\blowhorn-support\"\n  ```\n\n  It writes `support.tgz` into the new folder and uploads nothing. `machine`\n  is the logs folder before anyone is signed in; once you are signed in, use\n  the folder the app's Service tab names in its Logs row. Tried on one\n  Windows 11 computer, before sign-in. To read the package back and send it,\n  see [Send a support package](#send-a-support-package).\n\n## What does not work yet\n\n- Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the\n  Windows engine does not answer says so plainly, points you to\n  `blowhorn --help` for the ones it does, and changes nothing.\n- The background service that runs your schedule when you sign in to Windows:\n  the app sets it up the first time it starts and it runs a pass, but the only\n  scheduled command a Windows computer can run so far is `report`. A schedule\n  row for any other command is left for another computer to run, and\n  `blowhorn schedule why` says so. Nobody has yet watched it start at a real\n  sign-in.\n- The Chrome extension doing anything with the app. The app registers the\n  connection for your user when it starts, Chrome starts it, and\n  `blowhorn chrome map` opens the connect page, but finishing the pairing and\n  acting on a page have not been tried on Windows yet. The app cannot yet tell\n  whether the extension is connected (`blowhorn chrome extension-status` is\n  not available on Windows yet), so setup does not show it.\n- From the app on Windows, these are not available yet: the first-run setup\n  step (`blowhorn setup`), finding the accounts signed in to your Chrome\n  profiles and confirming them (`blowhorn chrome discover` and\n  `chrome confirm`), installing the extension in every Chrome profile and\n  turning it on in one (`chrome extension-install --all-profiles`,\n  `chrome extension-enable`), opening a profile's Chrome window\n  (`chrome open-profile`, `chrome create-profile`), the front tab\n  (`chrome active-tab`), stopping every computer (`blowhorn stop --all`),\n  checking sign-ins (`blowhorn profile status --check-sessions`), signing in\n  to a platform (`blowhorn profile auth`), collecting analytics, and a dry run\n  of a post (`blowhorn post --dry-run`).\n- The tray icon, notifications and every screen after sign-in: nobody has yet\n  checked them on a real Windows computer. Tell us what you see.\n- `blowhorn` as a command on your `PATH`: the installer adds nothing to it\n  yet. See [Run the `blowhorn` command](#run-the-blowhorn-command).\n- Windows Store packaging and a publisher-signed installer.\n\n## Send a support package\n\nA support package is read and approved by you before anything leaves your\ncomputer. [Reviewed support packages](/docs/reference/support-packages/)\nexplains each step and what the package holds. Windows previews up to 3.0.5\nrun only the first command below and answer that the others are not available;\nwith one of those, make the package and write to\n[support@blowhorn.ai](mailto:support@blowhorn.ai) or use the form at\n[blowhorn.ai/support](https://blowhorn.ai/support/).\n\nIn PowerShell, with the alias above:\n\n1. Make the package and read it back. Neither command uploads anything.\n\n   ```powershell\n   $review = \"$env:USERPROFILE\\Desktop\\blowhorn-support\"\n   blowhorn diagnostics bundle --log-dir \"$env:LOCALAPPDATA\\Blowhorn\\home\\data\\logs\\machine\" --output $review --json\n   blowhorn diagnostics bundle-preview --file \"$review\\support.tgz\" --json\n   ```\n\n   The preview prints every file in the package and the package's `sha256`.\n   Read all of it.\n\n2. Save what you want to tell us as `feedback.json` in that folder:\n\n   ```json\n   {\n     \"reason\": \"issue\",\n     \"message\": \"Expected: ... Actual: ... Steps to reproduce: ...\",\n     \"contactPreference\": \"anonymous\"\n   }\n   ```\n\n   Then prepare the case, with the `sha256` from the preview in place of\n   `ARCHIVE_SHA256`. This is still on your computer only:\n\n   ```powershell\n   blowhorn diagnostics case-prepare --file \"$review\\support.tgz\" --feedback-file \"$review\\feedback.json\" --state-file \"$review\\case.json\" --approve-sha256 ARCHIVE_SHA256 --api-base https://cloud.blowhorn.ai --json\n   ```\n\n   It prints your feedback as it will be sent and a `requestSha256`. Keep\n   `case.json` to yourself: it is the private record a retry uses.\n\n3. Send it, with that `requestSha256` in place of `REQUEST_SHA256`. This is\n   the one step that uploads:\n\n   ```powershell\n   blowhorn diagnostics case-send --state-file \"$review\\case.json\" --approve-sha256 ARCHIVE_SHA256 --approve-feedback-sha256 REQUEST_SHA256 --json\n   ```\n\n   An answer with a `packageReference` and `\"state\": \"pending\"` or\n   `\"submitted\"` means your package arrived. `\"error\": \"no-client-key\"` means\n   this build of the preview carries no support key: nothing was sent and\n   trying again will not help, so write to\n   [support@blowhorn.ai](mailto:support@blowhorn.ai) or use the form at\n   [blowhorn.ai/support](https://blowhorn.ai/support/) instead. Any other\n   error says whether trying again can help (`retryable`). To try again, run\n   the same `case-send` command; never run `case-prepare` a second time for\n   the same report.\n\nTried on one Windows 11 computer: steps 1 and 2, and step 3 as far as\n`no-client-key`. A send that arrives has not been tried from Windows yet.\n\n## Stop the background service\n\n```\nblowhorn service stop\n```\n\nstops the background service: it lets a pass in flight finish, then turns the\nservice's start-at-sign-in task off. **On Windows a stopped service stays\nstopped when you sign in again.** (On macOS a stop lasts until your next\nsign-in.) `blowhorn service status` then says it was stopped by you, which is\nnot a failure. `blowhorn service start`, or opening Blowhorn again, turns it\nback on. `blowhorn service uninstall` removes the task altogether.\n\n## Update and remove\n\nTo update, download the newer installer from the\n[download page](https://blowhorn.ai/download/) and run it over the old one;\nyour data stays in your Blowhorn account. The app keeps its own settings on\nthis computer in `%APPDATA%\\Blowhorn` (for example\n`C:\\Users\\me\\AppData\\Roaming\\Blowhorn`). Earlier previews kept them in\n`%APPDATA%\\Blowhorn Dev`: the first time a newer preview opens, it copies them\nacross, so you are not asked to set up again, and it leaves the old folder as\nit is.\n\nEarlier previews also kept the engine's settings and logs for the app in a\n`home` folder inside that app folder, apart from the ones the background\nservice and the command used in `%LOCALAPPDATA%\\Blowhorn\\home`. The first\ntime a newer preview opens, it copies whatever that `home` folder has and\n`%LOCALAPPDATA%\\Blowhorn\\home` lacks into `%LOCALAPPDATA%\\Blowhorn\\home`, once.\nIt never replaces a file already there: where both had a `.blowhorn.yaml`, the\none in `%LOCALAPPDATA%\\Blowhorn\\home` stays, and the app's earlier copy is left\nin `%APPDATA%\\Blowhorn Dev\\home` for you to compare. To remove Blowhorn, open **Settings, Apps,\nInstalled apps**, choose **Blowhorn** and **Uninstall**. The uninstaller\nremoves the app, its Chrome connection and its start-at-sign-in task, and\nleaves your data folder alone.\n"</script>
   </div>
 </div>
 <p class="body-lg docs-lead">Install, update and remove the early Blowhorn build for Windows, and what it does and does not do yet.</p>
@@ -784,6 +784,11 @@ new window, add the <code>Set-Alias</code> line to your PowerShell profile (<cod
   </figcaption>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&#34;%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe&#34; --version</span></span></code></pre></div></div>
 </figure>
+<p>The command, the app and the background service share one folder for their
+settings (<code>.blowhorn.yaml</code>), this computer's pause and their logs:
+<code>%LOCALAPPDATA%\Blowhorn\home</code> (for example
+<code>C:\Users\me\AppData\Local\Blowhorn\home</code>). A setting you change in the app
+is the one the command and the service read, and the other way round.</p>
 <h2 id="what-works-in-the-preview">What works in the preview</h2><ul>
 <li>
 <p>Installing and removing the app, silently or with the wizard, with no
@@ -795,7 +800,8 @@ Setup checks Google Chrome before anything else: if Google Chrome is
 missing, older than 142 or has never been opened, the first screen asks for
 that (for example &quot;Open Google Chrome once so it can set itself up&quot;), and
 carries on by itself once it is done. If its button does not open Google
-Chrome, open it from the Start menu. The welcome screen and its sign-in
+Chrome, the screen says so: open it from the Start menu, then come back to
+Blowhorn. The welcome screen and its sign-in
 button come after. The tray icon is drawn white on a dark
 taskbar and black on a light one, so it can be seen.</p>
 </li>
@@ -827,6 +833,21 @@ to one: <code>blowhorn chrome status</code>, <code>blowhorn chrome profiles</cod
 your own signed-in Chrome.</p>
 </li>
 <li>
+<p>More of what the app's screens read and write, which earlier previews
+refused with &quot;not available on Windows yet&quot;: the suggested Chrome
+connections (<code>blowhorn chrome suggest</code>), the extension mode
+(<code>blowhorn chrome extension-mode</code>), the Chrome profiles you mark as not in use
+(<code>blowhorn chrome remember</code>), what a dropped link is
+(<code>blowhorn classify-url</code>), your Google Drive connections
+(<code>blowhorn storage</code>), the Profiles screen's read (<code>blowhorn profile status</code>,
+without <code>--check-sessions</code>), checking a Bluesky app password or GitHub token
+(<code>blowhorn profile verify</code>), the starter schedule
+(<code>blowhorn schedule bootstrap</code>), and the saved support packages and failure
+reports (<code>blowhorn diagnostics opened</code>, <code>reports</code>, <code>report</code> and <code>spool</code>).
+These were tried on one Windows 11 computer before sign-in; the ones that
+read your account are not yet tried against a real account on Windows.</p>
+</li>
+<li>
 <p>Making a support package with <code>blowhorn diagnostics bundle</code>, to keep when you
 ask for help. It needs two folders: <code>--log-dir</code>, the logs to read, and
 <code>--output</code>, a new folder to create (it must not exist yet). In PowerShell,
@@ -847,11 +868,8 @@ with the alias above:</p>
 <p>It writes <code>support.tgz</code> into the new folder and uploads nothing. <code>machine</code>
 is the logs folder before anyone is signed in; once you are signed in, use
 the folder the app's Service tab names in its Logs row. Tried on one
-Windows 11 computer, before sign-in. <code>blowhorn diagnostics case-send</code> is not
-available on Windows yet, so the package cannot be sent from the command
-line. Write to support at
-<a href="mailto:support@blowhorn.ai">support@blowhorn.ai</a> or through the form at
-<a href="https://blowhorn.ai/support/">blowhorn.ai/support</a> instead.</p>
+Windows 11 computer, before sign-in. To read the package back and send it,
+see <a href="#send-a-support-package">Send a support package</a>.</p>
 </li>
 </ul>
 <h2 id="what-does-not-work-yet">What does not work yet</h2><ul>
@@ -867,13 +885,121 @@ sign-in.</li>
 <li>The Chrome extension doing anything with the app. The app registers the
 connection for your user when it starts, Chrome starts it, and
 <code>blowhorn chrome map</code> opens the connect page, but finishing the pairing and
-acting on a page have not been tried on Windows yet.</li>
+acting on a page have not been tried on Windows yet. The app cannot yet tell
+whether the extension is connected (<code>blowhorn chrome extension-status</code> is
+not available on Windows yet), so setup does not show it.</li>
+<li>From the app on Windows, these are not available yet: the first-run setup
+step (<code>blowhorn setup</code>), finding the accounts signed in to your Chrome
+profiles and confirming them (<code>blowhorn chrome discover</code> and
+<code>chrome confirm</code>), installing the extension in every Chrome profile and
+turning it on in one (<code>chrome extension-install --all-profiles</code>,
+<code>chrome extension-enable</code>), opening a profile's Chrome window
+(<code>chrome open-profile</code>, <code>chrome create-profile</code>), the front tab
+(<code>chrome active-tab</code>), stopping every computer (<code>blowhorn stop --all</code>),
+checking sign-ins (<code>blowhorn profile status --check-sessions</code>), signing in
+to a platform (<code>blowhorn profile auth</code>), collecting analytics, and a dry run
+of a post (<code>blowhorn post --dry-run</code>).</li>
 <li>The tray icon, notifications and every screen after sign-in: nobody has yet
 checked them on a real Windows computer. Tell us what you see.</li>
 <li><code>blowhorn</code> as a command on your <code>PATH</code>: the installer adds nothing to it
 yet. See <a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a>.</li>
 <li>Windows Store packaging and a publisher-signed installer.</li>
 </ul>
+<h2 id="send-a-support-package">Send a support package</h2><p>A support package is read and approved by you before anything leaves your
+computer. <a href="/docs/reference/support-packages/">Reviewed support packages</a>
+explains each step and what the package holds. Windows previews up to 3.0.5
+run only the first command below and answer that the others are not available;
+with one of those, make the package and write to
+<a href="mailto:support@blowhorn.ai">support@blowhorn.ai</a> or use the form at
+<a href="https://blowhorn.ai/support/">blowhorn.ai/support</a>.</p>
+<p>In PowerShell, with the alias above:</p>
+<ol>
+<li>
+<p>Make the package and read it back. Neither command uploads anything.</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nv">$review</span> <span class="p">=</span> <span class="s2">&#34;</span><span class="nv">$env:USERPROFILE</span><span class="s2">\Desktop\blowhorn-support&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="n">diagnostics</span> <span class="n">bundle</span> <span class="p">-</span><span class="n">-log-dir</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\Blowhorn\home\data\logs\machine&#34;</span> <span class="p">-</span><span class="n">-output</span> <span class="nv">$review</span> <span class="p">-</span><span class="n">-json</span>
+</span></span><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="n">diagnostics</span> <span class="nb">bundle-preview</span> <span class="p">-</span><span class="o">-file</span> <span class="s2">&#34;</span><span class="nv">$review</span><span class="s2">\support.tgz&#34;</span> <span class="p">-</span><span class="n">-json</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>The preview prints every file in the package and the package's <code>sha256</code>.
+Read all of it.</p>
+</li>
+<li>
+<p>Save what you want to tell us as <code>feedback.json</code> in that folder:</p>
+<figure class="term" data-lang="json">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">JSON</span>
+    <span class="term-lang" aria-hidden="true">JSON</span>
+    <button type="button" class="term-copy" aria-label="Copy JSON to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;reason&#34;</span><span class="p">:</span> <span class="s2">&#34;issue&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;message&#34;</span><span class="p">:</span> <span class="s2">&#34;Expected: ... Actual: ... Steps to reproduce: ...&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;contactPreference&#34;</span><span class="p">:</span> <span class="s2">&#34;anonymous&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>Then prepare the case, with the <code>sha256</code> from the preview in place of
+<code>ARCHIVE_SHA256</code>. This is still on your computer only:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="n">diagnostics</span> <span class="nb">case-prepare</span> <span class="p">-</span><span class="o">-file</span> <span class="s2">&#34;</span><span class="nv">$review</span><span class="s2">\support.tgz&#34;</span> <span class="p">-</span><span class="n">-feedback</span><span class="o">-file</span> <span class="s2">&#34;</span><span class="nv">$review</span><span class="s2">\feedback.json&#34;</span> <span class="p">-</span><span class="n">-state</span><span class="o">-file</span> <span class="s2">&#34;</span><span class="nv">$review</span><span class="s2">\case.json&#34;</span> <span class="p">-</span><span class="n">-approve-sha256</span> <span class="n">ARCHIVE_SHA256</span> <span class="p">-</span><span class="n">-api-base</span> <span class="n">https</span><span class="err">:</span><span class="p">//</span><span class="n">cloud</span><span class="p">.</span><span class="py">blowhorn</span><span class="p">.</span><span class="py">ai</span> <span class="p">-</span><span class="n">-json</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>It prints your feedback as it will be sent and a <code>requestSha256</code>. Keep
+<code>case.json</code> to yourself: it is the private record a retry uses.</p>
+</li>
+<li>
+<p>Send it, with that <code>requestSha256</code> in place of <code>REQUEST_SHA256</code>. This is
+the one step that uploads:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="n">diagnostics</span> <span class="nb">case-send</span> <span class="p">-</span><span class="n">-state</span><span class="o">-file</span> <span class="s2">&#34;</span><span class="nv">$review</span><span class="s2">\case.json&#34;</span> <span class="p">-</span><span class="n">-approve-sha256</span> <span class="n">ARCHIVE_SHA256</span> <span class="p">-</span><span class="n">-approve-feedback-sha256</span> <span class="n">REQUEST_SHA256</span> <span class="p">-</span><span class="n">-json</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>An answer with a <code>packageReference</code> and <code>&quot;state&quot;: &quot;pending&quot;</code> or
+<code>&quot;submitted&quot;</code> means your package arrived. <code>&quot;error&quot;: &quot;no-client-key&quot;</code> means
+this build of the preview carries no support key: nothing was sent and
+trying again will not help, so write to
+<a href="mailto:support@blowhorn.ai">support@blowhorn.ai</a> or use the form at
+<a href="https://blowhorn.ai/support/">blowhorn.ai/support</a> instead. Any other
+error says whether trying again can help (<code>retryable</code>). To try again, run
+the same <code>case-send</code> command; never run <code>case-prepare</code> a second time for
+the same report.</p>
+</li>
+</ol>
+<p>Tried on one Windows 11 computer: steps 1 and 2, and step 3 as far as
+<code>no-client-key</code>. A send that arrives has not been tried from Windows yet.</p>
 <h2 id="stop-the-background-service">Stop the background service</h2><figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -890,7 +1016,20 @@ not a failure. <code>blowhorn service start</code>, or opening Blowhorn again, t
 back on. <code>blowhorn service uninstall</code> removes the task altogether.</p>
 <h2 id="update-and-remove">Update and remove</h2><p>To update, download the newer installer from the
 <a href="https://blowhorn.ai/download/">download page</a> and run it over the old one;
-your data stays in your Blowhorn account. To remove Blowhorn, open <strong>Settings, Apps,
+your data stays in your Blowhorn account. The app keeps its own settings on
+this computer in <code>%APPDATA%\Blowhorn</code> (for example
+<code>C:\Users\me\AppData\Roaming\Blowhorn</code>). Earlier previews kept them in
+<code>%APPDATA%\Blowhorn Dev</code>: the first time a newer preview opens, it copies them
+across, so you are not asked to set up again, and it leaves the old folder as
+it is.</p>
+<p>Earlier previews also kept the engine's settings and logs for the app in a
+<code>home</code> folder inside that app folder, apart from the ones the background
+service and the command used in <code>%LOCALAPPDATA%\Blowhorn\home</code>. The first
+time a newer preview opens, it copies whatever that <code>home</code> folder has and
+<code>%LOCALAPPDATA%\Blowhorn\home</code> lacks into <code>%LOCALAPPDATA%\Blowhorn\home</code>, once.
+It never replaces a file already there: where both had a <code>.blowhorn.yaml</code>, the
+one in <code>%LOCALAPPDATA%\Blowhorn\home</code> stays, and the app's earlier copy is left
+in <code>%APPDATA%\Blowhorn Dev\home</code> for you to compare. To remove Blowhorn, open <strong>Settings, Apps,
 Installed apps</strong>, choose <strong>Blowhorn</strong> and <strong>Uninstall</strong>. The uninstaller
 removes the app, its Chrome connection and its start-at-sign-in task, and
 leaves your data folder alone.</p>
@@ -898,7 +1037,7 @@ leaves your data folder alone.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 6, 2026
+  Last modified December 7, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -936,6 +1075,7 @@ leaves your data folder alone.</p>
     <li><a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a></li>
     <li><a href="#what-works-in-the-preview">What works in the preview</a></li>
     <li><a href="#what-does-not-work-yet">What does not work yet</a></li>
+    <li><a href="#send-a-support-package">Send a support package</a></li>
     <li><a href="#stop-the-background-service">Stop the background service</a></li>
     <li><a href="#update-and-remove">Update and remove</a></li>
   </ul>

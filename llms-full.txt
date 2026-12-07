@@ -2183,6 +2183,12 @@ Updates are conditional on the fingerprint the writer read: `content upsert --ac
 
 An item may carry its own rules of engagement, which can only tighten.
 
+## Media assets
+
+An item may name uploaded files in `mediaAssetIds`: at most 20 distinct ids of `ready` media assets of the organization, in posting order. Ids only, never addresses. The server checks each id when the item is written; the app checks each again when it posts the item, because an asset can expire or be deleted in between. How the app attaches them, and why a row can fail on them, is in [Media assets on a post](/docs/reference/content-queue/#media-assets-on-a-post).
+
+The app's own writes (`content upsert`, and the post run's write-back of `Date Promoted`) never send `mediaAssetIds`, so they keep the stored list.
+
 ## Threads
 
 A thread is one chain of content items under one root: the root, then its replies in order. Threads do not nest, and deleting an item leaves the references to it in place. A reply names its parent by item id, which no column holds: the thread identity sits beside the item's values, not in them.
@@ -2201,7 +2207,7 @@ Writing a chain:
 Reading a chain:
 
 - `content list`, `content get`, and `content posts` JSON carry a `thread` key beside `values` (`item_id`, `thread_id`, `reply_to_id`, `thread_index`; the last three are null on an item that carries no thread). The key is always there: an item stored without thread fields reads as a standalone item, `item_id` empty and the other three null. A job names no post, so `schedule list` is unchanged.
-- When the desktop reads items back, it checks only `id`, `profile`, `rowNumber`, `fingerprint`, and `data`, and allows every other field.
+- When the desktop reads items back, it checks only `id`, `profile`, `rowNumber`, `fingerprint`, `data`, `approved` and `mediaAssetIds`, and allows every other field.
 - The desktop Activity screen groups each thread under its root: an indented chain with a `thread · N` line, expand and collapse, and the whole chain in the open post's editor. A standalone item with no id keys its group by activity number, so empty ids never collapse rows into one group.
 
 ## The Cloud gate
@@ -2846,6 +2852,12 @@ In Command Prompt, or without the alias, run it by its full path:
 "%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe" --version
 ```
 
+The command, the app and the background service share one folder for their
+settings (`.blowhorn.yaml`), this computer's pause and their logs:
+`%LOCALAPPDATA%\Blowhorn\home` (for example
+`C:\Users\me\AppData\Local\Blowhorn\home`). A setting you change in the app
+is the one the command and the service read, and the other way round.
+
 ## What works in the preview
 
 - Installing and removing the app, silently or with the wizard, with no
@@ -2855,7 +2867,8 @@ In Command Prompt, or without the alias, run it by its full path:
   missing, older than 142 or has never been opened, the first screen asks for
   that (for example "Open Google Chrome once so it can set itself up"), and
   carries on by itself once it is done. If its button does not open Google
-  Chrome, open it from the Start menu. The welcome screen and its sign-in
+  Chrome, the screen says so: open it from the Start menu, then come back to
+  Blowhorn. The welcome screen and its sign-in
   button come after. The tray icon is drawn white on a dark
   taskbar and black on a light one, so it can be seen.
 - The app registering its Chrome connection and its start-at-sign-in task for
@@ -2875,6 +2888,19 @@ In Command Prompt, or without the alias, run it by its full path:
   `blowhorn chrome map` (which opens the connect page in that Chrome profile) and
   `blowhorn chrome unmap`. These are tested on a throwaway Chrome, not yet on
   your own signed-in Chrome.
+- More of what the app's screens read and write, which earlier previews
+  refused with "not available on Windows yet": the suggested Chrome
+  connections (`blowhorn chrome suggest`), the extension mode
+  (`blowhorn chrome extension-mode`), the Chrome profiles you mark as not in use
+  (`blowhorn chrome remember`), what a dropped link is
+  (`blowhorn classify-url`), your Google Drive connections
+  (`blowhorn storage`), the Profiles screen's read (`blowhorn profile status`,
+  without `--check-sessions`), checking a Bluesky app password or GitHub token
+  (`blowhorn profile verify`), the starter schedule
+  (`blowhorn schedule bootstrap`), and the saved support packages and failure
+  reports (`blowhorn diagnostics opened`, `reports`, `report` and `spool`).
+  These were tried on one Windows 11 computer before sign-in; the ones that
+  read your account are not yet tried against a real account on Windows.
 - Making a support package with `blowhorn diagnostics bundle`, to keep when you
   ask for help. It needs two folders: `--log-dir`, the logs to read, and
   `--output`, a new folder to create (it must not exist yet). In PowerShell,
@@ -2887,11 +2913,8 @@ In Command Prompt, or without the alias, run it by its full path:
   It writes `support.tgz` into the new folder and uploads nothing. `machine`
   is the logs folder before anyone is signed in; once you are signed in, use
   the folder the app's Service tab names in its Logs row. Tried on one
-  Windows 11 computer, before sign-in. `blowhorn diagnostics case-send` is not
-  available on Windows yet, so the package cannot be sent from the command
-  line. Write to support at
-  [support@blowhorn.ai](mailto:support@blowhorn.ai) or through the form at
-  [blowhorn.ai/support](https://blowhorn.ai/support/) instead.
+  Windows 11 computer, before sign-in. To read the package back and send it,
+  see [Send a support package](#send-a-support-package).
 
 ## What does not work yet
 
@@ -2907,12 +2930,88 @@ In Command Prompt, or without the alias, run it by its full path:
 - The Chrome extension doing anything with the app. The app registers the
   connection for your user when it starts, Chrome starts it, and
   `blowhorn chrome map` opens the connect page, but finishing the pairing and
-  acting on a page have not been tried on Windows yet.
+  acting on a page have not been tried on Windows yet. The app cannot yet tell
+  whether the extension is connected (`blowhorn chrome extension-status` is
+  not available on Windows yet), so setup does not show it.
+- From the app on Windows, these are not available yet: the first-run setup
+  step (`blowhorn setup`), finding the accounts signed in to your Chrome
+  profiles and confirming them (`blowhorn chrome discover` and
+  `chrome confirm`), installing the extension in every Chrome profile and
+  turning it on in one (`chrome extension-install --all-profiles`,
+  `chrome extension-enable`), opening a profile's Chrome window
+  (`chrome open-profile`, `chrome create-profile`), the front tab
+  (`chrome active-tab`), stopping every computer (`blowhorn stop --all`),
+  checking sign-ins (`blowhorn profile status --check-sessions`), signing in
+  to a platform (`blowhorn profile auth`), collecting analytics, and a dry run
+  of a post (`blowhorn post --dry-run`).
 - The tray icon, notifications and every screen after sign-in: nobody has yet
   checked them on a real Windows computer. Tell us what you see.
 - `blowhorn` as a command on your `PATH`: the installer adds nothing to it
   yet. See [Run the `blowhorn` command](#run-the-blowhorn-command).
 - Windows Store packaging and a publisher-signed installer.
+
+## Send a support package
+
+A support package is read and approved by you before anything leaves your
+computer. [Reviewed support packages](/docs/reference/support-packages/)
+explains each step and what the package holds. Windows previews up to 3.0.5
+run only the first command below and answer that the others are not available;
+with one of those, make the package and write to
+[support@blowhorn.ai](mailto:support@blowhorn.ai) or use the form at
+[blowhorn.ai/support](https://blowhorn.ai/support/).
+
+In PowerShell, with the alias above:
+
+1. Make the package and read it back. Neither command uploads anything.
+
+   ```powershell
+   $review = "$env:USERPROFILE\Desktop\blowhorn-support"
+   blowhorn diagnostics bundle --log-dir "$env:LOCALAPPDATA\Blowhorn\home\data\logs\machine" --output $review --json
+   blowhorn diagnostics bundle-preview --file "$review\support.tgz" --json
+   ```
+
+   The preview prints every file in the package and the package's `sha256`.
+   Read all of it.
+
+2. Save what you want to tell us as `feedback.json` in that folder:
+
+   ```json
+   {
+     "reason": "issue",
+     "message": "Expected: ... Actual: ... Steps to reproduce: ...",
+     "contactPreference": "anonymous"
+   }
+   ```
+
+   Then prepare the case, with the `sha256` from the preview in place of
+   `ARCHIVE_SHA256`. This is still on your computer only:
+
+   ```powershell
+   blowhorn diagnostics case-prepare --file "$review\support.tgz" --feedback-file "$review\feedback.json" --state-file "$review\case.json" --approve-sha256 ARCHIVE_SHA256 --api-base https://cloud.blowhorn.ai --json
+   ```
+
+   It prints your feedback as it will be sent and a `requestSha256`. Keep
+   `case.json` to yourself: it is the private record a retry uses.
+
+3. Send it, with that `requestSha256` in place of `REQUEST_SHA256`. This is
+   the one step that uploads:
+
+   ```powershell
+   blowhorn diagnostics case-send --state-file "$review\case.json" --approve-sha256 ARCHIVE_SHA256 --approve-feedback-sha256 REQUEST_SHA256 --json
+   ```
+
+   An answer with a `packageReference` and `"state": "pending"` or
+   `"submitted"` means your package arrived. `"error": "no-client-key"` means
+   this build of the preview carries no support key: nothing was sent and
+   trying again will not help, so write to
+   [support@blowhorn.ai](mailto:support@blowhorn.ai) or use the form at
+   [blowhorn.ai/support](https://blowhorn.ai/support/) instead. Any other
+   error says whether trying again can help (`retryable`). To try again, run
+   the same `case-send` command; never run `case-prepare` a second time for
+   the same report.
+
+Tried on one Windows 11 computer: steps 1 and 2, and step 3 as far as
+`no-client-key`. A send that arrives has not been tried from Windows yet.
 
 ## Stop the background service
 
@@ -2931,7 +3030,21 @@ back on. `blowhorn service uninstall` removes the task altogether.
 
 To update, download the newer installer from the
 [download page](https://blowhorn.ai/download/) and run it over the old one;
-your data stays in your Blowhorn account. To remove Blowhorn, open **Settings, Apps,
+your data stays in your Blowhorn account. The app keeps its own settings on
+this computer in `%APPDATA%\Blowhorn` (for example
+`C:\Users\me\AppData\Roaming\Blowhorn`). Earlier previews kept them in
+`%APPDATA%\Blowhorn Dev`: the first time a newer preview opens, it copies them
+across, so you are not asked to set up again, and it leaves the old folder as
+it is.
+
+Earlier previews also kept the engine's settings and logs for the app in a
+`home` folder inside that app folder, apart from the ones the background
+service and the command used in `%LOCALAPPDATA%\Blowhorn\home`. The first
+time a newer preview opens, it copies whatever that `home` folder has and
+`%LOCALAPPDATA%\Blowhorn\home` lacks into `%LOCALAPPDATA%\Blowhorn\home`, once.
+It never replaces a file already there: where both had a `.blowhorn.yaml`, the
+one in `%LOCALAPPDATA%\Blowhorn\home` stays, and the app's earlier copy is left
+in `%APPDATA%\Blowhorn Dev\home` for you to compare. To remove Blowhorn, open **Settings, Apps,
 Installed apps**, choose **Blowhorn** and **Uninstall**. The uninstaller
 removes the app, its Chrome connection and its start-at-sign-in task, and
 leaves your data folder alone.
@@ -2966,6 +3079,9 @@ when a new version of Blowhorn needs something your earlier setup did not do.
 - **Sign in:** one screen does the welcoming and the signing in: Major
   Blowhorn says hello and asks for your papers. Sign in to your Blowhorn
   account, or choose **Create account**.
+  The first screen also has **Watch the intro**, a short video from the Blowhorn
+  YouTube channel. It does not play by itself, and the app asks YouTube for nothing
+  until you press it.
   Both open your browser and bring you straight back to the app. Create
   account opens the sign-up page, and once you confirm your email the
   app moves on by itself. Once you are signed in, setup goes straight on
@@ -2988,7 +3104,9 @@ when a new version of Blowhorn needs something your earlier setup did not do.
   A Google Chrome older than Blowhorn needs says to update it to that
   version or newer, then relaunch it. **How to update** opens Google's
   update steps. A Google Chrome that has never been opened says to open
-  it once so it can set itself up. **Open Google Chrome** opens it.
+  it once so it can set itself up. **Open Google Chrome** opens it. If
+  Google Chrome does not open, the screen says so: open it yourself, then
+  come back to Blowhorn and setup carries on.
   Google Chrome is found in your computer's Applications folder or in
   your own `~/Applications`. Each of these screens watches on its own,
   about every 15 seconds and again when you come back to Blowhorn's
@@ -5057,6 +5175,13 @@ to Google. Only the `gdrive` backend is served.
    hosted approve or post tool. Until your plan includes approval
    before publishing, the item does not wait for a person.
 
+The posted item carries the asset, not any link in `image_url`,
+`video_url` or `gdrive_link`. Name one asset per item: a post takes one
+file. An item whose asset is not ready, has expired or does not suit
+the platform fails alone with a reason and stays queued; it is never
+posted as text alone
+([codes](/docs/reference/content-queue/#media-assets-on-a-post)).
+
 Limits, error codes (`meshery_cloud-3870` to `meshery_cloud-3882`) and
 the optional `connectionId` rules are in the
 [MCP server reference](/docs/reference/mcp-server/#upload-images-and-video).
@@ -5337,13 +5462,21 @@ rules that make an activity pending for a post run:
 - `pending`: a run will pick it up.
 - `scheduled`: `Promote On` is in the future.
 - `draft`: `Approved?` is not `yes`.
+- `held`: `Approved?` is `yes`, and your Blowhorn account holds the
+  activity for approval (for example, an AI app wrote it under a plan
+  that includes approval before publishing). No run picks it up until it
+  is approved there. In the app it reads **held for approval**, under
+  Drafts, with no approve control: marking it ready again changes nothing.
 - `done`: `Date Promoted` is set.
 - `unread`: the submit was clicked and nothing afterwards confirmed it
   (`Date Promoted` says `clicked, outcome not read`). The activity is not
   pending and not done, and no run posts it again. Check the platform,
   then clear `Date Promoted` to try it again.
 - `invalid`: a `Promote On` that will not parse. A post run skips it with
-  a warning.
+  a warning. When the stored time itself cannot be read, only that
+  activity is invalid: the list shows the stored text under `Promote On`
+  and, with `--json`, the reason in `problem`, and every other activity is
+  read and posted as usual.
 - `unsupported`: a `Platform` `blowhorn post` cannot publish to.
 
 ## Threads
@@ -18575,18 +18708,18 @@ What each public command needs, and which engine answers it:
 | `chrome discover` | - | - | - | yes | yes | - | rust | no | destructive | - | yes |
 | `chrome extension-enable` | - | - | yes | - | - | - | rust | no | write | - | yes |
 | `chrome extension-install` | - | - | yes | - | yes | - | rust | yes | destructive | - | yes |
-| `chrome extension-mode` | - | - | - | - | yes | - | rust | no | destructive | - | yes |
+| `chrome extension-mode` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
 | `chrome extension-status` | - | - | - | - | yes | - | rust | no | ro | - | yes |
 | `chrome map` | - | - | yes | - | - | - | rust | yes | destructive | - | yes |
-| `chrome open` | - | - | yes | - | - | - | rust | no | write | - | yes |
+| `chrome open` | - | - | yes | - | - | - | rust | yes | write | - | yes |
 | `chrome open-profile` | - | - | yes | - | - | - | rust | no | write | - | yes |
 | `chrome profiles` | - | - | - | - | - | - | rust | yes | ro | - | yes |
-| `chrome remember` | - | - | - | - | - | - | rust | no | write | - | yes |
+| `chrome remember` | - | - | - | - | - | - | rust | yes | write | - | yes |
 | `chrome spaces-setup` | - | - | yes | - | - | - | rust | no | write | - | yes |
 | `chrome status` | - | - | - | - | - | - | rust | yes | ro | - | yes |
-| `chrome suggest` | - | - | - | - | - | - | rust | no | ro | - | yes |
+| `chrome suggest` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `chrome unmap` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
-| `classify-url` | - | - | - | - | - | - | rust | no | ro | - | yes |
+| `classify-url` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `comment` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust, part | no | write | yes | - |
 | `config get` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `config path` | - | - | - | - | - | - | rust | yes | ro | - | yes |
@@ -18605,9 +18738,9 @@ What each public command needs, and which engine answers it:
 | `desktop status` | - | - | - | - | - | - | rust | no | ro | - | yes |
 | `desktop update-channel` | - | - | - | - | - | - | rust | yes | write | - | yes |
 | `diagnostics bundle` | - | - | - | - | - | - | rust | yes | write | - | yes |
-| `diagnostics bundle-preview` | - | - | - | - | - | - | rust | no | ro | - | yes |
-| `diagnostics case-prepare` | - | - | - | - | yes | - | rust | no | write | - | yes |
-| `diagnostics case-send` | - | - | - | - | yes | - | rust | no | write | - | yes |
+| `diagnostics bundle-preview` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `diagnostics case-prepare` | - | - | - | - | yes | - | rust | yes | write | - | yes |
+| `diagnostics case-send` | - | - | - | - | yes | - | rust | yes | write | - | yes |
 | `find` | - | - | - | yes | yes | yes | rust | no | write | - | - |
 | `follow` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust, part | no | write | yes | - |
 | `github squatters` | - | - | - | - | yes | yes | rust | no | destructive | - | - |
@@ -18623,17 +18756,17 @@ What each public command needs, and which engine answers it:
 | `profile get` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
 | `profile list` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
 | `profile set` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
-| `profile status` | >=142, branded | >=1.23.1 | - | yes | yes | - | rust, part | no | destructive | - | yes |
+| `profile status` | >=142, branded | >=1.23.1 | - | yes | yes | - | rust, part | part | destructive | - | yes |
 | `profile switch` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
 | `profile update` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
-| `profile verify` | - | - | - | - | yes | - | rust | no | hidden | - | yes |
+| `profile verify` | - | - | - | - | yes | - | rust | yes | hidden | - | yes |
 | `python -m blowhorn.axi` | - | - | - | - | - | - | rust | no | hidden | - | - |
 | `python -m blowhorn.cloud.preferences` | - | - | - | - | yes | - | rust | no | hidden | - | - |
 | `report` | - | - | - | yes | yes | - | rust | yes | ro | yes | yes |
 | `risk grid` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
 | `risk set` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
 | `risk show` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
-| `schedule bootstrap` | - | - | yes | yes | yes | - | rust | no | destructive | - | yes |
+| `schedule bootstrap` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
 | `schedule delete` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
 | `schedule destinations` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
 | `schedule duty` | - | - | yes | yes | yes | - | rust | yes | ro | - | yes |
@@ -18669,10 +18802,10 @@ What each public command needs, and which engine answers it:
 | `source` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust, part | no | destructive | - | - |
 | `star` | - | - | - | yes | yes | yes | rust | no | write | - | - |
 | `stop` | - | - | yes | yes | yes | - | rust | no | destructive | - | yes |
-| `storage connect` | - | - | - | yes | yes | - | rust | no | write | - | yes |
-| `storage disconnect` | - | - | - | yes | yes | - | rust | no | destructive | - | yes |
-| `storage list` | - | - | - | yes | yes | - | rust | no | ro | - | yes |
-| `storage rename` | - | - | - | yes | yes | - | rust | no | destructive | - | yes |
+| `storage connect` | - | - | - | yes | yes | - | rust | yes | write | - | yes |
+| `storage disconnect` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
+| `storage list` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
+| `storage rename` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
 | `store` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
 | `unfollow` | - | - | - | yes | yes | yes | rust | no | destructive | - | - |
 | `uninstall` | - | - | yes | yes | yes | - | rust | no | hidden | - | yes |
@@ -19102,9 +19235,47 @@ columns beside them are preserved on write.
 | Amplify | Address of existing content to amplify instead of publishing: a post URL for repost, retweet, quote, or upvote; an issue or pull request for GitHub reactions; a Slack channel, person, or thread as the send target | The amplify path per platform |
 | Comment on | Address to comment on instead of publishing: a LinkedIn, Reddit, or Bluesky post or comment address with a Message Text | `post` and `comment` |
 
+An activity can also carry media assets (`mediaAssetIds`): files uploaded
+to your account, by an AI app or another client, instead of a link. When it
+does, the assets win: see [Media assets on a post](#media-assets-on-a-post).
+
 An activity with "Comment on" set can only ever be a comment. An activity with an
 "Amplify" GitHub target can only ever be reactions. Timestamps in
 content values read `%Y-%m-%d %H:%M:%S`.
+
+## Media assets on a post
+
+An activity that names media assets posts those files, not its links.
+
+- **Precedence.** When `mediaAssetIds` names any asset, `Image URL`,
+  `Video URL` and `GDrive Link` are not used for that post, and the run
+  says so. The stored activity is not changed.
+- **When.** Each asset is read and downloaded just before the activity is
+  posted, a dry run included, through a download address that lasts
+  minutes and is never stored or printed. The file goes to a private folder
+  of the run, is checked against the size, type and checksum recorded at
+  upload, and is attached exactly as a linked file is. The folder is removed
+  when the run ends.
+- **Platforms.** One file per post on X, LinkedIn, Bluesky, Instagram,
+  TikTok and YouTube; an image lands where the platform takes an image and a
+  video where it takes a video. Reddit, Hacker News, Slack, GitHub and
+  Facebook attach no file.
+- **A row that cannot post its media fails alone.** The run goes on with the
+  other activities, the activity stays queued, and it never posts as text
+  alone. The run prints `Activity <n> cannot post its media: <reason>
+  [<code>]` and keeps the same line in its run record's note.
+
+| Code | Meaning | What to do |
+|---|---|---|
+| `media_asset_count` | More files than one post on the platform takes (or any file where it takes none) | Name one asset, or post to a platform that takes media |
+| `media_asset_missing` | No asset of the organization has the id (deleted) | Upload the file again and update the activity |
+| `media_asset_not_ready` | The upload was never completed | Complete the upload, then run again |
+| `media_asset_rejected` | The upload did not match its declared size, type or checksum | Upload the file again |
+| `media_asset_expired` | The asset's retention ended | Upload the file again |
+| `media_asset_unsupported_type` | A file type the platform's post does not attach | Upload a type the platform takes |
+| `media_asset_too_large` | Larger than the platform's recorded limit or Blowhorn's own cap (25 MiB for an image, 1 GiB for a video) | Upload a smaller file |
+| `media_asset_mismatch` | The downloaded file is not the one uploaded | Upload the file again |
+| `media_asset_unavailable` | Your account or the file's storage did not answer, the download was refused because the asset stopped being ready, or the download grant was malformed | Run again later; if it repeats, check the asset's status |
 
 ## YouTube settings
 
@@ -19163,6 +19334,27 @@ activity clears it, and approving an already-approved or missing activity
 is refused. An agent-signalled caller is refused by the command itself,
 in every mode: approval is a person's act.
 
+### Two gates
+
+An activity is posted only when both of these say yes:
+
+1. **Marked ready.** Its `Approved?` is `yes` (what `content approve` and
+   the approve control set). An activity that is not is a `draft`.
+2. **Not held for approval.** Your Blowhorn account holds an activity for
+   approval when it was written under a policy that requires approval -
+   for example, an AI app's write when your plan includes approval before
+   publishing. Until someone with the right to decide approves it there,
+   a marked-ready activity reads as `held` and no run picks it up. An
+   activity your account never held, and any activity read from an
+   account that does not report holds, is held by nothing.
+
+Activities you write yourself, on this computer or in the desktop app, are
+never held by this second gate unless your account holds them: a draft
+stays a draft and a marked-ready activity posts on its schedule, as before.
+The `Approved?` column always shows the first gate; it never reads the
+account's hold. A run's own write-back (`Date Promoted`, `Promotion Link`)
+sends the activity back exactly as stored with only those values changed.
+
 ## Activity states
 
 | State | Means |
@@ -19172,8 +19364,9 @@ in every mode: approval is a person's act.
 | partial | Landed for some profiles, still owed to others |
 | done | Published and recorded, with "Date Promoted" stamped |
 | unread | Clicked, outcome not read: the sending control was clicked and no confirmation was read back. Not pending again, and not done. "Date Promoted" carries `clicked, outcome not read` and no promotion link is written |
-| draft | Not yet approved for publishing |
-| invalid | Refused: an unresolvable profile, a blank profile, an unparseable date, an overlong HN title |
+| draft | Not marked ready: `Approved?` is not `yes` |
+| held | Marked ready, and held for approval in your Blowhorn account; posted once it is approved there |
+| invalid | Refused: an unresolvable profile, a blank profile, an unparseable date, an overlong HN title. A stored "Promote On" that cannot be read as a time makes only that activity invalid - `content list --json` gives the reason in its `problem` and the rest of the queue is read and posted as usual. Fix it with `content upsert --activity N` and a good time, or delete it; `content approve` refuses it until then |
 | unsupported | Names a platform no command in scope acts on |
 
 Clearing an unread activity's "Date Promoted" tries the activity again. Neither a
@@ -22369,13 +22562,17 @@ reads and writes are for attaching an image or video, as in
 [Upload images and video](#upload-images-and-video). The writes need
 the `content:write` scope. `insertContentItem` and `updateContentItem`
 add or change content items and do not publish, approve, run or change
-a schedule. Approval before publishing is a plan entitlement
+a schedule. The desktop app posts an item only when it passes two
+gates: it is marked ready (`data.approved` true, the `Approved?`
+column) and it is not held for approval (the item's `approved` is not
+false). Approval before publishing is a plan entitlement
 ([Pricing](https://blowhorn.ai/pricing)) that no plan includes yet:
-until the organization's plan includes it, an item they write lands
-approved with no pending approval request, and the desktop app posts
-it on your own schedule. Items already pending stay pending and
-can still be approved in the app. Once the plan includes it, those
-writes wait for a person again. Each organization has a daily cap on
+until the organization's plan includes it, an item they write is not
+held, so one written with `data.approved` true is posted on your own
+schedule and one written without it waits as a draft until a person
+marks it ready in the app. Once the plan includes it, those writes are
+held until a person approves them, whatever `data.approved` says, and
+read as `held` in the app and in `content list`. Each organization has a daily cap on
 items created by AI apps; a create past it answers `429`. Send an
 `Idempotency-Key` on `insertContentItem` so a retry is safe. Send `expectedFingerprint`
 from the latest read on `updateContentItem`; a stale value answers 409
@@ -22423,10 +22620,22 @@ The flow:
 5. `insertContentItem` or `updateContentItem` with `mediaAssetIds`: at
    most 20 distinct `ready` assets of the organization, or the write is
    `400` `meshery_cloud-3879`.
-6. The desktop app posts the item on your own schedule. There
+6. The desktop app posts the item on your own schedule once it is
+   marked ready (`data.approved` true) and not held for approval. There
    is no hosted approve, post, run or schedule tool. Until the
-   organization's plan includes approval before publishing, the item
-   lands approved and does not wait for a person.
+   organization's plan includes approval before publishing, the item is
+   not held, so `data.approved` alone decides.
+
+When the desktop app posts the item, it reads each asset again, downloads
+it and attaches it in place of the item's links: an item with
+`mediaAssetIds` posts those files, never its `image_url`, `video_url` or
+`gdrive_link`. One file per post on X, LinkedIn, Bluesky, Instagram,
+TikTok and YouTube; Reddit, Hacker News, Slack, GitHub and Facebook take
+none. An item whose assets cannot be posted (not completed, expired,
+deleted, too large or of a type the platform does not take) fails alone
+with a typed reason, such as `media_asset_not_ready`, stays queued and is
+never posted as text alone. The codes are in
+[Media assets on a post](/docs/reference/content-queue/#media-assets-on-a-post).
 
 `updateMediaAsset`, delete, download and the signed content relay are
 not hosted tools: changing retention can shorten it, which acts as a
@@ -23488,6 +23697,8 @@ steps and expected/actual behavior must come from the person reporting the probl
 Limits: 30 seconds collection time, 5 MiB included data, 2 MiB compressed archive, bounded reads,
 fixed archive member names, no symlink traversal below the folder you name, and no archive extraction.
 Local output directories are owner-only (0700), files 0600. Collection never overwrites an earlier package.
+On Windows the folder and its files take the permissions of the folder you make them in, so keep
+the package and the case's state file under your own user folder.
 
 The folder you name (the log directory, or the folder holding a file you pass) may itself be a link,
 as `/tmp` and every temporary folder are on macOS. Below it, nothing is read through a link: a log
@@ -23532,11 +23743,17 @@ can succeed. `case-send` needs the diagnostics client key, and finds it itself: 
 build puts beside the app's `engine` folder (inside the app, next to the bundled `blowhorn`
 command), so the `blowhorn` command that ships inside the macOS app sends with nothing to
 configure. A source checkout and a build with neither cannot create a case: `case-send` stops with
-`no-client-key`, which no retry fixes, and the local package stays where it is. This build of the
-Windows preview ships no key file yet, so a terminal there cannot send; write to
-[support@blowhorn.ai](mailto:support@blowhorn.ai) or use the web form at
-[blowhorn.ai/support](https://blowhorn.ai/support/), and attach nothing you have not read. No
-customer GitHub credential is required.
+`no-client-key` before it sends anything, which no retry fixes, and the local package stays where
+it is. No customer GitHub credential is required.
+
+The Windows preview runs all four commands and reads the key from the same two places (the file
+is `resources\diagnostics-key.json` in the app's folder). Windows previews up to 3.0.5 make the
+package with `bundle` and answer that the other three commands are not available. A later Windows
+preview whose installer was built without the key file stops at `case-send` with `no-client-key`.
+In either case write to [support@blowhorn.ai](mailto:support@blowhorn.ai) or use the web form at
+[blowhorn.ai/support](https://blowhorn.ai/support/), and attach nothing you have not read. The
+steps in PowerShell are in
+[Install the Windows preview](/docs/how-to/set-up/install-on-windows-preview/#send-a-support-package).
 
 ```sh
 blowhorn diagnostics case-send --state-file ./support-review/case.json \
@@ -25107,8 +25324,9 @@ says, so the approval mode above applies to them on a plan that includes it. A c
 approval in the app: it cannot approve its own queued work. The
 hosted server at `https://mcp.blowhorn.ai` is different: its two
 content writes have no dry run, and until your plan includes approval
-before publishing, what they write lands approved and goes out on your
-own schedule. Its limits are the `content:write` scope and a daily cap
+before publishing, what they write is not held for approval: what they
+mark ready goes out on your own schedule, and what they leave unmarked
+waits as a draft. Its limits are the `content:write` scope and a daily cap
 per organization ([How the MCP server keeps you in
 control](/docs/explanation/mcp-and-safety/#the-hosted-server)).
 
@@ -25332,13 +25550,14 @@ Cloud serves nine tools through it: seven reads, `listContentItems`,
 `insertContentItem` and `updateContentItem`. The writes need the
 `content:write` scope. Approval before publishing is a plan feature
 (see [Pricing](https://blowhorn.ai/pricing)), and no plan includes it
-yet. Until yours does, an item the writes create or change lands
-approved, with no pending request, and your desktop app posts it on
-your own schedule: the app still does the posting, and the hosted
-server has no tool that publishes, approves, runs or changes a
-schedule. Items already pending stay pending, and you can still
-approve them in the app. Once your plan includes approval, what an AI
-app writes waits for a person again.
+yet. Your desktop app posts an item only when two gates agree: it is
+marked ready, and your account does not hold it for approval. Until
+your plan includes approval, an AI app's write is never held, so an
+item it marks ready is posted on your own schedule and one it leaves
+unmarked waits as a draft for you: the app still does the posting, and
+the hosted server has no tool that publishes, approves, runs or changes
+a schedule. Once your plan includes approval, what an AI app writes is
+held until a person approves it, even when the app marked it ready.
 
 What holds the hosted writes is not an approval step. A token without
 `content:write` is refused with `403 insufficient_scope`. Each
