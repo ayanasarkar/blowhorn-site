@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["description", "max_block_words", "max_sentence_words", "baseline"],
   "properties": {
-    "description": { "type": "string", "minLength": 1, "not": { "pattern": "—" } },
+    "description": { "type": "string", "minLength": 1, "not": { "pattern": "\u2014" } },
     "max_block_words": { "type": "integer", "minimum": 1 },
     "max_sentence_words": { "type": "integer", "minimum": 1 },
     "baseline": {
