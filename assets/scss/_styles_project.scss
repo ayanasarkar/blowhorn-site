@@ -247,8 +247,12 @@
   margin-top: var(--space-6);
 }
 
-.docs-lead {
-  color: var(--ink-muted);
+// Line length: `ch` is the width of "0", wider than the average letter, so
+// 64ch (--text-measure) still allows about 90 characters a line on a tablet.
+// 48ch lands at about 65.
+.docs-main .prose p,
+.docs-main .prose li {
+  max-width: 48ch;
 }
 
 // ---------- Landing: banner, cards, platforms, note ----------
@@ -544,6 +548,22 @@ div.docs-quadrants {
 
 #td-section-nav.show {
   display: block;
+}
+
+// Docsy shows the tree and hides the toggle from 768px (both !important), but
+// the sidebar column starts at 992px. In between, behave as on phones.
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #td-section-nav {
+    display: none !important;
+  }
+
+  #td-section-nav.show {
+    display: block !important;
+  }
+
+  .docs-sidebar .td-sidebar__toggle {
+    display: block !important;
+  }
 }
 
 // The toggle button ships without content or styling upstream; draw the
