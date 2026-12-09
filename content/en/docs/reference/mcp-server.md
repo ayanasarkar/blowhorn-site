@@ -7,8 +7,9 @@ weight: 225
 Clients connect to the hosted server at `https://mcp.blowhorn.ai`.
 The steps are in [Connect an AI assistant over
 MCP](/docs/how-to/set-up/connect-mcp-client/). That server reads your
-queue and writes content items and media, and never publishes,
-approves, runs or changes a schedule (see
+queue, writes content items and media, and can create or change
+schedules and pause or stop an organization's scheduled work. It never
+publishes, approves or runs anything (see
 [The hosted gateway](#the-hosted-gateway) below). The rest of this page
 describes the process the desktop app
 ships, which speaks stdio and is not a client configuration.
@@ -618,19 +619,30 @@ Blowhorn desktop app has no screen for creating one.
 as a Remote MCP and leaves the OAuth client fields empty so dynamic
 client registration can run.
 
-Cloud serves 14 tools through the gateway at Cloud 1.0.405 and later.
-Ten reads: `listContentItems`, `getContentItem`, `getEvents`,
-`getConnections`, `listSchedules`, `getScheduleById`,
-`getPlatformSessions`, `getMediaAssetQuota`, `listMediaAssets` and
-`getMediaAsset`. Four writes: `insertContentItem`, `updateContentItem`,
-`createMediaAsset` and `completeMediaAsset`. The first seven reads let
-a client review your queue, a post, your activity, your connections,
-where your social accounts are signed in and your schedules. The media
-reads and writes are for attaching an image or video, as in
-[Upload images and video](#upload-images-and-video). The writes need
-the `content:write` scope. `insertContentItem` and `updateContentItem`
-add or change content items and do not publish, approve, run or change
-a schedule. The desktop app posts an item only when it passes two
+Cloud 1.0.415 serves 23 tools through the gateway. Newer Cloud versions add more tools; `tools/list` shows the current set.
+Thirteen reads: `listContentItems`, `getContentItem`, `getEvents`,
+`getConnections`, `getPlatformSessions`, `listSchedules`,
+`getScheduleById`, `getMediaAssetQuota`, `listMediaAssets`,
+`getMediaAsset`, `getChromeProfileMappings`, `getOrgSchedulePause` and
+`getOrgScheduleStop`. Ten writes: `insertContentItem`,
+`updateContentItem`, `updateContentItemFields`, `retractContentItem`,
+`createMediaAsset`, `completeMediaAsset`, `createSchedule`,
+`updateSchedule`, `updateOrgSchedulePause` and `updateOrgScheduleStop`.
+The reads let a client review your queue, a post, your activity, your
+connections, where your social accounts are signed in and your
+schedules. The media reads and writes are for attaching an image or
+video, as in [Upload images and video](#upload-images-and-video).
+The content and media writes need the `content:write` scope, the
+schedule writes `createSchedule` and `updateSchedule` need
+`schedule:write`, and `updateOrgSchedulePause` and
+`updateOrgScheduleStop` need `controls:write`. The content writes add, change
+or withdraw content items. No hosted tool publishes, approves or runs
+anything: the schedule tools can create or change schedules and pause
+or stop an organization's scheduled work, but the desktop app still
+does the posting from your computer. The hosted server also serves the
+resource `cloud://account/context` and two prompts, `draft-posts` and
+`weekly-results`. The
+desktop app posts an item only when it passes two
 gates: it is marked ready (`data.approved` true, the `Approved?`
 column) and it is not held for approval (the item's `approved` is not
 false). Approval before publishing is a plan entitlement
@@ -642,7 +654,7 @@ marks it ready in the app. Once the plan includes it, those writes are
 held until a person approves them, whatever `data.approved` says, and
 read as `held` in the app and in `content list`. Each organization has a daily cap on
 items created by AI apps; a create past it answers `429`. Send an
-`Idempotency-Key` on `insertContentItem` so a retry is safe. Send `expectedFingerprint`
+`idempotencyKey` argument on `insertContentItem` so a retry is safe. Send `expectedFingerprint`
 from the latest read on `updateContentItem`; a stale value answers 409
 and changes nothing. A token without `content:write` is refused with
 `403 insufficient_scope`. Where a tool needs an organization, pass it
@@ -690,7 +702,7 @@ The flow:
    `400` `meshery_cloud-3879`.
 6. The desktop app posts the item on your own schedule once it is
    marked ready (`data.approved` true) and not held for approval. There
-   is no hosted approve, post, run or schedule tool. Until the
+   is no hosted approve, post or run tool. Until the
    organization's plan includes approval before publishing, the item is
    not held, so `data.approved` alone decides.
 
@@ -834,7 +846,11 @@ connect to the hosted server.
 The server is listed in the
 [official MCP Registry](https://registry.modelcontextprotocol.io/) as
 `io.github.blowhorn-ai/blowhorn`, status `active`, and its launcher is on
-npm as [`blowhorn-mcp`](https://www.npmjs.com/package/blowhorn-mcp).
+npm as [`blowhorn-mcp`](https://www.npmjs.com/package/blowhorn-mcp). It is also
+in the [Gemini CLI extensions gallery](https://geminicli.com/extensions/?name=blowhorn-aiblowhorn-mcp)
+as `@blowhorn-ai/blowhorn-mcp`, built from the repository's
+`gemini-extension.json`; see
+[Gemini CLI](/docs/how-to/set-up/connect-mcp-client/#gemini-cli).
 The registry lists versions from 0.1.1 on, and npm from 0.1.0 on. As of
 2026-11-19 the latest on npm is 1.1.0, and the registry's latest row is
 1.1.0. That registry row still lists a stdio package beside the hosted
@@ -852,7 +868,7 @@ The listing input, `server.json`, lives in the public
 beside the source of the npm launcher. It carries the npm launcher's
 version, not the Blowhorn release's, and each registry publish pairs with
 an npm publish of the same version. Other public catalogs are not
-listed yet. Arcade does not list Blowhorn in its public catalog. An
+listed yet beyond the Gemini CLI gallery. Arcade does not list Blowhorn in its public catalog. An
 Arcade user adds the hosted URL as a Remote MCP; see
 [Arcade](/docs/how-to/set-up/connect-mcp-client/#arcade). A public Arcade
 partner or Registry listing has not been submitted.
